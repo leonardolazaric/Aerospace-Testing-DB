@@ -12,32 +12,32 @@
 
 ## Nucleo Comune Trasversale (presente in tutti e 3 gli scenari)
 
-- **`ADP-03`** (`P` · `medio`): **Profili di eccitazione SysID (Frequency Sweep & Orthogonal Multisine) nei TestPoint** — Aggiungere `excitation_spec` (`doublet | freq_sweep | multisine`) direttamente nei `TestPoint` di `(P)`.
-- **`ADP-10`** (`D` · `architetturale`): **Unificazione Dati Utente in (D): Corrispondenze P↔D, Waiver, ★, Rating Pilota e Limiti Promossi** — Sciogliere `B13b`: tutti i dati scritti dagli utenti (`UserRecord`: link P↔D, waiver, ★, HQR/Bedford/SSR, working limits, log) diventano record immutabili/versionati in `(D)` con `source_tier = user_authored`.
-- **`ADP-12`** (`D` · `grande`): **Motore Derivato Spettrale & SysID (Bode, Coerenza, JIO, ARMA Flutter Margin)** — Aggiungere `DerivedDataset.kind = 'frf_bode' | 'modal_damping'` calcolato tramite `BlockEngine` di `(K)`.
-- **`ADP-14`** (`M` · `architetturale`): **(M) puro traduttore read-only D → V (legge preset/template da R, produce V concreti)** — Rendere `(M)` puramente read-only su `(D)` e `(R)`, eliminando la dipendenza inversa `M→D` in scrittura e generando output concreti in `(V)` (inclusa la tabella `Plan↔Exec`).
-- **`ADP-16`** (`V` · `piccolo`): **Output Concreti in (V): Tabelle Plan↔Exec, QTG Proof-of-Match, Debriefing & Compliance CbS** — Definire in `(V)` gli artefatti concreti (`PlotArtifact`, `TableArtifact` inclusa `PlanVsExecSummary`, `ComplianceSummary`, `VisualBook` congelabile) come unica interfaccia verso `(A)`.
-- **`ADP-17`** (`A` · `medio`): **(A) puro traduttore V → P' (disaccoppiato da D/C) + Model Tuning Patch** — Far leggere a `(A)` **solo `(V)` e `(R)`** per produrre `TestPlan rev B`, sblocco `BuildUpGate`, Card Re-Sim e `ModelUpdateProposal` (gain/delay/Δ-model).
-- **`ADP-18`** (`R` · `piccolo`): **Convergenza in (R) di tutti gli elementi informativi comuni (defaults, ConfigAsset, Style/Unit/Template, Normative)** — Riunire in `(R)` tutti gli elementi informativi comuni (con flag `read_only` per norme CS-23/25/27/29/FSTD/SC-VTOL e baseline GVT/FEM).
-- **`ADP-19`** (`K` · `grande`): **Single Reactive Workspace Bus in (K) (unificazione live P → C → D → M → V → A → P')** — Consolidare `WorkspaceBus` + `TreeStore` + `<TreeStrip>` in `(K)` così ogni transizione dell'anello aggiorna istantaneamente i nodi a valle.
+- **`ADP-03`** (`P` · `piccolo`): **Profili di eccitazione SysID (Frequency Sweep & Orthogonal Multisine) nei TestPoint** — Riferimento `excitation_ref` in `TestPoint.overlays_ref` verso profili `doublet | freq_sweep | multisine` in `(R)`.
+- **`ADP-10`** (`D` · `architetturale`): **Unificazione Dati Utente in (D): UserRecord unico (Rosetta, Waiver, ★, HQR/Bedford, Limiti, NCR)** — Sciogliere `B13b`: UN SOLO tipo `UserRecord(kind, target_ref, author, config_rev, payload)` in `(D)` con `source_tier='user_authored'`.
+- **`ADP-12`** (`D` · `piccolo`): **DerivedDataset generico Spettrale / Modale / UQ (FFT-Bode 1-in + import curve esterne)** — `DerivedDataset` generico (`frf_bode | modal_damping | parity_uq`): FFT/Bode 1-in + Parity interni (~80 LOC); curve CIFER multi-in / ARMA flutter importabili da tool esterni come canali standard.
+- **`ADP-14`** (`M` · `architetturale`): **[M] puro traduttore read-only D + R → V (zero scritture inverse su D)** — Rendere `[M]` puramente read-only su `(D)` e `(R)`, producendo artefatti concreti in `(V)` (incluso `PlanVsExecSummary`).
+- **`ADP-16`** (`V` · `piccolo`): **VisualBook Unificato + ViewTemplate JSON + @media print (6/7 report) & Riassunti Concreti** — Estendere `VisualBook` con `ViewTemplate` JSON in `(R)` + `@media print` (copre Pre-Flight, Quick-Look, PFTR, QTG, Cert MoC, NCR) + `PlanVsExecSummary` / `ComplianceSummary`.
+- **`ADP-17`** (`A` · `piccolo`): **AdaptEngine puro V + R → P' (disaccoppiato da D/C): AdaptRule unica per Gate, Replan, NCR & Model-Update** — Un solo motore `AdaptEngine` che legge solo `(V)` e `(R)` e produce `PlanPatch` (`TestPlan rev B`, Gate unlock, Card Re-Sim, `ModelUpdateProposal`).
+- **`ADP-18`** (`R` · `piccolo`): **ReferenceStore Unificato in (R): ConfigAsset, Norme, Limiti/Poligoni, Tolleranze QTG, Preset & ViewTemplate** — Un solo `ReferenceStore` JSON versionato con `read_only`, diff configurazione e schemi dichiarativi per limiti/overlay/report.
+- **`ADP-19`** (`K` · `medio`): **WorkspaceBus Reattivo Unico in (K) (scenario, rev, STALE, cursor_t) + Registry** — Un solo `WorkspaceBus` reattivo (~120 LOC) + `Registry` pluggabile (~40 LOC) + rifinitura `UnitConverter/Hash` (~60 LOC).
 
 ---
 ## Scenario v10-A · Rotorcraft Certification-by-Simulation, SHOL & FSTD Level D
 *Consolida il nuovo anello puro v10 (ADP-10/14/17/18/19) e aggiunge le capacità chiave per certificazione CS-27/29, FSTD(H) QTG, SHOL e fault-extrapolation.*
 
 ### Pacchetto di Modifiche Incluse
-- **`ADP-02`** (`P` · `medio`): Estensione condizioni di prova per Ship-Deck mobile & CFD Airwake (SHOL)
-- **`ADP-03`** (`P` · `medio`): Profili di eccitazione SysID (Frequency Sweep & Orthogonal Multisine) nei TestPoint
-- **`ADP-04`** (`P` · `medio`): Overlay Δ-Model per degradazioni (Ghiaccio asimmetrico, Ice-Shedding, Danni/Hardover)
-- **`ADP-10`** (`D` · `architetturale`): Unificazione Dati Utente in (D): Corrispondenze P↔D, Waiver, ★, Rating Pilota e Limiti Promossi
-- **`ADP-12`** (`D` · `grande`): Motore Derivato Spettrale & SysID (Bode, Coerenza, JIO, ARMA Flutter Margin)
-- **`ADP-13`** (`D` · `medio`): Stato Energetico & Termico Elettrico/Idrogeno (SoC, C-Rate, Fuel Cell) + UQ Scorecard
-- **`ADP-14`** (`M` · `architetturale`): (M) puro traduttore read-only D → V (legge preset/template da R, produce V concreti)
-- **`ADP-15`** (`M` · `medio`): Renderer Specialistici: Bode/Coerenza, Flutter V-g/V-f, Carichi M-T e Polare SHOL
-- **`ADP-16`** (`V` · `piccolo`): Output Concreti in (V): Tabelle Plan↔Exec, QTG Proof-of-Match, Debriefing & Compliance CbS
-- **`ADP-17`** (`A` · `medio`): (A) puro traduttore V → P' (disaccoppiato da D/C) + Model Tuning Patch
-- **`ADP-18`** (`R` · `piccolo`): Convergenza in (R) di tutti gli elementi informativi comuni (defaults, ConfigAsset, Style/Unit/Template, Normative)
-- **`ADP-19`** (`K` · `grande`): Single Reactive Workspace Bus in (K) (unificazione live P → C → D → M → V → A → P')
+- **`ADP-02`** (`P` · `piccolo`): Condizioni di prova Ship-Deck mobile & CFD Airwake (SHOL)
+- **`ADP-03`** (`P` · `piccolo`): Profili di eccitazione SysID (Frequency Sweep & Orthogonal Multisine) nei TestPoint
+- **`ADP-04`** (`P` · `piccolo`): Overlay Δ-Model per degradazioni (Ghiaccio asimmetrico, Ice-Shedding, Danni/Hardover)
+- **`ADP-10`** (`D` · `architetturale`): Unificazione Dati Utente in (D): UserRecord unico (Rosetta, Waiver, ★, HQR/Bedford, Limiti, NCR)
+- **`ADP-12`** (`D` · `piccolo`): DerivedDataset generico Spettrale / Modale / UQ (FFT-Bode 1-in + import curve esterne)
+- **`ADP-13`** (`D` · `piccolo`): Canali canonici Elettrico/Idrogeno (SoC, C-Rate, Temp) & Metadati UQ Scorecard
+- **`ADP-14`** (`M` · `architetturale`): [M] puro traduttore read-only D + R → V (zero scritture inverse su D)
+- **`ADP-15`** (`M` · `piccolo`): Chart2D Generalizzato + OverlayLayer da (R) (copre 16/24 grafici; Polar2D/Field2D in Tier 1)
+- **`ADP-16`** (`V` · `piccolo`): VisualBook Unificato + ViewTemplate JSON + @media print (6/7 report) & Riassunti Concreti
+- **`ADP-17`** (`A` · `piccolo`): AdaptEngine puro V + R → P' (disaccoppiato da D/C): AdaptRule unica per Gate, Replan, NCR & Model-Update
+- **`ADP-18`** (`R` · `piccolo`): ReferenceStore Unificato in (R): ConfigAsset, Norme, Limiti/Poligoni, Tolleranze QTG, Preset & ViewTemplate
+- **`ADP-19`** (`K` · `medio`): WorkspaceBus Reattivo Unico in (K) (scenario, rev, STALE, cursor_t) + Registry
 
 ### Cosa Sblocca (Capacità & Documenti DB)
 - ✅ Anello puro v10: dati utente (Rosetta, Waiver, ★, HQR/SSR) in (D), riassunti concreti in (V), (A) puro V→P', elementi comuni in (R).
@@ -55,18 +55,18 @@
 
 ### Pacchetto di Modifiche Incluse
 - **`ADP-01`** (`P` · `piccolo`): Profili TestCard leggeri Phase-1 / UAV (EFIS, PX4, kneeboard)
-- **`ADP-03`** (`P` · `medio`): Profili di eccitazione SysID (Frequency Sweep & Orthogonal Multisine) nei TestPoint
-- **`ADP-04`** (`P` · `medio`): Overlay Δ-Model per degradazioni (Ghiaccio asimmetrico, Ice-Shedding, Danni/Hardover)
-- **`ADP-06`** (`C` · `piccolo`): Adapter di traduzione P→D per log UAV (PX4 ULog, ArduPilot) ed EFIS GA
-- **`ADP-07`** (`C` · `medio`): Segmentazione automatica dei voli continui in Leg/Manovre (Turn-Rate Slicer)
-- **`ADP-10`** (`D` · `architetturale`): Unificazione Dati Utente in (D): Corrispondenze P↔D, Waiver, ★, Rating Pilota e Limiti Promossi
-- **`ADP-12`** (`D` · `grande`): Motore Derivato Spettrale & SysID (Bode, Coerenza, JIO, ARMA Flutter Margin)
-- **`ADP-14`** (`M` · `architetturale`): (M) puro traduttore read-only D → V (legge preset/template da R, produce V concreti)
-- **`ADP-15`** (`M` · `medio`): Renderer Specialistici: Bode/Coerenza, Flutter V-g/V-f, Carichi M-T e Polare SHOL
-- **`ADP-16`** (`V` · `piccolo`): Output Concreti in (V): Tabelle Plan↔Exec, QTG Proof-of-Match, Debriefing & Compliance CbS
-- **`ADP-17`** (`A` · `medio`): (A) puro traduttore V → P' (disaccoppiato da D/C) + Model Tuning Patch
-- **`ADP-18`** (`R` · `piccolo`): Convergenza in (R) di tutti gli elementi informativi comuni (defaults, ConfigAsset, Style/Unit/Template, Normative)
-- **`ADP-19`** (`K` · `grande`): Single Reactive Workspace Bus in (K) (unificazione live P → C → D → M → V → A → P')
+- **`ADP-03`** (`P` · `piccolo`): Profili di eccitazione SysID (Frequency Sweep & Orthogonal Multisine) nei TestPoint
+- **`ADP-04`** (`P` · `piccolo`): Overlay Δ-Model per degradazioni (Ghiaccio asimmetrico, Ice-Shedding, Danni/Hardover)
+- **`ADP-06`** (`C` · `piccolo`): TabularImportAdapter unico per log FTI, UAV (PX4/ArduPilot CSV) ed EFIS GA
+- **`ADP-07`** (`C` · `piccolo`): Pipeline post-ingest unica: QualityMask + Auto-Slicer Leg/Manovre
+- **`ADP-10`** (`D` · `architetturale`): Unificazione Dati Utente in (D): UserRecord unico (Rosetta, Waiver, ★, HQR/Bedford, Limiti, NCR)
+- **`ADP-12`** (`D` · `piccolo`): DerivedDataset generico Spettrale / Modale / UQ (FFT-Bode 1-in + import curve esterne)
+- **`ADP-14`** (`M` · `architetturale`): [M] puro traduttore read-only D + R → V (zero scritture inverse su D)
+- **`ADP-15`** (`M` · `piccolo`): Chart2D Generalizzato + OverlayLayer da (R) (copre 16/24 grafici; Polar2D/Field2D in Tier 1)
+- **`ADP-16`** (`V` · `piccolo`): VisualBook Unificato + ViewTemplate JSON + @media print (6/7 report) & Riassunti Concreti
+- **`ADP-17`** (`A` · `piccolo`): AdaptEngine puro V + R → P' (disaccoppiato da D/C): AdaptRule unica per Gate, Replan, NCR & Model-Update
+- **`ADP-18`** (`R` · `piccolo`): ReferenceStore Unificato in (R): ConfigAsset, Norme, Limiti/Poligoni, Tolleranze QTG, Preset & ViewTemplate
+- **`ADP-19`** (`K` · `medio`): WorkspaceBus Reattivo Unico in (K) (scenario, rev, STALE, cursor_t) + Registry
 
 ### Cosa Sblocca (Capacità & Documenti DB)
 - ✅ Flutter envelope expansion subcritica (ARMA / Zimmerman Flutter Margin, grafici V-g/V-f e cross-plot carichi M vs T).
@@ -83,20 +83,20 @@
 *Estende l'anello puro v10 con i 2 moduli architetturali di frontiera (Conversion Corridor + Real-Time HIL/SaIL) per Bell V-280, AW609, Joby S4 e VTOL UAV.*
 
 ### Pacchetto di Modifiche Incluse
-- **`ADP-03`** (`P` · `medio`): Profili di eccitazione SysID (Frequency Sweep & Orthogonal Multisine) nei TestPoint
-- **`ADP-05`** (`P` · `architetturale`): Asse nativo Multi-Mode & Conversion Corridor (Tiltrotor / Tiltwing / eVTOL)
-- **`ADP-06`** (`C` · `piccolo`): Adapter di traduzione P→D per log UAV (PX4 ULog, ArduPilot) ed EFIS GA
-- **`ADP-08`** (`C` · `grande`): Adapter Co-Simulazione esterna (Flightlab / Simulink / Gazebo / VisFly) nello spettro continuo P→D
+- **`ADP-03`** (`P` · `piccolo`): Profili di eccitazione SysID (Frequency Sweep & Orthogonal Multisine) nei TestPoint
+- **`ADP-05`** (`P` · `piccolo`): Asse nativo Multi-Mode & Conversion Corridor (Tiltrotor / Tiltwing / eVTOL)
+- **`ADP-06`** (`C` · `piccolo`): TabularImportAdapter unico per log FTI, UAV (PX4/ArduPilot CSV) ed EFIS GA
+- **`ADP-08`** (`C` · `medio`): Contratto unico CreateAdapter per Co-Simulazione esterna (Flightlab / Simulink / Gazebo)
 - **`ADP-09`** (`C` · `architetturale`): Transport Real-Time HIL / Iron-Bird / SaIL & Telemetria Live Control Room
-- **`ADP-10`** (`D` · `architetturale`): Unificazione Dati Utente in (D): Corrispondenze P↔D, Waiver, ★, Rating Pilota e Limiti Promossi
+- **`ADP-10`** (`D` · `architetturale`): Unificazione Dati Utente in (D): UserRecord unico (Rosetta, Waiver, ★, HQR/Bedford, Limiti, NCR)
 - **`ADP-11`** (`D` · `medio`): Bundle Multi-Sorgente Asincroni (Onboard FTI + Ground Acoustic Array + Video)
-- **`ADP-12`** (`D` · `grande`): Motore Derivato Spettrale & SysID (Bode, Coerenza, JIO, ARMA Flutter Margin)
-- **`ADP-13`** (`D` · `medio`): Stato Energetico & Termico Elettrico/Idrogeno (SoC, C-Rate, Fuel Cell) + UQ Scorecard
-- **`ADP-14`** (`M` · `architetturale`): (M) puro traduttore read-only D → V (legge preset/template da R, produce V concreti)
-- **`ADP-16`** (`V` · `piccolo`): Output Concreti in (V): Tabelle Plan↔Exec, QTG Proof-of-Match, Debriefing & Compliance CbS
-- **`ADP-17`** (`A` · `medio`): (A) puro traduttore V → P' (disaccoppiato da D/C) + Model Tuning Patch
-- **`ADP-18`** (`R` · `piccolo`): Convergenza in (R) di tutti gli elementi informativi comuni (defaults, ConfigAsset, Style/Unit/Template, Normative)
-- **`ADP-19`** (`K` · `grande`): Single Reactive Workspace Bus in (K) (unificazione live P → C → D → M → V → A → P')
+- **`ADP-12`** (`D` · `piccolo`): DerivedDataset generico Spettrale / Modale / UQ (FFT-Bode 1-in + import curve esterne)
+- **`ADP-13`** (`D` · `piccolo`): Canali canonici Elettrico/Idrogeno (SoC, C-Rate, Temp) & Metadati UQ Scorecard
+- **`ADP-14`** (`M` · `architetturale`): [M] puro traduttore read-only D + R → V (zero scritture inverse su D)
+- **`ADP-16`** (`V` · `piccolo`): VisualBook Unificato + ViewTemplate JSON + @media print (6/7 report) & Riassunti Concreti
+- **`ADP-17`** (`A` · `piccolo`): AdaptEngine puro V + R → P' (disaccoppiato da D/C): AdaptRule unica per Gate, Replan, NCR & Model-Update
+- **`ADP-18`** (`R` · `piccolo`): ReferenceStore Unificato in (R): ConfigAsset, Norme, Limiti/Poligoni, Tolleranze QTG, Preset & ViewTemplate
+- **`ADP-19`** (`K` · `medio`): WorkspaceBus Reattivo Unico in (K) (scenario, rev, STALE, cursor_t) + Registry
 
 ### Cosa Sblocca (Capacità & Documenti DB)
 - ✅ Asse nativo Multi-Mode & Conversion Corridor (hover → tilt/conversion angle → cruise) in (P) e (C).

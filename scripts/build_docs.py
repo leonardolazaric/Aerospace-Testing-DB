@@ -88,35 +88,39 @@ def build_gap_md(docs_db: dict, gap_db: dict) -> str:
     adps = gap_db["adaptations"]
     domains = gap_db["dago_domains"]
     lines = [
-        "# Matrice Adattamenti DAGO (Domini × TAG)",
+        "# Matrice Adattamenti DAGO v10 (Domini ordinati per Wave W1→W5 × TAG · Post-Unificazione)",
         "",
-        "Mappatura sistematica tra i **9 domini/ponti di DAGO v9** e i cluster di documenti raggruppati per `TAG: contesto`, `TAG: origine`, `TAG: classe` e `TAG: raffinamenti`.",
+        "Mappatura sistematica tra gli **8 domini dell'anello puro DAGO v10** (ordinati per dipendenza `W1: K+R → W2: D+P → W3: C → W4: M+V → W5: A`) e i cluster di documenti raggruppati per `TAG: contesto`, `TAG: origine`, `TAG: classe` e `TAG: raffinamenti`, aggiornata dopo l'analisi di unificazione.",
         "",
-        "## Riepilogo per Dominio DAGO",
+        "## Riepilogo per Dominio DAGO (Ordinato per Wave)",
         "",
-        "| Dominio | Modulo | Piccolo | Medio | Grande | Architetturale | IDs |",
-        "|---|---|---|---|---|---|---|",
+        "| Wave | Dominio | Modulo | Piccolo | Medio | Grande | Architetturale | LOC Naive → Unificate | IDs |",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for dom in domains:
         sub = [a for a in adps if a["domain"] == dom["id"]]
         c = Counter(a["cambiamento"] for a in sub)
         ids = ", ".join(a["id"] for a in sub) or "—"
+        ln = sum(a.get("loc_naive", 0) for a in sub)
+        lu = sum(a.get("loc_unified", 0) for a in sub if a.get("tier") != "Tier 2")
         lines.append(
-            f"| **{dom['id']} · {dom['name']}** | `{dom['module']}` | {c['piccolo']} | {c['medio']} | {c['grande']} | {c['architetturale']} | {ids} |"
+            f"| `{dom.get('wave','')}` | **{dom['id']} · {dom['name']}** | `{dom['module']}` | {c['piccolo']} | {c['medio']} | {c['grande']} | {c['architetturale']} | `~{ln}` → **`~{lu} LOC`** | {ids} |"
         )
 
     lines += [
         "",
-        "## Dettaglio Adattamenti (`TAG: Cambiamento` & `TAG: raffinamenti`)",
+        "## Dettaglio Adattamenti (`Wave`, `Tier`, `Cambiamento Pre → Post` & `Unificazione`)",
         "",
-        "| ID | Dominio | Cambiamento | Titolo | TAG Trigger & Raffinamenti | Documenti | Adattamento Proposto |",
+        "| ID | Wave · Dom | Tier | Cambiamento (Pre → Post) | LOC | Titolo & Nota di Unificazione | Documenti |",
         "|---|---|---|---|---|---|---|",
     ]
     for a in adps:
-        tgs = " · ".join(f"`{k}: {v}`" for k, v in a["triggered_by_tags"].items())
         dids = ", ".join(a["doc_ids"])
+        pre = a.get("cambiamento_pre", a["cambiamento"])
+        chg = f"`{a['cambiamento']}`" if pre == a["cambiamento"] else f"~~{pre}~~ → **`{a['cambiamento']}`**"
+        note = a.get("unification_note", a["adaptation"])
         lines.append(
-            f"| **{a['id']}** | `{a['domain']}` | **`{a['cambiamento']}`** | {a['title']} | {tgs} | {dids} | {a['adaptation']} |"
+            f"| **{a['id']}** | `{a.get('wave','')} · {a['domain']}` | `{a.get('tier','')}` | {chg} | `~{a.get('loc_naive',0)}→{a.get('loc_unified',0)}` | **{a['title']}** — {note} | {dids} |"
         )
     return "\n".join(lines) + "\n"
 
@@ -243,45 +247,62 @@ function renderMatrix() {{
   const adps = DB.gap.adaptations;
   const chgF = (document.getElementById("f-chg") || {{value:""}}).value;
   const domF = (document.getElementById("f-dom") || {{value:""}}).value;
+  const waveF = (document.getElementById("f-wave") || {{value:""}}).value;
+  const tierF = (document.getElementById("f-tier") || {{value:""}}).value;
   const qF = ((document.getElementById("f-q") || {{value:""}}).value || "").toLowerCase();
 
   const filtered = adps.filter(a =>
     (!chgF || a.cambiamento === chgF) &&
     (!domF || a.domain === domF) &&
+    (!waveF || a.wave === waveF) &&
+    (!tierF || a.tier === tierF) &&
     (!qF || JSON.stringify(a).toLowerCase().includes(qF))
   );
 
   const summaryCols = doms.map(d => {{
     const sub = filtered.filter(a => a.domain === d.id);
-    const pills = sub.map(a => `<span class="badge b-${{a.cambiamento}}" title="${{esc(a.title)}}">${{a.id}}</span>`).join(" ");
+    const pills = sub.map(a => {{
+      const dn = (a.cambiamento_pre && a.cambiamento_pre !== a.cambiamento) ? " ↓" : "";
+      const t2 = a.tier === "Tier 2" ? " [T2]" : "";
+      return `<span class="badge b-${{a.cambiamento}}" title="${{esc(a.title)}} · ${{esc(a.unification_note||'')}}">${{a.id}}${{dn}}${{t2}}</span>`;
+    }}).join(" ");
     return `<td>${{pills || '<span style="color:#94a3b8">—</span>'}}</td>`;
   }}).join("");
 
   el.innerHTML = `
     <div class="filters">
       <b>Filtri:</b>
-      <select id="f-dom"><option value="">Tutti i domini DAGO</option>${{doms.map(d=>`<option value="${{d.id}}" ${{domF===d.id?"selected":""}}>${{d.id}} · ${{d.name}}</option>`).join("")}}</select>
-      <select id="f-chg"><option value="">Tutti i Cambiamenti</option>${{["piccolo","medio","grande","architetturale"].map(c=>`<option value="${{c}}" ${{chgF===c?"selected":""}}>${{c}}</option>`).join("")}}</select>
-      <input id="f-q" type="search" value="${{esc(qF)}}" placeholder="Cerca TAG, raffinamenti, DOC-ID…" style="min-width:220px" />
+      <select id="f-wave"><option value="">Tutte le Wave (W1→W5)</option>${{["W1","W2","W3","W4","W5"].map(w=>`<option value="${{w}}" ${{waveF===w?"selected":""}}>${{w}}</option>`).join("")}}</select>
+      <select id="f-dom"><option value="">Tutti i domini DAGO</option>${{doms.map(d=>`<option value="${{d.id}}" ${{domF===d.id?"selected":""}}>${{d.wave||""}} · ${{d.id}} · ${{d.name}}</option>`).join("")}}</select>
+      <select id="f-tier"><option value="">Tutti i Tier</option>${{["Tier 0","Tier 1","Tier 2"].map(t=>`<option value="${{t}}" ${{tierF===t?"selected":""}}>${{t}}</option>`).join("")}}</select>
+      <select id="f-chg"><option value="">Tutti i Cambiamenti (post)</option>${{["piccolo","medio","grande","architetturale"].map(c=>`<option value="${{c}}" ${{chgF===c?"selected":""}}>${{c}}</option>`).join("")}}</select>
+      <input id="f-q" type="search" value="${{esc(qF)}}" placeholder="Cerca TAG, raffinamenti, DOC-ID…" style="min-width:200px" />
       <span style="margin-left:auto;color:#475569"><b>${{filtered.length}}</b> / ${{adps.length}} adattamenti</span>
     </div>
     <div class="card">
-      <h3 style="margin:0 0 8px">Vista per Colonna · Domini DAGO v9</h3>
-      <table><thead><tr>${{doms.map(d=>`<th>${{d.id}}<br><small>${{d.name}}</small></th>`).join("")}}</tr></thead>
+      <h3 style="margin:0 0 8px">Vista per Colonna · 8 Domini DAGO v10 ordinati per Wave (W1 → W5 · Post-Unificazione)</h3>
+      <table><thead><tr>${{doms.map(d=>`<th><span class="badge b-dom">${{d.wave||""}}</span><br>${{d.id}}<br><small>${{d.name}}</small></th>`).join("")}}</tr></thead>
       <tbody><tr>${{summaryCols}}</tr></tbody></table>
     </div>
     <div class="card">
-      <table><thead><tr><th>ID</th><th>Dominio</th><th>Cambiamento</th><th>Adattamento &amp; Gap</th><th>TAG &amp; Raffinamenti</th><th>Documenti</th></tr></thead>
-      <tbody>${{filtered.map(a=>`<tr>
-        <td><b>${{a.id}}</b></td>
-        <td><span class="badge b-dom">${{a.domain}}</span></td>
-        <td><span class="badge b-${{a.cambiamento}}">${{a.cambiamento}}</span></td>
-        <td><b>${{esc(a.title)}}</b><div style="color:#475569;margin-top:3px"><i>Gap:</i> ${{esc(a.gap)}}</div><div style="margin-top:3px"><i>Soluzione:</i> ${{esc(a.adaptation)}}</div></td>
-        <td>${{Object.entries(a.triggered_by_tags).map(([k,v])=>`<span class="badge b-tag">${{esc(k)}}: ${{esc(v)}}</span>`).join(" ")}}</td>
-        <td>${{a.doc_ids.map(id=>`<span class="badge b-tag">${{id}}</span>`).join(" ")}}</td>
-      </tr>`).join("")}}</tbody></table>
+      <table><thead><tr><th>ID · Wave</th><th>Tier · LOC</th><th>Cambiamento (Pre → Post)</th><th>Adattamento &amp; Unificazione</th><th>TAG &amp; Documenti</th></tr></thead>
+      <tbody>${{filtered.map(a=>{{
+        const pre = a.cambiamento_pre || a.cambiamento;
+        const chgHtml = pre === a.cambiamento
+          ? `<span class="badge b-${{a.cambiamento}}">${{a.cambiamento}}</span>`
+          : `<span class="badge b-tag" style="text-decoration:line-through">${{pre}}</span> → <span class="badge b-${{a.cambiamento}}">${{a.cambiamento}} ↓</span>`;
+        return `<tr>
+          <td><b>${{a.id}}</b><div style="margin-top:3px"><span class="badge b-dom">${{a.wave||""}} · ${{a.domain}}</span></div></td>
+          <td><span class="badge b-tag">${{esc(a.tier||"")}}</span><div style="font-size:11px;color:#475569;margin-top:3px">~${{a.loc_naive||0}} → <b>~${{a.loc_unified||0}} LOC</b></div></td>
+          <td>${{chgHtml}}</td>
+          <td><b>${{esc(a.title)}}</b><div style="color:#166534;margin-top:3px"><i>Unificazione:</i> ${{esc(a.unification_note||"")}}</div><div style="color:#475569;margin-top:2px"><i>Soluzione:</i> ${{esc(a.adaptation)}}</div></td>
+          <td>${{Object.entries(a.triggered_by_tags).map(([k,v])=>`<span class="badge b-tag">${{esc(k)}}: ${{esc(v)}}</span>`).join(" ")}}<div style="margin-top:4px">${{a.doc_ids.map(id=>`<span class="badge b-dom">${{id}}</span>`).join(" ")}}</div></td>
+        </tr>`;
+      }}).join("")}}</tbody></table>
     </div>`;
+  document.getElementById("f-wave").onchange = renderMatrix;
   document.getElementById("f-dom").onchange = renderMatrix;
+  document.getElementById("f-tier").onchange = renderMatrix;
   document.getElementById("f-chg").onchange = renderMatrix;
   document.getElementById("f-q").oninput = renderMatrix;
 }}
@@ -373,8 +394,14 @@ def main() -> None:
     (ROOT / "README.md").write_text(build_readme(docs_db, gap_db, scen_db), encoding="utf-8")
     (DOCS / "DAGO_GAP_MATRIX.md").write_text(build_gap_md(docs_db, gap_db), encoding="utf-8")
     (DOCS / "V10_SCENARIOS.md").write_text(build_scenarios_md(docs_db, gap_db, scen_db), encoding="utf-8")
-    (DOCS / "interactive_matrix.html").write_text(build_interactive_html(docs_db, gap_db, scen_db), encoding="utf-8")
-    print("Generated README.md, docs/DAGO_GAP_MATRIX.md, docs/V10_SCENARIOS.md, docs/interactive_matrix.html")
+    html_out = build_interactive_html(docs_db, gap_db, scen_db)
+    (DOCS / "interactive_matrix.html").write_text(html_out, encoding="utf-8")
+    for extra in (
+        pathlib.Path("/home/antigravity/leonardolazaric/OEI/dist/aerospace_testing_db_matrix.html"),
+        pathlib.Path("/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/b5d39771-0584-450c-b7fa-ed9a5d082b27/aerospace_testing_db_matrix.html"),
+    ):
+        extra.write_text(html_out, encoding="utf-8")
+    print("Generated README.md, docs/DAGO_GAP_MATRIX.md, docs/V10_SCENARIOS.md, docs/interactive_matrix.html (+ OEI/dist)")
 
 
 if __name__ == "__main__":
