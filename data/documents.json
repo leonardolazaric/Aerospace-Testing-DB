@@ -1,0 +1,621 @@
+{
+  "schema": "dago.aerospace_testing_db.documents.v1",
+  "generated_at": "2026-12-24",
+  "taxonomy": {
+    "contesto": [
+      "simulazioni per preparare le prove di volo sperimentale",
+      "prove sperimentali di volo",
+      "validazioni del simulatore rispetto ai dati di volo",
+      "simulazioni per estrapolazione oltre a dove si arriva con i dati di volo"
+    ],
+    "origine": [
+      "università/centro di ricerca",
+      "azienda privata",
+      "piccolo gruppo di lavoro o individuo"
+    ],
+    "portanza": [
+      "ala fissa",
+      "ala rotante",
+      "ala fissa + ala rotante"
+    ],
+    "peso": [
+      "micro/mini drone (<25 kg)",
+      "medium UAV / LSA (25-600 kg)",
+      "light GA / eVTOL / light heli (600-3175 kg)",
+      "medium/heavy heli & regional (3175-19000 kg)",
+      "large transport / airliner (>19000 kg)"
+    ],
+    "raffinamenti_keys": [
+      "regime_fisico",
+      "autonomia",
+      "dominio_analisi",
+      "scopo_normativo"
+    ]
+  },
+  "documents": [
+    {
+      "id": "DOC-01",
+      "title": "Rotorcraft Certification by Simulation and Analysis (RoCS)",
+      "authors": ["Gareth D. Padfield", "Mark D. White", "Linghai Lu", "Giuseppe Quaranta", "Stefan van 't Hoff", "Philipp Podzus"],
+      "year": 2025,
+      "organization": "University of Liverpool / Politecnico di Milano / DLR / NLR / Leonardo Helicopters (Springer)",
+      "url": "https://elib.dlr.de/223114/1/RCbS-Springer_978-3-031-86398-1.pdf",
+      "contesto": [
+        "validazioni del simulatore rispetto ai dati di volo",
+        "simulazioni per estrapolazione oltre a dove si arriva con i dati di volo"
+      ],
+      "origine": "università/centro di ricerca",
+      "classe": { "portanza": "ala rotante", "peso": "medium/heavy heli & regional (3175-19000 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "rigid_body_trim_oei",
+        "autonomia": "piloted_manual",
+        "dominio_analisi": "time_and_freq_domain",
+        "scopo_normativo": "cert_cs27_cs29"
+      },
+      "summary": "Comprehensive Clean Sky 2 RoCS framework defining requirements-based Certification by Simulation (CbS), fidelity metrics, validation against flight test, and credibility for CS-27/CS-29 compliance."
+    },
+    {
+      "id": "DOC-02",
+      "title": "Case Studies to Illustrate the Rotorcraft Certification by Simulation Process: CS 29/27 Category A Rejected Take-Off & Dynamic Stability",
+      "authors": ["Linghai Lu", "Gareth D. Padfield", "Mark D. White", "Philipp Podzus", "Giuseppe Quaranta", "Stefan van 't Hoff"],
+      "year": 2023,
+      "organization": "University of Liverpool / DLR / Politecnico di Milano / NLR (ERF 2023)",
+      "url": "https://re.public.polimi.it/retrieve/4fddf88e-ce88-4bb9-b7d3-f46040355a84/LULIN01-23.pdf",
+      "contesto": [
+        "validazioni del simulatore rispetto ai dati di volo",
+        "simulazioni per estrapolazione oltre a dove si arriva con i dati di volo"
+      ],
+      "origine": "università/centro di ricerca",
+      "classe": { "portanza": "ala rotante", "peso": "medium/heavy heli & regional (3175-19000 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "rigid_body_trim_oei",
+        "autonomia": "piloted_manual",
+        "dominio_analisi": "time_and_freq_domain",
+        "scopo_normativo": "cert_cs27_cs29"
+      },
+      "summary": "End-to-end CS-27/29 case studies (Cat.A RTO confined area and dynamic stability) demonstrating model validation thresholds, uncertainty quantification, and MoC compliance evidence."
+    },
+    {
+      "id": "DOC-03",
+      "title": "AW169 Loss of Tail Rotor Effectiveness Simulation",
+      "authors": ["Andrea Ragazzi", "Riccardo Bianco Mengotti", "Pietro Sabato", "Giuseppe Afruni", "Christopher Hyder"],
+      "year": 2016,
+      "organization": "Leonardo Helicopters (European Rotorcraft Forum)",
+      "url": "https://dspace-erf.nlr.nl/server/api/core/bitstreams/111fcfa9-753e-4dc4-9c6f-91ec958a11c7/content",
+      "contesto": [
+        "validazioni del simulatore rispetto ai dati di volo",
+        "simulazioni per estrapolazione oltre a dove si arriva con i dati di volo"
+      ],
+      "origine": "azienda privata",
+      "classe": { "portanza": "ala rotante", "peso": "medium/heavy heli & regional (3175-19000 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "failure_damage_tolerant",
+        "autonomia": "fbw_augmented",
+        "dominio_analisi": "time_and_freq_domain",
+        "scopo_normativo": "cert_cs27_cs29"
+      },
+      "summary": "Uses Flightlab + compiled AFCS Simulink model validated in trim, autorotation, and frequency domain across prototypes AC1/AC2 to extrapolate unflyable tail-rotor failure recovery procedures."
+    },
+    {
+      "id": "DOC-04",
+      "title": "AW139 Ship Interface: Experimental Trials and Simulations (SHOL Expansion)",
+      "authors": ["Giuseppe Quaranta", "Stefan van 't Hoff"],
+      "year": 2013,
+      "organization": "AgustaWestland / Leonardo Helicopters & NLR",
+      "url": "https://www.researchgate.net/publication/408798011_AW139_Ship_Interface_Experimental_Trials_And_Simulations",
+      "contesto": [
+        "prove sperimentali di volo",
+        "validazioni del simulatore rispetto ai dati di volo",
+        "simulazioni per estrapolazione oltre a dove si arriva con i dati di volo"
+      ],
+      "origine": "azienda privata",
+      "classe": { "portanza": "ala rotante", "peso": "medium/heavy heli & regional (3175-19000 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "ship_airwake_shol",
+        "autonomia": "piloted_manual",
+        "dominio_analisi": "piloted_sim_and_sea_trials",
+        "scopo_normativo": "cert_operational_shol"
+      },
+      "summary": "Combines at-sea experimental ship-deck trials with validated CFD ship-airwake and moving-deck piloted simulation to safely expand Ship Helicopter Operating Limitations (SHOL)."
+    },
+    {
+      "id": "DOC-05",
+      "title": "Validation of Mathematical Models for Helicopter Flight Simulators: Current and Future Challenges",
+      "authors": ["Gareth D. Padfield", "Mark D. White"],
+      "year": 2015,
+      "organization": "University of Liverpool (Aeronautical Journal / JAR-FSTD H)",
+      "url": "https://www.researchgate.net/publication/280108219_Validation_of_mathematical_models_for_helicopter_flight_simulators_current_and_future_challenges",
+      "contesto": [
+        "validazioni del simulatore rispetto ai dati di volo"
+      ],
+      "origine": "università/centro di ricerca",
+      "classe": { "portanza": "ala rotante", "peso": "medium/heavy heli & regional (3175-19000 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "rigid_body_trim_oei",
+        "autonomia": "piloted_manual",
+        "dominio_analisi": "time_and_freq_domain",
+        "scopo_normativo": "cert_fstd_qtg"
+      },
+      "summary": "Analyzes CS-FSTD(H) / JAR-FSTD-H Level D QTG tolerances (±10% typical), proof-of-match time histories, and frequency-domain fidelity criteria against flight test data."
+    },
+    {
+      "id": "DOC-06",
+      "title": "Development, Simulation, and Flight Testing of Damage Tolerant Control for Rotorcraft (ADAPT)",
+      "authors": ["Steven Nadell", "Mark B. Tischler", "Tom Berger"],
+      "year": 2023,
+      "organization": "U.S. Army DEVCOM AvMC / SJSU Research Foundation (VFS Forum 79)",
+      "url": "https://www.sjsu.edu/researchfoundation/docs/VFS_2023_Nadell.pdf",
+      "contesto": [
+        "simulazioni per preparare le prove di volo sperimentale",
+        "prove sperimentali di volo"
+      ],
+      "origine": "università/centro di ricerca",
+      "classe": { "portanza": "ala rotante", "peso": "light GA / eVTOL / light heli (600-3175 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "failure_damage_tolerant",
+        "autonomia": "fbw_augmented",
+        "dominio_analisi": "batch_and_piloted_sim",
+        "scopo_normativo": "research_experimental"
+      },
+      "summary": "Three-stage progression: offline batch fault sims, piloted survivability rating (SSR/IFES) simulator prep, and live flight test of hardover/damage-tolerant control allocation."
+    },
+    {
+      "id": "DOC-07",
+      "title": "Aircraft and Rotorcraft System Identification: Engineering Methods with Flight Test Examples (2nd Ed.)",
+      "authors": ["Mark B. Tischler", "Robert K. Remple"],
+      "year": 2012,
+      "organization": "U.S. Army Aeroflightdynamics Directorate / NASA Ames (AIAA Education Series)",
+      "url": "https://arc.aiaa.org/doi/10.2514/4.868207",
+      "contesto": [
+        "prove sperimentali di volo",
+        "validazioni del simulatore rispetto ai dati di volo"
+      ],
+      "origine": "università/centro di ricerca",
+      "classe": { "portanza": "ala rotante", "peso": "medium/heavy heli & regional (3175-19000 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "rigid_body_trim_oei",
+        "autonomia": "fbw_augmented",
+        "dominio_analisi": "frequency_domain_sysid",
+        "scopo_normativo": "research_experimental"
+      },
+      "summary": "Canonical CIFER frequency-sweep flight-test methodology: coherence checks, multi-input frequency response extraction, state-space identification, and simulator model update."
+    },
+    {
+      "id": "DOC-08",
+      "title": "E2E-Fly: An Integrated Training-to-Deployment System for End-to-End Quadrotor Control",
+      "authors": ["E2E-Fly Research Team (arXiv:2604.12916)"],
+      "year": 2026,
+      "organization": "Academic Robotics Lab (arXiv preprint)",
+      "url": "https://arxiv.org/html/2604.12916v1",
+      "contesto": [
+        "simulazioni per preparare le prove di volo sperimentale",
+        "validazioni del simulatore rispetto ai dati di volo",
+        "prove sperimentali di volo"
+      ],
+      "origine": "università/centro di ricerca",
+      "classe": { "portanza": "ala rotante", "peso": "micro/mini drone (<25 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "agile_multirotor_control",
+        "autonomia": "autonomous_uav_px4",
+        "dominio_analisi": "hil_and_sim2real",
+        "scopo_normativo": "research_experimental"
+      },
+      "summary": "Differentiable simulation + sim-to-sim + HIL validation + 4-stage sim-to-real alignment (SysID, latency compensation, domain randomization, sensor noise modeling) on agile quadrotors."
+    },
+    {
+      "id": "DOC-09",
+      "title": "NASA/FAA Helicopter Simulator Workshop Part I: Qualification Standards (AC 120-XX)",
+      "authors": ["William E. Larsen", "Robert J. Randle", "Peter V. Hwoschinsky", "Greg McGowan"],
+      "year": 1993,
+      "organization": "NASA Ames / FAA / FlightSafety International",
+      "url": "https://ntrs.nasa.gov/api/citations/19930021485/downloads/19930021485.pdf",
+      "contesto": [
+        "validazioni del simulatore rispetto ai dati di volo"
+      ],
+      "origine": "azienda privata",
+      "classe": { "portanza": "ala rotante", "peso": "medium/heavy heli & regional (3175-19000 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "rigid_body_trim_oei",
+        "autonomia": "piloted_manual",
+        "dominio_analisi": "time_domain",
+        "scopo_normativo": "cert_fstd_qtg"
+      },
+      "summary": "Industry-regulator synthesis on Bell 222 / Sikorsky S-76 commercial simulator qualification, motion/visual cueing validation, and objective flight-test data packages."
+    },
+    {
+      "id": "DOC-10",
+      "title": "The X-59 Journey to Aeroelastic Airworthiness: Freeplay, GVT, SCT and Flutter Clearance",
+      "authors": ["NASA Armstrong & Lockheed Martin X-59 Aeroelasticity Team"],
+      "year": 2026,
+      "organization": "NASA Neil A. Armstrong Flight Research Center / Lockheed Martin (IFASD-2026-0044)",
+      "url": "https://ntrs.nasa.gov/api/citations/20260003530/downloads/20260003530%20FINAL.pdf",
+      "contesto": [
+        "simulazioni per preparare le prove di volo sperimentale",
+        "simulazioni per estrapolazione oltre a dove si arriva con i dati di volo"
+      ],
+      "origine": "azienda privata",
+      "classe": { "portanza": "ala fissa", "peso": "medium/heavy heli & regional (3175-19000 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "aeroelastic_flutter",
+        "autonomia": "fbw_augmented",
+        "dominio_analisi": "fem_gvt_and_envelope",
+        "scopo_normativo": "research_experimental"
+      },
+      "summary": "Pre-flight FEM validation via control-surface freeplay tests, Ground Vibration Testing (GVT), and Structural Coupling Testing (SCT) to clear Mach 1.55 supersonic envelope expansion."
+    },
+    {
+      "id": "DOC-11",
+      "title": "Real-Time Flight Test Analysis and Techniques for the X-29A Envelope Expansion",
+      "authors": ["NASA Ames-Dryden X-29A Flight Test Team"],
+      "year": 1989,
+      "organization": "NASA Ames-Dryden Flight Research Facility (NASA TM)",
+      "url": "https://ntrs.nasa.gov/api/citations/19890004053/downloads/19890004053.pdf",
+      "contesto": [
+        "prove sperimentali di volo",
+        "simulazioni per estrapolazione oltre a dove si arriva con i dati di volo"
+      ],
+      "origine": "università/centro di ricerca",
+      "classe": { "portanza": "ala fissa", "peso": "medium/heavy heli & regional (3175-19000 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "aeroelastic_flutter",
+        "autonomia": "fbw_augmented",
+        "dominio_analisi": "realtime_telemetry_room",
+        "scopo_normativo": "research_experimental"
+      },
+      "summary": "Real-time control-room cross-plotting of bending vs torsional structural loads against strength envelopes and live flutter damping tracking enabling multiple expansion points per flight."
+    },
+    {
+      "id": "DOC-12",
+      "title": "Aerodynamic Modeling, System Identification, and Analysis of Iced Aircraft Configurations (DLR–Embraer)",
+      "authors": ["Christoph Deiler", "Patrick Ohme", "Christian Raab", "C. Mendonca"],
+      "year": 2017,
+      "organization": "DLR German Aerospace Center & Embraer (AIAA Journal of Aircraft)",
+      "url": "https://arc.aiaa.org/doi/10.2514/1.C034390",
+      "contesto": [
+        "validazioni del simulatore rispetto ai dati di volo",
+        "simulazioni per estrapolazione oltre a dove si arriva con i dati di volo"
+      ],
+      "origine": "azienda privata",
+      "classe": { "portanza": "ala fissa", "peso": "medium/heavy heli & regional (3175-19000 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "icing_degraded",
+        "autonomia": "piloted_manual",
+        "dominio_analisi": "time_domain",
+        "scopo_normativo": "cert_cs25"
+      },
+      "summary": "Identifies an incremental aerodynamic Δ-model from Embraer business jet flight data with ice shapes, then extrapolates severe asymmetric wing icing and sudden ice-shedding transients."
+    },
+    {
+      "id": "DOC-13",
+      "title": "Assessment of Advanced Flutter Flight-Test Techniques and Flutter Boundary Prediction Methods",
+      "authors": ["Michael Iovnovich", "Tzlil Nahom", "Michael Presman", "Dorin Avsaid", "Tomer Braier", "Daniella E. Raveh"],
+      "year": 2018,
+      "organization": "Israel Aerospace Industries / Technion (AIAA Journal of Aircraft)",
+      "url": "https://arc.aiaa.org/doi/abs/10.2514/1.C035203",
+      "contesto": [
+        "prove sperimentali di volo",
+        "simulazioni per estrapolazione oltre a dove si arriva con i dati di volo"
+      ],
+      "origine": "azienda privata",
+      "classe": { "portanza": "ala fissa", "peso": "medium/heavy heli & regional (3175-19000 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "aeroelastic_flutter",
+        "autonomia": "piloted_manual",
+        "dominio_analisi": "frequency_domain_sysid",
+        "scopo_normativo": "cert_cs25"
+      },
+      "summary": "Compares subcritical flutter boundary extrapolation methods (modal damping, Zimmerman-Weissenburger Flutter Margin, ARMA parametric estimation) from sparse turbulence-excited records."
+    },
+    {
+      "id": "DOC-14",
+      "title": "Aircraft Active Flutter Suppression: State of the Art and Technology Maturation Needs",
+      "authors": ["Eli Livne"],
+      "year": 2018,
+      "organization": "University of Washington (AIAA Journal of Aircraft)",
+      "url": "https://arc.aiaa.org/doi/10.2514/1.C034442",
+      "contesto": [
+        "simulazioni per preparare le prove di volo sperimentale",
+        "prove sperimentali di volo"
+      ],
+      "origine": "università/centro di ricerca",
+      "classe": { "portanza": "ala fissa", "peso": "large transport / airliner (>19000 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "aeroelastic_flutter",
+        "autonomia": "fbw_augmented",
+        "dominio_analisi": "frequency_domain_sysid",
+        "scopo_normativo": "cert_cs25"
+      },
+      "summary": "Reviews aeroservoelastic flight-test interactions (including Boeing 787 maneuver load control coupling and X-53 stuck flap tests) and uncertainty-quantified flutter clearance."
+    },
+    {
+      "id": "DOC-15",
+      "title": "Design and Piloted Simulator Evaluation of Model-Independent Stall Recovery Guidance",
+      "authors": ["NASA Langley & FAA UPRT Research Team"],
+      "year": 2019,
+      "organization": "NASA Langley Research Center / FAA (26 Airline Pilots, Boeing & Airbus)",
+      "url": "https://www.researchgate.net/publication/330200907_Design_and_Piloted_Simulator_Evaluation_Results_of_Model_Independent_Stall_Recovery_Guidance",
+      "contesto": [
+        "simulazioni per preparare le prove di volo sperimentale",
+        "simulazioni per estrapolazione oltre a dove si arriva con i dati di volo"
+      ],
+      "origine": "università/centro di ricerca",
+      "classe": { "portanza": "ala fissa", "peso": "large transport / airliner (>19000 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "post_stall_uprt",
+        "autonomia": "fbw_augmented",
+        "dominio_analisi": "piloted_sim_and_sea_trials",
+        "scopo_normativo": "cert_fstd_qtg"
+      },
+      "summary": "Piloted full-flight simulator campaign with 26 commercial airline pilots (Boeing/Airbus) evaluating extended-envelope post-stall recovery and UPRT compliance."
+    },
+    {
+      "id": "DOC-16",
+      "title": "Design and Piloted Simulation of Envelope-Protected Control for Flying-V Commercial Aircraft",
+      "authors": ["Atmaca et al. (TU Delft Flight Performance & Propulsion)"],
+      "year": 2026,
+      "organization": "Delft University of Technology (SIMONA Research Simulator)",
+      "url": "https://research.tudelft.nl/files/285328098/atmaca-et-al-2026-design-and-piloted-simulation-of-envelope-protected-control-for-flying-wing-aircraft.pdf",
+      "contesto": [
+        "simulazioni per preparare le prove di volo sperimentale"
+      ],
+      "origine": "università/centro di ricerca",
+      "classe": { "portanza": "ala fissa", "peso": "large transport / airliner (>19000 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "post_stall_uprt",
+        "autonomia": "fbw_augmented",
+        "dominio_analisi": "piloted_sim_and_sea_trials",
+        "scopo_normativo": "cert_cs25"
+      },
+      "summary": "6-DOF moving-base simulator evaluation of INDI normal-law flight controls and AoA/bank/load-factor envelope protections on a commercial flying-wing concept across CG and speed sweeps."
+    },
+    {
+      "id": "DOC-17",
+      "title": "Flight Test Validation of an AI-Based Digital Co-Pilot (DARWIN IDCP on Pipistrel Panthera)",
+      "authors": ["SESAR3 DARWIN Consortium & Pipistrel Italia Flight Test Team"],
+      "year": 2026,
+      "organization": "SESAR 3 JU / Pipistrel Italia (Gorizia Airport)",
+      "url": "https://www.sesarju.eu/sites/default/files/documents/sid/2026/papers/SIDS_2026_paper__76%20v1.pdf",
+      "contesto": [
+        "prove sperimentali di volo"
+      ],
+      "origine": "azienda privata",
+      "classe": { "portanza": "ala fissa", "peso": "light GA / eVTOL / light heli (600-3175 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "human_factors_workload",
+        "autonomia": "human_ai_teaming",
+        "dominio_analisi": "mixed_telemetry_and_qualitative",
+        "scopo_normativo": "cert_cs23_ai"
+      },
+      "summary": "Human-in-the-loop CS-23 flight test combining Garmin telemetry, cockpit facial video, Modified Bedford Workload Scale ratings, and scripted emergency/incapacitation scenarios."
+    },
+    {
+      "id": "DOC-18",
+      "title": "Advances in Aircraft System Identification at NASA Langley Research Center",
+      "authors": ["Eugene A. Morelli", "Jared A. Grauer"],
+      "year": 2023,
+      "organization": "NASA Langley Research Center (AIAA Journal of Aircraft)",
+      "url": "https://arc.aiaa.org/doi/10.2514/1.C037274",
+      "contesto": [
+        "prove sperimentali di volo",
+        "validazioni del simulatore rispetto ai dati di volo"
+      ],
+      "origine": "università/centro di ricerca",
+      "classe": { "portanza": "ala fissa", "peso": "light GA / eVTOL / light heli (600-3175 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "rigid_body_trim_oei",
+        "autonomia": "fbw_augmented",
+        "dominio_analisi": "frequency_domain_sysid",
+        "scopo_normativo": "research_experimental"
+      },
+      "summary": "Orthogonal phase-optimized multisine input design for rapid simultaneous multi-axis flight-test system identification and real-time stability derivative estimation."
+    },
+    {
+      "id": "DOC-19",
+      "title": "Flight Testing of 65 kg T-FLEX Subscale Flutter Demonstrator (FLEXOP / FLiPASED)",
+      "authors": ["TUM Flight System Dynamics Team (referencing Sobron, Lundström, Krus)"],
+      "year": 2020,
+      "organization": "Technical University of Munich / FLEXOP Consortium (ICAS 2020)",
+      "url": "https://mediatum.ub.tum.de/doc/1639237/s4bo3lqu265ii6jauc03cs8i2.ICAS2020_0707_paper.pdf",
+      "contesto": [
+        "prove sperimentali di volo",
+        "validazioni del simulatore rispetto ai dati di volo"
+      ],
+      "origine": "università/centro di ricerca",
+      "classe": { "portanza": "ala fissa", "peso": "medium UAV / LSA (25-600 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "aeroelastic_flutter",
+        "autonomia": "autonomous_uav_px4",
+        "dominio_analisi": "automated_leg_segmentation",
+        "scopo_normativo": "research_experimental"
+      },
+      "summary": "Automated straight-leg trajectory segmentation via smoothed turn-rate, post-flight envelope exceedance checking, and automatic Preliminary Flight Test Report generation for debriefing."
+    },
+    {
+      "id": "DOC-20",
+      "title": "Flight-Test System Identification Techniques and Applications for Small, Low-Cost, Fixed-Wing Aircraft",
+      "authors": ["Benjamin M. Simmons"],
+      "year": 2023,
+      "organization": "NASA Langley Research Center (AIAA Journal of Aircraft)",
+      "url": "https://arc.aiaa.org/doi/10.2514/1.C037260",
+      "contesto": [
+        "prove sperimentali di volo",
+        "validazioni del simulatore rispetto ai dati di volo"
+      ],
+      "origine": "piccolo gruppo di lavoro o individuo",
+      "classe": { "portanza": "ala fissa", "peso": "micro/mini drone (<25 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "rigid_body_trim_oei",
+        "autonomia": "autonomous_uav_px4",
+        "dominio_analisi": "time_and_freq_domain",
+        "scopo_normativo": "research_experimental"
+      },
+      "summary": "Low-cost PX4/COTS instrumentation flight-test SysID workflow for small fixed-wing UAVs, including sensor fusion, airdata calibration, and compact aerodynamic model validation."
+    },
+    {
+      "id": "DOC-21",
+      "title": "Flight Test Instrumentation System for Small UAS System Identification",
+      "authors": ["Vinicius G. Goecks", "John Valasek"],
+      "year": 2017,
+      "organization": "Texas A&M University (Small UAS Research Group)",
+      "url": "https://www.researchgate.net/publication/319024815_Flight_test_instrumentation_system_for_small_UAS_system_identification",
+      "contesto": [
+        "prove sperimentali di volo"
+      ],
+      "origine": "piccolo gruppo di lavoro o individuo",
+      "classe": { "portanza": "ala fissa", "peso": "micro/mini drone (<25 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "rigid_body_trim_oei",
+        "autonomia": "autonomous_uav_px4",
+        "dominio_analisi": "time_domain",
+        "scopo_normativo": "research_experimental"
+      },
+      "summary": "Dedicated lightweight FTI pod (DFTI) running alongside ArduPilot/PX4 to overcome low autopilot logging rates and clock-sync skew on small UAS."
+    },
+    {
+      "id": "DOC-22",
+      "title": "Flight Test Guidelines for Homebuilt / Experimental Aircraft & Phase 1 Test Cards",
+      "authors": ["Desmond Barker", "Vaughan Askue", "EAA Flight Test Committee"],
+      "year": 2015,
+      "organization": "Independent / Experimental Aircraft Association (EAA) & FAA AC 90-89B",
+      "url": "https://www.researchgate.net/profile/Desmond-Barker/publication/261136416_Flight_Test_Guidelines_for_HomebuiltExperimental_Aircraft/links/577e334508aed807ae7ae56e/Flight-Test-Guidelines-for-HomebuiltExperimental-Aircraft.pdf",
+      "contesto": [
+        "prove sperimentali di volo"
+      ],
+      "origine": "piccolo gruppo di lavoro o individuo",
+      "classe": { "portanza": "ala fissa", "peso": "light GA / eVTOL / light heli (600-3175 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "rigid_body_trim_oei",
+        "autonomia": "piloted_manual",
+        "dominio_analisi": "manual_kneeboard_and_efis",
+        "scopo_normativo": "homebuilt_phase1"
+      },
+      "summary": "Practical build-up Phase 1 test cards for individual builders/small teams: taxi tests, cooling, airspeed calibration, stall speed, W&B CG envelope, and progressive envelope expansion."
+    },
+    {
+      "id": "DOC-23",
+      "title": "Flight Test Techniques for the Assessment of Fixed-Wing Aircraft Flying Qualities (STO-AG-300-V33)",
+      "authors": ["NATO STO SCI-256 / USAF Test Pilot School Authors"],
+      "year": 2020,
+      "organization": "NATO Science and Technology Organization / USAF TPS",
+      "url": "https://publications.sto.nato.int/publications/STO%20Technical%20Reports/STO-AG-300-V33/$$AG-300-V33-ALL.pdf",
+      "contesto": [
+        "simulazioni per preparare le prove di volo sperimentale",
+        "prove sperimentali di volo"
+      ],
+      "origine": "università/centro di ricerca",
+      "classe": { "portanza": "ala fissa", "peso": "medium/heavy heli & regional (3175-19000 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "handling_qualities_pio",
+        "autonomia": "fbw_augmented",
+        "dominio_analisi": "time_and_freq_domain",
+        "scopo_normativo": "cert_mil_std"
+      },
+      "summary": "Structured 3-step Flying & Handling Qualities methodology: Step 1 open-loop, Step 2 PIO resistance, Step 3 closed-loop Cooper-Harper pilot-in-the-loop operational evaluation."
+    },
+    {
+      "id": "DOC-24",
+      "title": "Bell V-280 Valor Hover Flight Dynamics Model Validation and Update with Flight Test Data (JIO Method)",
+      "authors": ["Mark J. S. Lopez", "Mark B. Tischler", "Caitlin Duffy", "Paul Ruckel"],
+      "year": 2021,
+      "organization": "Bell Textron / U.S. Army DEVCOM AvMC / SJSU (VFS Forum 77)",
+      "url": "https://www.sjsu.edu/researchfoundation/docs/VFS_2021_Lopez.pdf",
+      "contesto": [
+        "prove sperimentali di volo",
+        "validazioni del simulatore rispetto ai dati di volo"
+      ],
+      "origine": "azienda privata",
+      "classe": { "portanza": "ala fissa + ala rotante", "peso": "medium/heavy heli & regional (3175-19000 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "transition_corridor",
+        "autonomia": "fbw_augmented",
+        "dominio_analisi": "frequency_domain_sysid",
+        "scopo_normativo": "cert_mil_std"
+      },
+      "summary": "Validates low-fidelity, physics-based, and SIL models of the V-280 tiltrotor using automated virtual-effector frequency sweeps downstream of the mixer and Joint Input-Output SysID."
+    },
+    {
+      "id": "DOC-25",
+      "title": "AW609 Simulation and Integration Laboratory (SaIL): HIL Verification of Fly-by-Wire Failure Conditions",
+      "authors": ["Leonardo Helicopters AW609 VMS & SaIL Team"],
+      "year": 2022,
+      "organization": "Leonardo Helicopters (SAE Technical Paper SM-2022-CMPLX-1157)",
+      "url": "https://saemobilus.sae.org/papers/simulation-integration-laboratory-sail-testing-integrated-cockpit-fly-wire-sm-2022-cmplx-1157",
+      "contesto": [
+        "simulazioni per preparare le prove di volo sperimentale",
+        "simulazioni per estrapolazione oltre a dove si arriva con i dati di volo"
+      ],
+      "origine": "azienda privata",
+      "classe": { "portanza": "ala fissa + ala rotante", "peso": "medium/heavy heli & regional (3175-19000 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "failure_damage_tolerant",
+        "autonomia": "fbw_augmented",
+        "dominio_analisi": "hil_ironbird_sail",
+        "scopo_normativo": "cert_powered_lift"
+      },
+      "summary": "Hardware-in-the-loop SaIL rig with real FBW computers & cockpit to verify unsafe FCS failure transients, crew recognition, and emergency procedures across helicopter/airplane modes."
+    },
+    {
+      "id": "DOC-26",
+      "title": "Acoustic Flight Test of the Joby Aviation Advanced Air Mobility Prototype Vehicle (AIAA 2022-3036)",
+      "authors": ["Kyle A. Pascioni", "Michael E. Watts", "M. Houston", "A. Lind", "J. H. Stephenson", "Jeremy J. Bain"],
+      "year": 2022,
+      "organization": "NASA Langley Research Center & Joby Aviation (AIAA/CEAS Aeroacoustics)",
+      "url": "https://arc.aiaa.org/doi/10.2514/6.2022-3036",
+      "contesto": [
+        "prove sperimentali di volo",
+        "validazioni del simulatore rispetto ai dati di volo"
+      ],
+      "origine": "azienda privata",
+      "classe": { "portanza": "ala fissa + ala rotante", "peso": "light GA / eVTOL / light heli (600-3175 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "aeroacoustics_and_transition",
+        "autonomia": "fbw_augmented",
+        "dominio_analisi": "ground_array_plus_onboard_fti",
+        "scopo_normativo": "cert_powered_lift"
+      },
+      "summary": "Synchronizes 50+ ground microphone arrays with onboard Joby S4 tilt-propeller telemetry across hover, transition, departure, and approach to validate AAM acoustic/flight models."
+    },
+    {
+      "id": "DOC-27",
+      "title": "Full Envelope System Identification of a VTOL Tailsitter UAV",
+      "authors": ["Thomas Stastny", "Roland Siegwart"],
+      "year": 2020,
+      "organization": "ETH Zurich Autonomous Systems Lab",
+      "url": "https://www.researchgate.net/publication/348241644_Full_Envelope_System_Identification_of_a_VTOL_Tailsitter_UAV",
+      "contesto": [
+        "prove sperimentali di volo",
+        "validazioni del simulatore rispetto ai dati di volo"
+      ],
+      "origine": "università/centro di ricerca",
+      "classe": { "portanza": "ala fissa + ala rotante", "peso": "micro/mini drone (<25 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "transition_corridor",
+        "autonomia": "autonomous_uav_px4",
+        "dominio_analisi": "time_domain",
+        "scopo_normativo": "research_experimental"
+      },
+      "summary": "Full-envelope flight-test procedure covering hover, high-AoA pitch-over transition, and cruise on a small VTOL tailsitter UAV with PX4 logging and post-stall aerodynamic identification."
+    },
+    {
+      "id": "DOC-28",
+      "title": "Design and Testing of a Hydrogen Fuel-Cell VTOL Tilt-Wing UAV (NederDrone)",
+      "authors": ["Christophe De Wagter", "Bart D. W. Remes", "Ewoud Smeur", "Freek van Tienen", "Rick Ruijsink"],
+      "year": 2019,
+      "organization": "TU Delft Micro Air Vehicle Lab (IMAV 2019)",
+      "url": "https://www.imavs.org/papers/2019/6.pdf",
+      "contesto": [
+        "simulazioni per preparare le prove di volo sperimentale",
+        "prove sperimentali di volo"
+      ],
+      "origine": "piccolo gruppo di lavoro o individuo",
+      "classe": { "portanza": "ala fissa + ala rotante", "peso": "micro/mini drone (<25 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "transition_corridor",
+        "autonomia": "autonomous_uav_px4",
+        "dominio_analisi": "time_domain",
+        "scopo_normativo": "research_experimental"
+      },
+      "summary": "Small MAV lab team combining hybrid hydrogen fuel-cell energy management, tilt-wing transition corridor testing, and open-source Paparazzi autopilot flight-test iteration."
+    }
+  ]
+}

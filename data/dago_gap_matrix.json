@@ -1,0 +1,284 @@
+{
+  "schema": "dago.aerospace_testing_db.gap_matrix.v1",
+  "dago_domains": [
+    { "id": "D1",   "name": "(P)lan",             "module": "d1_plan/" },
+    { "id": "B13a", "name": "(C)reate · Exec",    "module": "b13_produce/" },
+    { "id": "B13b", "name": "(C)reate · Rosetta", "module": "b13_correspond/" },
+    { "id": "D3",   "name": "(D)ata",             "module": "d3_data/" },
+    { "id": "B35",  "name": "(M)anifest",         "module": "b35_present/" },
+    { "id": "D5",   "name": "(V)isual",           "module": "d5_views/" },
+    { "id": "B51",  "name": "(A)dapt",            "module": "b51_adapt/" },
+    { "id": "K",    "name": "(K)ernel",           "module": "kernel/" },
+    { "id": "R",    "name": "(R)eference",        "module": "refs/" }
+  ],
+  "adaptations": [
+    {
+      "id": "ADP-01",
+      "domain": "D1",
+      "cambiamento": "piccolo",
+      "title": "Template TestCard leggeri Phase-1 / UAV (EFIS, PX4, kneeboard)",
+      "triggered_by_tags": {
+        "origine": "piccolo gruppo di lavoro o individuo",
+        "contesto": "prove sperimentali di volo",
+        "raffinamenti": "homebuilt_phase1 | autonomous_uav_px4"
+      },
+      "doc_ids": ["DOC-20", "DOC-21", "DOC-22"],
+      "gap": "I 5 slot D1 attuali assumono sempre riferimenti formali W&B/DEM/RFM da certificazione CS-29, troppo pesanti per team UAV o costruttori amatoriali Phase 1.",
+      "adaptation": "Introdurre profili di validazione D1 (`cert_strict` vs `experimental_lean`) con slot opzionali e template TestCard Phase 1 / PX4."
+    },
+    {
+      "id": "ADP-02",
+      "domain": "D1",
+      "cambiamento": "medio",
+      "title": "Estensione Slot 3/4 per Ship-Deck mobile & CFD Airwake (SHOL)",
+      "triggered_by_tags": {
+        "classe": "ala rotante · medium/heavy heli",
+        "contesto": "simulazioni per estrapolazione oltre a dove si arriva con i dati di volo",
+        "raffinamenti": "ship_airwake_shol"
+      },
+      "doc_ids": ["DOC-04"],
+      "gap": "Slot 4 Terrain è oggi un DEM statico; nelle prove nave-elicottero (SHOL) il ponte rolla/beccheggia e il vento relativo dipende dalla scia CFD della nave.",
+      "adaptation": "Estendere `terrain.ref` con `moving_deck_profile` (roll/pitch/heave sea-state) e `airwake_cfd_ref` (vento relativo nave × prua)."
+    },
+    {
+      "id": "ADP-03",
+      "domain": "D1",
+      "cambiamento": "medio",
+      "title": "Profili di eccitazione SysID (Frequency Sweep & Orthogonal Multisine) nei TestPoint",
+      "triggered_by_tags": {
+        "contesto": "validazioni del simulatore rispetto ai dati di volo",
+        "raffinamenti": "frequency_domain_sysid"
+      },
+      "doc_ids": ["DOC-07", "DOC-18", "DOC-24"],
+      "gap": "I TestPoint D1 descrivono condizioni trim/manovra ma non codificano input di eccitazione SysID (banda f_min..f_max, ampiezza, fase multisine, iniezione a valle del mixer).",
+      "adaptation": "Aggiungere `excitation_spec` (`doublet | freq_sweep | multisine`, `f_range_hz`, `injection_point: stick | effector`) su `ReqItem` e `TestPoint`."
+    },
+    {
+      "id": "ADP-04",
+      "domain": "D1",
+      "cambiamento": "medio",
+      "title": "Overlay Δ-Model per degradazioni (Ghiaccio asimmetrico, Ice-Shedding, Danni/Hardover)",
+      "triggered_by_tags": {
+        "contesto": "simulazioni per estrapolazione oltre a dove si arriva con i dati di volo",
+        "raffinamenti": "icing_degraded | failure_damage_tolerant"
+      },
+      "doc_ids": ["DOC-03", "DOC-06", "DOC-12"],
+      "gap": "D1 modella `fault_events[]` puntuali, ma non supporta un `delta_model_ref` parametrico componibile (es. accumulo ghiaccio ala sx/dx, shedding improvviso, riduzione efficacia rotore di coda).",
+      "adaptation": "Aggiungere `degradation_overlay` (riferimento a Δ-model + severità per superficie + trigger temporale) nello Slot 1 Aircraft / Faults."
+    },
+    {
+      "id": "ADP-05",
+      "domain": "D1",
+      "cambiamento": "architetturale",
+      "title": "Asse di stato Multi-Mode & Conversion Corridor (Tiltrotor / Tiltwing / eVTOL)",
+      "triggered_by_tags": {
+        "classe": "ala fissa + ala rotante",
+        "contesto": "simulazioni per preparare le prove di volo sperimentale",
+        "raffinamenti": "transition_corridor"
+      },
+      "doc_ids": ["DOC-24", "DOC-25", "DOC-26", "DOC-27", "DOC-28"],
+      "gap": "D1/K assumono un solo modo aerodinamico per TestPoint; negli ibridi ala fissa+rotante l'inviluppo è governato dall'angolo di conversione (nacelle/tilt angle vs IAS) e dalla miscelazione di effettori ridondanti.",
+      "adaptation": "Introdurre `flight_mode_axis` (`hover | conversion(angle_deg) | cruise`) e `control_allocation_ref` come dimensione nativa di `TestPoint`, `CompactSpec (sweep)` e `PreCheckEngine`."
+    },
+    {
+      "id": "ADP-06",
+      "domain": "B13a",
+      "cambiamento": "piccolo",
+      "title": "Adapter di Ingest nativi per log UAV (PX4 ULog, ArduPilot DataFlash) ed EFIS GA",
+      "triggered_by_tags": {
+        "origine": "piccolo gruppo di lavoro o individuo",
+        "contesto": "prove sperimentali di volo",
+        "raffinamenti": "autonomous_uav_px4 | manual_kneeboard_and_efis"
+      },
+      "doc_ids": ["DOC-20", "DOC-21", "DOC-22", "DOC-27", "DOC-28"],
+      "gap": "`RealIngestAdapter` oggi gestisce solo CSV/FTI tabellari con singolo clock; i log PX4/ArduPilot/Garmin hanno topic multi-rate e offset di clock tra autopilota e pod DFTI.",
+      "adaptation": "Aggiungere profili `SchemaReconciler` pre-mappati per PX4 ULog/CSV, ArduPilot e Garmin EFIS con allineamento temporale cross-correlation."
+    },
+    {
+      "id": "ADP-07",
+      "domain": "B13a",
+      "cambiamento": "medio",
+      "title": "Segmentazione automatica dei voli continui in Leg/Manovre (Turn-Rate Slicer)",
+      "triggered_by_tags": {
+        "classe": "ala fissa · medium UAV / LSA",
+        "contesto": "prove sperimentali di volo",
+        "raffinamenti": "automated_leg_segmentation"
+      },
+      "doc_ids": ["DOC-19", "DOC-20"],
+      "gap": "Lo slicer continuo attuale è manuale; nelle campagne UAV/subscale i voli hanno decine di tratte rettilinee separate da virate strette.",
+      "adaptation": "Implementare `auto_slice_straight_legs(turn_rate_thresh)` in `RealIngestAdapter` che estrae automaticamente i `RecordData` con tabella sintetica per leg."
+    },
+    {
+      "id": "ADP-08",
+      "domain": "B13a",
+      "cambiamento": "grande",
+      "title": "Bridge Co-Simulazione esterna (Flightlab / Simulink / Gazebo / VisFly) oltre al SIM interno",
+      "triggered_by_tags": {
+        "origine": "azienda privata | università/centro di ricerca",
+        "contesto": "validazioni del simulatore rispetto ai dati di volo",
+        "raffinamenti": "hil_and_sim2real | cert_cs27_cs29"
+      },
+      "doc_ids": ["DOC-03", "DOC-08", "DOC-16", "DOC-24"],
+      "gap": "`SimOrchestrator` esegue solo il modello fisico Python/JS integrato; industria e ricerca usano Flightlab, MATLAB/Simulink, Gazebo o SIMONA.",
+      "adaptation": "Definire un'interfaccia plugin `ExternalSimAdapter` (FMI/FMU o batch JSON/HDF5 runner) che mantiene invariato il contratto `card_snapshot → TestResult + manifest`."
+    },
+    {
+      "id": "ADP-09",
+      "domain": "B13a",
+      "cambiamento": "architetturale",
+      "title": "Interfaccia Real-Time HIL / Iron-Bird / SaIL & Telemetria Live Control Room",
+      "triggered_by_tags": {
+        "contesto": "simulazioni per preparare le prove di volo sperimentale | prove sperimentali di volo",
+        "raffinamenti": "hil_ironbird_sail | realtime_telemetry_room"
+      },
+      "doc_ids": ["DOC-11", "DOC-25"],
+      "gap": "B13a è oggi strettamente batch/offline; X-29A/X-59 control room e AW609 SaIL richiedono streaming live a bassa latenza con injection guasti hardware-in-the-loop.",
+      "adaptation": "Aggiungere un transport opzionale `LiveStreamAdapter` (WebSocket/UDP ring-buffer) che scrive in `D3` a blocchi immutabili mentre alimenta `B35` in tempo reale."
+    },
+    {
+      "id": "ADP-10",
+      "domain": "B13b",
+      "cambiamento": "piccolo",
+      "title": "Profili di tolleranza FSTD QTG (±10% / Proof-of-Match) e Multi-Prototype (AC1/AC2)",
+      "triggered_by_tags": {
+        "contesto": "validazioni del simulatore rispetto ai dati di volo",
+        "raffinamenti": "cert_fstd_qtg | cert_cs27_cs29"
+      },
+      "doc_ids": ["DOC-03", "DOC-05", "DOC-09"],
+      "gap": "`rosetta_tolerances.json` ha tolleranze fisse per punti statici; i QTG CS-FSTD(H/A) richiedono tolleranze percentuali o per banda su time-history e confronti multi-prototipo (AC1 vs AC2).",
+      "adaptation": "Estendere `RosettaEngine` con `tolerance_profile` (`static_abs | qtg_pct_band | freq_bode_envelope`) e chiave `aircraft_msn` nel battesimo `★`."
+    },
+    {
+      "id": "ADP-11",
+      "domain": "B13b",
+      "cambiamento": "medio",
+      "title": "Corrispondenza Multi-Sorgente Asincrona (Onboard FTI + Ground Acoustic Array + Video)",
+      "triggered_by_tags": {
+        "classe": "ala fissa + ala rotante | ala fissa",
+        "contesto": "prove sperimentali di volo",
+        "raffinamenti": "ground_array_plus_onboard_fti | mixed_telemetry_and_qualitative"
+      },
+      "doc_ids": ["DOC-17", "DOC-26"],
+      "gap": "Rosetta collega 1 `TestPoint` a `Record` omogenei; test acustici Joby (50+ microfoni a terra) o DARWIN IDCP (video + Garmin + questionari) combinano sorgenti eterogenee sincronizzate su GPS time.",
+      "adaptation": "Introdurre `CompositeRecordBundle` in B13b/D3 per raggruppare stream onboard, array a terra e rating soggettivi sotto un unico link Rosetta."
+    },
+    {
+      "id": "ADP-12",
+      "domain": "D3",
+      "cambiamento": "piccolo",
+      "title": "Tabella Log dedicata ai Rating Soggettivi Pilota (Cooper-Harper, Bedford, SSR/IFES)",
+      "triggered_by_tags": {
+        "contesto": "prove sperimentali di volo | simulazioni per preparare le prove di volo sperimentale",
+        "raffinamenti": "handling_qualities_pio | human_factors_workload | failure_damage_tolerant"
+      },
+      "doc_ids": ["DOC-06", "DOC-16", "DOC-17", "DOC-23"],
+      "gap": "Le 4 `LogTable` D3 coprono CAS, annotazioni/tag, FTI e audit, ma non hanno schema strutturato per scale di valutazione pilota (HQR Cooper-Harper 1–10, Bedford Workload, PIO rating, SSR).",
+      "adaptation": "Aggiungere schema tipizzato `pilot_rating` in `LogTable` (scala, punteggio, pilota, commento, link a `Record` e `TestPoint`)."
+    },
+    {
+      "id": "ADP-13",
+      "domain": "D3",
+      "cambiamento": "grande",
+      "title": "Motore di Analisi in Frequenza & SysID (Bode, Coerenza, JIO, ARMA Flutter Margin)",
+      "triggered_by_tags": {
+        "contesto": "validazioni del simulatore rispetto ai dati di volo | simulazioni per estrapolazione oltre a dove si arriva con i dati di volo",
+        "raffinamenti": "frequency_domain_sysid | aeroelastic_flutter"
+      },
+      "doc_ids": ["DOC-03", "DOC-07", "DOC-13", "DOC-18", "DOC-24"],
+      "gap": "`PostProcessPipeline` oggi esegue calcoli time-domain e fit polinomiali scalari; mancano blocchi spettrali (FFT/Welch, risposta in frequenza, coerenza γ², JIO per effettori ridondanti, ARMA/Zimmerman Flutter Margin).",
+      "adaptation": "Aggiungere `DerivedOutput.kind = 'frf_bode' | 'modal_damping'` e blocchi `BlockEngine` per FFT/coerenza, Flutter Margin e stima smorzamento modale con bande di confidenza."
+    },
+    {
+      "id": "ADP-14",
+      "domain": "D3",
+      "cambiamento": "medio",
+      "title": "Stato Energetico & Termico Elettrico/Idrogeno (Battery SoC, C-Rate, Fuel Cell) come canali first-class",
+      "triggered_by_tags": {
+        "classe": "ala fissa + ala rotante | micro/mini drone",
+        "contesto": "simulazioni per preparare le prove di volo sperimentale | prove sperimentali di volo",
+        "raffinamenti": "transition_corridor"
+      },
+      "doc_ids": ["DOC-26", "DOC-28"],
+      "gap": "Il modello energetico attuale è orientato al carburante/massa; eVTOL e droni a idrogeno dipendono da State-of-Charge (SoC), temperatura celle/motori e de-rating di potenza.",
+      "adaptation": "Estendere `CanonicalSchema` in D3 e `WorkingLimit` con grandezze elettriche/termiche (`soc_pct`, `bus_v`, `cell_temp_c`, `h2_bar`) e limiti dipendenti dallo stato."
+    },
+    {
+      "id": "ADP-15",
+      "domain": "D3",
+      "cambiamento": "medio",
+      "title": "Quantificazione dell'Incertezza & Credibilità del Modello (RoCS UQ / Sensitivity)",
+      "triggered_by_tags": {
+        "contesto": "simulazioni per estrapolazione oltre a dove si arriva con i dati di volo",
+        "raffinamenti": "cert_cs27_cs29 | cert_cs25"
+      },
+      "doc_ids": ["DOC-01", "DOC-02", "DOC-14"],
+      "gap": "`DerivedOutput.uncertainty` è un dizionario minimale; per Certification by Simulation (RoCS) servono metriche formali di errore di validazione, margine di estrapolazione e sensibilità parametrica.",
+      "adaptation": "Strutturare `CredibilityScorecard` in D3/D5 (errore validazione, distanza di estrapolazione, intervallo di confidenza 95%, stato approvazione autorità)."
+    },
+    {
+      "id": "ADP-16",
+      "domain": "B35",
+      "cambiamento": "medio",
+      "title": "Plot Specialistici: Bode/Coerenza, Flutter V-g / V-f, Cross-Plot Carichi (M vs T) e Polare SHOL",
+      "triggered_by_tags": {
+        "contesto": "validazioni del simulatore rispetto ai dati di volo | simulazioni per estrapolazione oltre a dove si arriva con i dati di volo",
+        "raffinamenti": "frequency_domain_sysid | aeroelastic_flutter | ship_airwake_shol"
+      },
+      "doc_ids": ["DOC-04", "DOC-07", "DOC-11", "DOC-13", "DOC-24"],
+      "gap": "`UnifiedPlotRenderer` copre 1D TH, 2D WAT e 3D Surface; mancano i grafici standard di aeroelasticità (V-g/V-f), SysID (Bode+coerenza), carichi strutturali (flessione vs torsione con poligono inviluppo) e polari vento SHOL.",
+      "adaptation": "Estendere `UnifiedPlotRenderer` con 4 renderer modulari (`bode_frf`, `flutter_vg`, `loads_envelope_2d`, `polar_shol`) sullo stesso `StyleEvaluator` e `DisplayUnitAdapter`."
+    },
+    {
+      "id": "ADP-17",
+      "domain": "D5",
+      "cambiamento": "piccolo",
+      "title": "Template Report Automatici: QTG Proof-of-Match, Preliminary Debriefing & Compliance CbS",
+      "triggered_by_tags": {
+        "contesto": "prove sperimentali di volo | validazioni del simulatore rispetto ai dati di volo",
+        "raffinamenti": "cert_fstd_qtg | automated_leg_segmentation | cert_cs27_cs29"
+      },
+      "doc_ids": ["DOC-01", "DOC-05", "DOC-19"],
+      "gap": "`ViewBook` oggi ha un solo template WAT; servono template pronti per QTG (CS-FSTD), Preliminary Flight Test Report post-volo (stile T-FLEX) e Dossier RoCS.",
+      "adaptation": "Aggiungere `ViewTemplate` JSON dedicati (`TPL-QTG-POM`, `TPL-PRELIM-DEBRIEF`, `TPL-ROCS-CBS`) con istanziazione 1-click."
+    },
+    {
+      "id": "ADP-18",
+      "domain": "B51",
+      "cambiamento": "medio",
+      "title": "Model Tuning Automatico (Gain/Delay & Force/Moment Increment Update) + Sim-to-Real Alignment",
+      "triggered_by_tags": {
+        "contesto": "validazioni del simulatore rispetto ai dati di volo",
+        "raffinamenti": "frequency_domain_sysid | hil_and_sim2real"
+      },
+      "doc_ids": ["DOC-08", "DOC-12", "DOC-24"],
+      "gap": "B51 oggi fa solo bump di `model_version` e genera Card Re-Sim; non propone i delta parametrici (gain/time-delay, force/moment increments, latency compensation) ricavati dalla validazione.",
+      "adaptation": "Aggiungere `ModelUpdateProposal` in B51 che esporta un patch JSON di parametri modello (`gain/delay` o `Δ-aerodinamici`) pronto per la regressione N-way."
+    },
+    {
+      "id": "ADP-19",
+      "domain": "R",
+      "cambiamento": "piccolo",
+      "title": "Catalogo R multi-normativa (CS-23, CS-25, CS-27, CS-29, CS-FSTD, SC-VTOL, GVT/FEM Baseline)",
+      "triggered_by_tags": {
+        "classe": "ala fissa | ala rotante | ala fissa + ala rotante",
+        "raffinamenti": "cert_cs25 | cert_powered_lift | fem_gvt_and_envelope"
+      },
+      "doc_ids": ["DOC-10", "DOC-15", "DOC-17", "DOC-25"],
+      "gap": "La libreria `R` attuale contiene solo CS-29/RFM elicottero; servono profili `R` per CS-25 (UPRT/flutter), SC-VTOL/Powered-Lift, CS-23 AI e baseline GVT/Freeplay pre-volo.",
+      "adaptation": "Estendere `refs/` e `defaults/moc_requirements.json` con pacchetti normativi selezionabili per classe di velivolo."
+    },
+    {
+      "id": "ADP-20",
+      "domain": "K",
+      "cambiamento": "grande",
+      "title": "Single Reactive Workspace Store (unificazione live D1 + D3 + B13b + D5 + B51 su CommandBus)",
+      "triggered_by_tags": {
+        "contesto": "simulazioni per preparare le prove di volo sperimentale | prove sperimentali di volo | validazioni del simulatore rispetto ai dati di volo | simulazioni per estrapolazione oltre a dove si arriva con i dati di volo",
+        "raffinamenti": "cross_cutting_all_classes"
+      },
+      "doc_ids": ["DOC-01", "DOC-08", "DOC-19", "DOC-24"],
+      "gap": "In v9.0 i tab `1..5` condividono parzialmente i dati seedati; per sostenere cicli reali multi-scenario (replan live, sblocco gate live, propagazione STALE automatica) serve un unico bus reattivo cross-dominio.",
+      "adaptation": "Consolidare `WorkspaceStore` nel Kernel con sottoscrizione eventi `CommandBus` (es. `d3.pipeline.done → d5.mark_stale`, `b51.gate.cleared → d1.gate.unlock`)."
+    }
+  ]
+}
