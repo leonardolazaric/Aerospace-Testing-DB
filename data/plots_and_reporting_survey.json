@@ -1,0 +1,145 @@
+{
+  "schema": "dago.aerospace_testing_db.plots_reporting_survey.v1",
+  "generated_at": "2026-12-24",
+  "rendering_primitives": [
+    { "id": "PRIM-XY",      "name": "Cartesian Multi-Track / XY",      "desc": "Assi lineari o log (Bode), multi-traccia sincronizzata, bande di tolleranza, cursori, marker eventi." },
+    { "id": "PRIM-POLAR",   "name": "Polar / Rose / Hemisphere",       "desc": "Coordinate polari (vento relativo SHOL, directivity acustica, azimuth/elevazione)." },
+    { "id": "PRIM-CONTOUR", "name": "Contour / Heatmap / Carpet / 2D", "desc": "Isolinee WAT, Carpet Plot, spettrogrammi/waterfall, impronte acustiche al suolo." },
+    { "id": "PRIM-3D",      "name": "3D Surface / Trajectory / Body",  "desc": "Superfici inviluppo 3D, traiettorie georeferenziate su DEM, BodyViz assetto/comandi." },
+    { "id": "PRIM-MATRIX",  "name": "Categorical / Matrix / Pivot",    "desc": "Tabelle Pivot ricorsive, Plan↔Exec, HQR/Bedford bar/box plots, Compliance Matrix MoC." },
+    { "id": "PRIM-OVERLAY", "name": "Boundary / Tolerance Layer",      "desc": "Strato componibile sopra le altre primitive: poligoni inviluppo (V-n, M-T, H-V, ADS-33), tubi QTG ±%, zone QualityMask." }
+  ],
+  "plot_families": [
+    {
+      "family": "1. Dominio del Tempo & Telemetria",
+      "plots": [
+        { "id": "PLT-01", "name": "1D Multi-Track Stripchart", "primitive": "PRIM-XY + PRIM-OVERLAY", "classes": ["ala fissa", "ala rotante", "ibridi"], "standards": "Universale (FTI / PX4 / EFIS)", "v9": "Parziale (1 canale)", "v10_priority": "Alta (Nucleo)", "desc": "Tracce sincronizzate sullo stesso asse tempi con cursore, bande QualityMask/fallback e marker eventi LogTable." },
+        { "id": "PLT-02", "name": "QTG Proof-of-Match (POM) con Tubo Tolleranza", "primitive": "PRIM-XY + PRIM-OVERLAY", "classes": ["ala fissa", "ala rotante"], "standards": "CS-FSTD(A/H), 14 CFR Part 60", "v9": "Assente", "v10_priority": "Alta (V10-A/B)", "desc": "Sovrapposizione Flight Test vs SIM con banda di tolleranza normativa (±10% o ±unità) e conteggio automatico sforamenti." },
+        { "id": "PLT-03", "name": "Time Playback + BodyViz / Cockpit HUD", "primitive": "PRIM-XY + PRIM-3D", "classes": ["ala fissa", "ala rotante", "ibridi"], "standards": "NASA / NTPS / Debriefing", "v9": "Presente in v8, non in v9", "v10_priority": "Media", "desc": "Playhead sincronizzato tra grafici 1D, assetto 3D/2D del velivolo, comandi pilota e posizione su mappa." }
+      ]
+    },
+    {
+      "family": "2. Prestazioni & Inviluppi Operativi",
+      "plots": [
+        { "id": "PLT-04", "name": "WAT 2D/3D Contours & Carpet Plot", "primitive": "PRIM-CONTOUR + PRIM-3D", "classes": ["ala rotante", "ibridi"], "standards": "CS-27/29, RFM", "v9": "Presente (base)", "v10_priority": "Alta (Nucleo)", "desc": "Peso massimo vs Quota e Temperatura (isolinee OEI/IGE/OGE e Carpet Plot multiparametrici)." },
+        { "id": "PLT-05", "name": "Height–Velocity (H–V) Avoid Diagram", "primitive": "PRIM-XY + PRIM-OVERLAY", "classes": ["ala rotante", "ibridi"], "standards": "CS-27.87 / CS-29.87", "v9": "Assente", "v10_priority": "Alta (V10-A)", "desc": "Altezza AGL vs Velocità IAS con regione proibita ('Dead Man's Curve') e punti di prova dimostrati." },
+        { "id": "PLT-06", "name": "Polare di Potenza / Drag Adimensionale (Cp–μ, W/σ, CL–CD)", "primitive": "PRIM-XY", "classes": ["ala rotante", "ala fissa"], "standards": "NTPS / USNTPS FTM-108 / CVSDR", "v9": "Assente", "v10_priority": "Media (V10-A/B)", "desc": "Riduzione dati prestazionali in variabili corrette (Cp vs μ a Cw costante, W/δ o polare aerodinamica CL–CD)." },
+        { "id": "PLT-07", "name": "Conversion Corridor (IAS vs Nacelle/Tilt Angle)", "primitive": "PRIM-XY + PRIM-OVERLAY", "classes": ["ibridi"], "standards": "SC-VTOL / Bell V-280 / AW609", "v9": "Assente", "v10_priority": "Alta (V10-C)", "desc": "Corridoio ammissibile tra stallo ala (bassa velocità) e limiti coppia/potenza/carichi rotore durante la transizione." },
+        { "id": "PLT-08", "name": "Energy / Battery SoC & Thermal Envelope", "primitive": "PRIM-XY + PRIM-OVERLAY", "classes": ["ibridi", "ala rotante"], "standards": "AAM / eVTOL / UAV elettrici", "v9": "Assente", "v10_priority": "Media (V10-C)", "desc": "Andamento State-of-Charge, C-rate, tensione bus e temperatura celle/motori rispetto ai limiti di de-rating." }
+      ]
+    },
+    {
+      "family": "3. Qualità di Volo & Controllo (Handling Qualities)",
+      "plots": [
+        { "id": "PLT-09", "name": "ADS-33E Bandwidth vs Phase Delay (ω_BW vs τ_p)", "primitive": "PRIM-XY + PRIM-OVERLAY", "classes": ["ala rotante", "ibridi"], "standards": "ADS-33E-PRF", "v9": "Assente", "v10_priority": "Alta (V10-A/C)", "desc": "Piano 2D con confini certificativi Level 1 / 2 / 3 per valutazione agilità e suscettibilità a PIO." },
+        { "id": "PLT-10", "name": "Cooper–Harper (HQR) / Bedford / PIO Rating Chart", "primitive": "PRIM-MATRIX", "classes": ["ala fissa", "ala rotante", "ibridi"], "standards": "ADS-33E / MIL-STD-1797 / DARWIN", "v9": "Assente", "v10_priority": "Alta (Nucleo)", "desc": "Distribuzione dei rating soggettivi pilota per Mission Task Element (min, mediana, max, zone Level 1/2/3)." },
+        { "id": "PLT-11", "name": "Control Authority & Trim Cross-Plot", "primitive": "PRIM-XY + PRIM-OVERLAY", "classes": ["ala fissa", "ala rotante", "ibridi"], "standards": "CS-23/25/27/29", "v9": "Assente", "v10_priority": "Media (V10-A/B)", "desc": "Escursione comandi (%) vs IAS / CG / vento laterale con margine residuo rispetto ai fine corsa meccanici." },
+        { "id": "PLT-12", "name": "Eigenvalue / Pole–Zero Map (s-plane)", "primitive": "PRIM-XY + PRIM-OVERLAY", "classes": ["ala fissa", "ala rotante", "ibridi"], "standards": "MIL-STD-1797 / CS-25/29", "v9": "Assente", "v10_priority": "Bassa (SysID)", "desc": "Mappa poli/zeri dei modi propri (phugoid, short-period, dutch roll) con linee di iso-smorzamento ζ e frequenza naturale." }
+      ]
+    },
+    {
+      "family": "4. Frequenza, Vibrazioni & System Identification",
+      "plots": [
+        { "id": "PLT-13", "name": "CIFER Bode + Coherence (Mag dB, Phase deg, γ²)", "primitive": "PRIM-XY + PRIM-OVERLAY", "classes": ["ala fissa", "ala rotante", "ibridi"], "standards": "Tischler CIFER / NASA Morelli", "v9": "Assente", "v10_priority": "Alta (Nucleo)", "desc": "Risposta in frequenza su asse logaritmico con soglia di coerenza γ² ≥ 0.70 e overlay modello vs dati di volo." },
+        { "id": "PLT-14", "name": "PSD / Spectrogram & Waterfall", "primitive": "PRIM-CONTOUR", "classes": ["ala fissa", "ala rotante", "ibridi"], "standards": "Vibration / Aeroacoustics", "v9": "Assente", "v10_priority": "Media", "desc": "Densità spettrale di potenza e mappa tempo-frequenza per individuare picchi armonici (1/rev, N/rev) e buffet." },
+        { "id": "PLT-15", "name": "Campbell Diagram", "primitive": "PRIM-XY + PRIM-OVERLAY", "classes": ["ala rotante", "ibridi"], "standards": "Rotor Dynamics / Propulsion", "v9": "Assente", "v10_priority": "Media (V10-A/C)", "desc": "Frequenze naturali di pale/struttura vs RPM rotore con rette di eccitazione armonica 1P, 2P, 4P per evitare coalescenze." }
+      ]
+    },
+    {
+      "family": "5. Aeroelasticità & Carichi Strutturali",
+      "plots": [
+        { "id": "PLT-16", "name": "Flutter V–g / V–f & Flutter Margin (FM vs q)", "primitive": "PRIM-XY + PRIM-OVERLAY", "classes": ["ala fissa", "ibridi"], "standards": "CS-25.629 / X-59 / FLEXOP", "v9": "Assente", "v10_priority": "Alta (V10-B)", "desc": "Andamento smorzamento modale g e frequenza f vs velocità con estrapolazione a g=0 e margine +15%." },
+        { "id": "PLT-17", "name": "V–n Maneuver & Gust Envelope", "primitive": "PRIM-XY + PRIM-OVERLAY", "classes": ["ala fissa"], "standards": "CS-23 / CS-25", "v9": "Assente", "v10_priority": "Alta (V10-B)", "desc": "Fattore di carico normale nz vs velocità EAS con confini di stallo, raffica, limit/ultimate load e punti volati." },
+        { "id": "PLT-18", "name": "Structural Loads Cross-Plot ('Potato Plot': M vs T)", "primitive": "PRIM-XY + PRIM-OVERLAY", "classes": ["ala fissa", "ala rotante"], "standards": "X-29A / Loads Clearance", "v9": "Assente", "v10_priority": "Media (V10-B)", "desc": "Momento flettente vs torcente (o taglio) tracciato dentro il poligono di resistenza strutturale della sezione." }
+      ]
+    },
+    {
+      "family": "6. Ambiente, Traiettoria & Acustica",
+      "plots": [
+        { "id": "PLT-19", "name": "SHOL Wind Polar (Relative Wind Speed × Azimuth)", "primitive": "PRIM-POLAR + PRIM-OVERLAY", "classes": ["ala rotante"], "standards": "NATO / AW139 SHOL", "v9": "Assente", "v10_priority": "Alta (V10-A)", "desc": "Polare vento relativo su ponte nave (settori Green/Red) con inviluppo operativo sicuro/cautela/limite." },
+        { "id": "PLT-20", "name": "Geo-Trajectory 2D/3D su DEM & Geofence", "primitive": "PRIM-3D + PRIM-OVERLAY", "classes": ["ala fissa", "ala rotante", "ibridi"], "standards": "T-FLEX / LIMC / UAV", "v9": "Presente in v8, parziale v9", "v10_priority": "Media (Nucleo)", "desc": "Traiettoria GPS/RTK su terreno DEM con evidenziazione straight-legs, corridoi airspace e trigger eventi." },
+        { "id": "PLT-21", "name": "Acoustic Ground Footprint / Hemisphere Contour", "primitive": "PRIM-CONTOUR + PRIM-POLAR", "classes": ["ibridi", "ala rotante"], "standards": "ICAO Annex 16 / Joby S4", "v9": "Assente", "v10_priority": "Bassa (V10-C)", "desc": "Contorni dBA / EPNdB da array microfoni a terra sincronizzati con posizione e modalità del velivolo." }
+      ]
+    },
+    {
+      "family": "7. Statistica, Copertura & Credibilità (UQ)",
+      "plots": [
+        { "id": "PLT-22", "name": "Plan ↔ Exec Coverage Matrix & Campaign Burn-Down", "primitive": "PRIM-MATRIX", "classes": ["ala fissa", "ala rotante", "ibridi"], "standards": "SFTE / DAGO", "v9": "Presente (v9.0)", "v10_priority": "Alta (Nucleo)", "desc": "Stato ON/OFF/WAIVED/MISS/UNPL per Card/Point + avanzamento temporale campagna." },
+        { "id": "PLT-23", "name": "Parity Plot (Predicted vs Measured) & Residual Histogram", "primitive": "PRIM-XY + PRIM-OVERLAY", "classes": ["ala fissa", "ala rotante", "ibridi"], "standards": "RoCS CbS / UQ", "v9": "Assente", "v10_priority": "Alta (Nucleo)", "desc": "Valore simulato vs misurato rispetto alla bisettrice 45° con bande ±errore, bias, RMSE e R²." },
+        { "id": "PLT-24", "name": "Recursive Pivot Table & Multi-Dim Heatmap", "primitive": "PRIM-MATRIX", "classes": ["ala fissa", "ala rotante", "ibridi"], "standards": "DAGO Pivot", "v9": "Presente (v9.0)", "v10_priority": "Alta (Nucleo)", "desc": "Aggregazione dinamica per configurazione × manovra × source_tier con semafori condizionali." }
+      ]
+    }
+  ],
+  "report_archetypes": [
+    {
+      "id": "RPT-01",
+      "name": "Pre-Flight Briefing & Test Card Pack",
+      "phase": "Prima del volo (da P + R)",
+      "audience": "Equipaggio, FTE, Flight Safety Officer",
+      "standards": "FAA Order 4040.26B, EAA Phase 1, NESC",
+      "key_contents": "Configurazione esatta velivolo, calibrazioni FTI, squawk aperti, limiti abort/knock-it-off, TestCard kneeboard.",
+      "v9_status": "Parziale (solo export JSON TestPlan)",
+      "v10_role": "Template (R) generato da (P) in formato stampabile HTML/PDF"
+    },
+    {
+      "id": "RPT-02",
+      "name": "Real-Time Control Room Clearance View",
+      "phase": "Durante il volo (da C live → D → M → V)",
+      "audience": "Test Director, Specialisti Strutture/Flutter/Propulsione",
+      "standards": "NASA X-29A / X-59, AW609 SaIL",
+      "key_contents": "Stripchart live, cross-plot M-T e damping g(V) con semafori Go/No-Go per autorizzare il punto successivo.",
+      "v9_status": "Assente",
+      "v10_role": "Rimandato a V10-C (richiede ADP-09 streaming real-time)"
+    },
+    {
+      "id": "RPT-03",
+      "name": "Post-Flight Quick-Look & Crew Debrief Report",
+      "phase": "Subito dopo l'atterraggio (minuti)",
+      "audience": "Pilota, FTE, Team Manutenzione",
+      "standards": "T-FLEX ICAS 2020, DLR G550 HALO (Burwitz 2014)",
+      "key_contents": "Traiettoria + leg estratti, punti ON/OFF/MISS, sforamenti limiti, anomalia sensori, delta configurazione rispetto al volo precedente (anti-amnesia storica!).",
+      "v9_status": "Assente (solo vista live non strutturata)",
+      "v10_role": "Alta priorità (Nucleo): ViewTemplate automatico 1-click in (V)"
+    },
+    {
+      "id": "RPT-04",
+      "name": "Pilot Flight Test Report (PFTR) & Qualitative Sheet",
+      "phase": "Post-volo (valutazione qualitativa)",
+      "audience": "Test Pilot, Handling Qualities Engineer",
+      "standards": "ADS-33E, MIL-STD-1797, SESAR DARWIN",
+      "key_contents": "Rating HQR, Bedford Workload, PIO, commenti per MTE agganciati alla revisione esatta della configurazione e ai record FTI.",
+      "v9_status": "Assente",
+      "v10_role": "Alta priorità (Nucleo): dati in (D) `UserRecord`, report in (V)"
+    },
+    {
+      "id": "RPT-05",
+      "name": "Qualification Test Guide (QTG / MQTG) & Proof-of-Match Book",
+      "phase": "Validazione Simulatore (FSTD)",
+      "audience": "Authority Inspector (EASA / FAA), Simulator Sponsor",
+      "standards": "CS-FSTD(A/H), 14 CFR Part 60",
+      "key_contents": "Indice rigido prove oggettive, plot Proof-of-Match con tubi di tolleranza, lista Waiver/deviazioni, firma congelata immutabile.",
+      "v9_status": "Parziale (ViewBook congelabile ma senza tubi QTG)",
+      "v10_role": "Alta priorità (V10-A/B): ViewTemplate QTG + FrozenSnapshot"
+    },
+    {
+      "id": "RPT-06",
+      "name": "Certification Compliance Dossier & MoC Report (incl. RoCS CbS)",
+      "phase": "Chiusura Certificazione",
+      "audience": "CVE, EASA / FAA Certification Team",
+      "standards": "CS-23 / CS-25 / CS-27 / CS-29 / SC-VTOL / RoCS",
+      "key_contents": "Matrice Requisiti ↔ MoC ↔ Snapshot congelati ↔ Credibility/UQ Scorecard ↔ Verdetto finale e tracciabilità configurazione.",
+      "v9_status": "Parziale (MoC base in D5)",
+      "v10_role": "Alta priorità (Nucleo/V10-A): estensione `VisualBook` + `CredibilityScorecard`"
+    },
+    {
+      "id": "RPT-07",
+      "name": "Discrepancy / NCR & Model-Update Engineering Note",
+      "phase": "Iterazione Ingegneristica (V → A → P')",
+      "audience": "Flight Mechanics, Modelling Team, FTE",
+      "standards": "DLR–Embraer, Bell V-280, NASA Product Verification",
+      "key_contents": "Elenco IssueRecord/NCR impattati, analisi gap/incertezze residue (senza nascondere dati mancanti), patch proposta ai parametri modello e lista punti di Replan/Re-Sim.",
+      "v9_status": "Parziale (JSON Adapt non impaginato)",
+      "v10_role": "Alta priorità (Nucleo): ponte documentale tra (V) e [A]"
+    }
+  ]
+}
