@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Survey Unificazione 8 Domini DAGO v10 &amp; Ordine di Sviluppo (Wave 1→5)</title>
+<style>
+  :root { --bg:#f8fafc; --panel:#ffffff; --fg:#0f172a; --muted:#475569; --border:#cbd5e1; --pri:#2563eb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); font-size:13px; line-height:1.45; }
+  .wrap { max-width:1340px; margin:0 auto; padding:20px 18px 60px; }
+  .hero { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:18px 22px; margin-bottom:16px; }
+  .kicker { font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--pri); }
+  h1 { margin:4px 0 8px; font-size:21px; }
+  h2 { margin:22px 0 10px; font-size:17px; }
+  .thesis { background:#eff6ff; border-left:4px solid var(--pri); padding:10px 14px; border-radius:8px; color:#1e3a8a; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin-top:12px; }
+  .kpi { background:#f1f5f9; border:1px solid var(--border); border-radius:9px; padding:10px 12px; }
+  .kpi b { font-size:18px; display:block; }
+  .kpi span { font-size:11px; color:var(--muted); }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:16px; overflow-x:auto; }
+  .dom-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(420px,1fr)); gap:12px; }
+  .dom-card { background:var(--panel); border:1px solid var(--border); border-top:4px solid var(--pri); border-radius:12px; padding:14px; }
+  .dom-card ul { margin:5px 0 8px; padding-left:18px; font-size:12px; }
+  .dom-card li { margin-bottom:4px; }
+  .badge { display:inline-block; padding:2px 7px; border-radius:999px; font-size:10px; font-weight:700; margin:1px; }
+  .b-ok { background:#dcfce7; color:#166534; }
+  .b-info { background:#dbeafe; color:#1d4ed8; }
+  .b-warn { background:#fef3c7; color:#92400e; }
+  .b-err { background:#fee2e2; color:#991b1b; }
+  .b-muted { background:#e2e8f0; color:#334155; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid #e2e8f0; vertical-align:top; }
+  th { font-size:10.5px; text-transform:uppercase; color:var(--muted); background:#f1f5f9; }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:10px 12px; margin-bottom:14px; align-items:center; }
+  select { border:1px solid var(--border); border-radius:6px; padding:5px 8px; font-size:12px; background:#fff; }
+  .m { font-size:11px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">Aerospace-Testing-DB · Survey Unificazione Globale (8 Domini)</div>
+    <h1>Unificazione di Tutti gli 8 Domini DAGO v10 &amp; Ordine di Sviluppo (Wave 1 → 5)</h1>
+    <div class="thesis" id="thesis"></div>
+    <div class="kpi-grid">
+      <div class="kpi"><b>~5,720 → ~1,850 LOC</b><span>Taglio codice Tier 0 dopo unificazione (-68%)</span></div>
+      <div class="kpi"><b>5 Onde (W1 → W5)</b><span>Ordine aciclico: (K+R) → (D+P) → [C] → [M]+(V) → [A]</span></div>
+      <div class="kpi"><b>+~1,100 LOC Tier 1</b><span>Estensioni opzionali on-demand (Polar2D, ULog, Co-Sim, Bundle)</span></div>
+      <div class="kpi"><b>0 riscritture</b><span>Congelare (R) e (D) prima di [M]/(V) evita rework dei grafici</span></div>
+    </div>
+  </header>
+
+  <h2>1. Grafo delle Dipendenze &amp; Ordine Obbligato di Lavoro (Wave 1 → Wave 5)</h2>
+  <div class="card">
+    <svg viewBox="0 0 1040 155" width="100%" style="background:#fff;border:1px solid #cbd5e1;border-radius:10px">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker></defs>
+<rect x="14" y="24" width="188" height="108" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>
+<rect x="14" y="24" width="188" height="26" rx="8" fill="#2563eb"/>
+<text x="24" y="41" font-size="11.5" font-weight="800" fill="#fff">W1 · K + R</text>
+<text x="24" y="70" font-size="10.5" font-weight="700" fill="#0f172a">Fondamenta Contratti & Rif</text>
+<text x="24" y="90" font-size="10" fill="#475569">Naive: ~540 LOC</text>
+<text x="24" y="108" font-size="11" font-weight="800" fill="#166534">Tier 0: ~360 LOC</text>
+<text x="24" y="124" font-size="9.5" fill="#64748b">(-33% codice)</text>
+<line x1="204" y1="78.0" x2="217" y2="78.0" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="220" y="24" width="188" height="108" rx="10" fill="#f8fafc" stroke="#7c3aed" stroke-width="2"/>
+<rect x="220" y="24" width="188" height="26" rx="8" fill="#7c3aed"/>
+<text x="230" y="41" font-size="11.5" font-weight="800" fill="#fff">W2 · D + P</text>
+<text x="230" y="70" font-size="10.5" font-weight="700" fill="#0f172a">Struttura Dati & Piano di </text>
+<text x="230" y="90" font-size="10" fill="#475569">Naive: ~2480 LOC</text>
+<text x="230" y="108" font-size="11" font-weight="800" fill="#166534">Tier 0: ~490 LOC</text>
+<text x="230" y="124" font-size="9.5" fill="#64748b">(-80% codice)</text>
+<line x1="410" y1="78.0" x2="423" y2="78.0" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="426" y="24" width="188" height="108" rx="10" fill="#f8fafc" stroke="#0891b2" stroke-width="2"/>
+<rect x="426" y="24" width="188" height="26" rx="8" fill="#0891b2"/>
+<text x="436" y="41" font-size="11.5" font-weight="800" fill="#fff">W3 · C</text>
+<text x="436" y="70" font-size="10.5" font-weight="700" fill="#0f172a">Ponte di Creazione (Sim · </text>
+<text x="436" y="90" font-size="10" fill="#475569">Naive: ~1480 LOC</text>
+<text x="436" y="108" font-size="11" font-weight="800" fill="#166534">Tier 0: ~340 LOC</text>
+<text x="436" y="124" font-size="9.5" fill="#64748b">(-77% codice)</text>
+<line x1="616" y1="78.0" x2="629" y2="78.0" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="632" y="24" width="188" height="108" rx="10" fill="#f8fafc" stroke="#059669" stroke-width="2"/>
+<rect x="632" y="24" width="188" height="26" rx="8" fill="#059669"/>
+<text x="642" y="41" font-size="11.5" font-weight="800" fill="#fff">W4 · M + V</text>
+<text x="642" y="70" font-size="10.5" font-weight="700" fill="#0f172a">Manifestazione & Visualizz</text>
+<text x="642" y="90" font-size="10" fill="#475569">Naive: ~970 LOC</text>
+<text x="642" y="108" font-size="11" font-weight="800" fill="#166534">Tier 0: ~480 LOC</text>
+<text x="642" y="124" font-size="9.5" fill="#64748b">(-51% codice)</text>
+<line x1="822" y1="78.0" x2="835" y2="78.0" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="838" y="24" width="188" height="108" rx="10" fill="#f8fafc" stroke="#d97706" stroke-width="2"/>
+<rect x="838" y="24" width="188" height="26" rx="8" fill="#d97706"/>
+<text x="848" y="41" font-size="11.5" font-weight="800" fill="#fff">W5 · A</text>
+<text x="848" y="70" font-size="10.5" font-weight="700" fill="#0f172a">Chiusura Anello & Adattame</text>
+<text x="848" y="90" font-size="10" fill="#475569">Naive: ~250 LOC</text>
+<text x="848" y="108" font-size="11" font-weight="800" fill="#166534">Tier 0: ~180 LOC</text>
+<text x="848" y="124" font-size="9.5" fill="#64748b">(-28% codice)</text>
+<text x="14" y="15" font-size="10.5" font-weight="700" fill="#475569">ORDINE DI SVILUPPO OBBLIGATO (OGNI WAVE SBLOCCA LA SUCCESSIVA SENZA RISCRITTURE)</text>
+</svg>
+    <table style="margin-top:12px">
+      <thead><tr><th>Wave</th><th>Domini</th><th>Obiettivo &amp; Perché in quest'ordine</th><th>Exit Gate (quando si passa alla Wave successiva)</th><th>Sforzo</th></tr></thead>
+      <tbody id="wave-rows"></tbody>
+    </table>
+  </div>
+
+  <h2>2. Survey di Unificazione per Singolo Dominio</h2>
+  <div class="filters">
+    <b>Filtra per Wave:</b>
+    <select id="f-wave"><option value="">Tutte le Wave (W1–W5)</option><option value="W1">W1 · K + R</option><option value="W2">W2 · D + P</option><option value="W3">W3 · C</option><option value="W4">W4 · M + V</option><option value="W5">W5 · A</option></select>
+  </div>
+  <div class="dom-grid" id="dom-grid"></div>
+</div>
+<script>
+const S = {"schema": "dago.aerospace_testing_db.domains_unification_survey.v1", "generated_at": "2026-12-24", "core_principle": "Prima si congelano contratti e dati di riferimento (K, R), poi le strutture dati e il piano (D, P), poi i connettori che producono dati (C), poi i motori di visualizzazione e report (M, V), infine la chiusura d'anello (A). Applicando lo stesso principio di unificazione visto sui grafici a tutti gli 8 domini, lo sforzo del nucleo v10 scende da ~5,550 LOC (stima ingenua per-feature) a ~1,850 LOC (Tier 0 unificato).", "build_waves": [{"wave": "W1", "name": "Wave 1 · Fondamenta Contratti & Riferimenti", "domains": ["K", "R"], "goal": "Stabilire i tipi comuni, il bus reattivo, le unità, e TUTTI gli elementi informativi dichiarativi (configurazioni versionate, norme, limiti/poligoni inviluppo, tolleranze QTG, template grafici/report).", "why_first": "Senza (R) congelato, (P) non può referenziare limiti/configurazioni, (D) non ha schemi canonici/unità e [M]/(V) non hanno poligoni né ViewTemplate da disegnare.", "exit_gate": "Schemi JSON validati in (R) + ConfigAsset versionato + OverlaySpec/ToleranceSpec/ViewTemplate + WorkspaceBus in (K).", "tier0_loc": 360, "naive_loc": 540}, {"wave": "W2", "name": "Wave 2 · Struttura Dati & Piano di Prova", "domains": ["D", "P"], "goal": "Consolidare (D) come unico contenitore per dati simulati/reali (spettro continuo source_tier + serie 1D/2D/spettrali) e dati utente (UserRecord unificato), e generalizzare (P) con assi parametrici (incluso flight_mode_axis), profili leggeri/strict e riferimenti a (R).", "why_first": "Dipende solo da (K) e (R). Blocca [C] (che deve sapere cosa scrivere in D leggendo P) e [M] (che deve leggere D).", "exit_gate": "Modello (D) con source_tier + UserRecord (log/rosetta/waiver/★/HQR/working_limit/issue) + modello (P) con config_ref, excitation_spec, degradation_ref e profili cert/lean.", "tier0_loc": 490, "naive_loc": 2480}, {"wave": "W3", "name": "Wave 3 · Ponte di Creazione (Sim · Ingest · Input Utente)", "domains": ["C"], "goal": "Unificare la traduzione P → D dietro un solo contratto CreateAdapter (sim interna/esterna, import tabellare/PX4/EFIS, auto-slicer leg, QualityMask, form UserRecord).", "why_first": "Richiede gli schemi stabili di (P) e (D). Permette di popolare (D) con dati veri prima di toccare i grafici.", "exit_gate": "Pipeline P → [C] → D funzionante su almeno 1 sim, 1 ingest FTI/UAV con auto-slicer e 1 inserimento UserRecord (HQR/Waiver/Link).", "tier0_loc": 340, "naive_loc": 1480}, {"wave": "W4", "name": "Wave 4 · Manifestazione & Visualizzazione (Grafici + Report)", "domains": ["M", "V"], "goal": "Implementare il Tier 0 unificato: Chart2D generalizzato (16/24 plot), 3 trasformazioni pure (QTG, FFT/Bode, Parity/RMSE), Pivot color-coded e VisualBook stampabile (@media print) guidato da ViewTemplate in (R).", "why_first": "Legge esclusivamente (D) e (R) in sola lettura. Fatto DOPO W1-W3 evita riscritture continue dei renderer al cambiare dei dati.", "exit_gate": "20/24 grafici + 6/7 report generati senza codice ad-hoc, con FreezeSnapshot e STALE detection.", "tier0_loc": 480, "naive_loc": 970}, {"wave": "W5", "name": "Wave 5 · Chiusura Anello & Adattamento", "domains": ["A"], "goal": "Traduttore puro (V)+(R) → (P') (ZERO import di D o C): valutazione Gate/Verdetti, NCR/Issue, proposta Replan rev B, Envelope Step e Model-Update Note.", "why_first": "Può leggere solo i riassunti concreti prodotti in (V) e le regole di (R). Chiude il ciclo P → C → D → M → V → A → P'.", "exit_gate": "Ciclo chiuso end-to-end verificato via AST (0 import A→D/C) con generazione automatica di TestPlan rev B.", "tier0_loc": 180, "naive_loc": 250}], "domains": [{"id": "K", "name": "Kernel (Elementi implementativi comuni)", "wave": "W1", "depends_on": [], "enables": ["R", "P", "C", "D", "M", "V", "A"], "adp_ids": ["ADP-19"], "naive_loc": 390, "tier0_loc": 220, "tier1_loc": 80, "false_splits_collapsed": ["Sincronizzazione scenari, aggiornamento tab, invalidazione STALE e bus playhead cursor_t sembrano 4 meccanismi separati → sono UN SOLO piccolo Event/State Bus reattivo (~100 LOC) con topic tipizzati.", "Alberi in Plan, Exec, Rosetta, ViewBook sembrano 4 widget diversi → sono già UN SOLO componente <TreeStrip> configurabile da colonne JSON."], "unified_mechanisms": ["WorkspaceBus reattivo (scenario_id, active_rev, cursor_t, dirty/stale signals) — ~120 LOC", "UnitConverter + FormulaEvaluator + Diff/Hash deterministico (già presenti al ~85% in v9/v10) — ~60 LOC rifinitura", "Registry pluggabile per Adapter [C], Transform [M] e Preset (R) — ~40 LOC"], "tier_verdict": {"tier0": "WorkspaceBus unificato + Registry leggero + rifinitura hashing/diff.", "tier1": "Estensione caching indici temporali per dataset >100k campioni.", "tier2": "Worker/streaming IPC per telemetria real-time (rimandato con RPT-02)."}}, {"id": "R", "name": "Reference (Elementi informativi comuni)", "wave": "W1", "depends_on": ["K"], "enables": ["P", "C", "D", "M", "V", "A"], "adp_ids": ["ADP-18"], "naive_loc": 150, "tier0_loc": 140, "tier1_loc": 60, "false_splits_collapsed": ["Norme CS-23/25/27/29/SC-VTOL/ADS-33/CS-FSTD, limiti H-V/V-n/M-T/Conversion Corridor, profili ship-deck/airwake, Δ-model ghiaccio/guasti, ConfigAsset, StylePreset e ViewTemplate sembrano 10 sottosistemi → sono TUTTI documenti JSON versionati in un UNICO ReferenceStore immutabile con flag read_only e schema_kind!", "I 6 file JSON di defaults/ di v9 e i preset di 16 grafici + 6 report vivono tutti qui: zero codice per aggiungere una nuova normativa o un nuovo inviluppo!"], "unified_mechanisms": ["ReferenceStore unificato in (R) con tipi dichiarativi: ConfigAsset (versionato + diff), LimitEnvelopeSpec (poligoni/curve), ToleranceSpec (QTG ±%/±abs), NormativeRuleSet, OverlayPreset, ViewTemplate — ~140 LOC"], "tier_verdict": {"tier0": "Unificare defaults/, ConfigAsset, LimitEnvelopeSpec, ToleranceSpec, OverlayPreset e ViewTemplate in ReferenceStore con diff tra revisioni.", "tier1": "Cataloghi extra (SHOL ship-deck profiles, Δ-model degradazioni, preset acustica).", "tier2": "Database normativi esterni live / import automatico DOORS."}}, {"id": "D", "name": "Data (Dati Sim · Reali · Utente)", "wave": "W2", "depends_on": ["K", "R"], "enables": ["C", "M", "V"], "adp_ids": ["ADP-10", "ADP-11", "ADP-12", "ADP-13"], "naive_loc": 1300, "tier0_loc": 290, "tier1_loc": 220, "false_splits_collapsed": ["Rosetta Link P↔D, Waiver, Battesimo ★, Pilot Rating (HQR/Bedford/PIO/SSR), Working Limit promosso, Log eventi e Issue/NCR sembrano 7 tabelle/ponti separati (come B13b in v9) → sono TUTTI UN SOLO tipo `UserRecord(kind, target_ref, author, timestamp, config_rev, payload)` in (D) con `source_tier='user_authored'`!", "Dati analitici, sim low/high fidelity, HIL/Iron-Bird, subscale e full-scale flight non richiedono classi diverse → sono UN SOLO `DataRecord` con attributo ordinato `source_tier` + `config_ref`.", "Canali elettrici/H2 (SoC, C-rate, cell_temp) e UQ metrics NON richiedono codice nuovo in (D): sono solo nomi canonici nel dizionario unità di (R) e campi opzionali nei metadati di `DataRecord`."], "unified_mechanisms": ["DataRecord unificato con `source_tier` ordinato + `config_ref` + `channels` (1D time/freq, 2D grid, scalari) + `quality_mask` — ~110 LOC", "UserRecord unificato (`kind`: rosetta_link | waiver | baptism_star | pilot_rating | working_limit | event_log | issue_ncr) — ~100 LOC (scioglie B13b!)", "DerivedDataset generico (time_stats | frf_bode | modal_damping | parity_uq) con cache per hash input — ~80 LOC"], "tier_verdict": {"tier0": "DataRecord con source_tier + UserRecord unificato (che assorbe B13b e rating pilota) + DerivedDataset base (QTG/Bode/Parity).", "tier1": "CompositeRecordBundle multi-sorgente asincrono su GPS time (onboard FTI + array acustico/video) + STFT Spectrogram.", "tier2": "Storage colonnare ad alta frequenza (>1 kHz streaming) o solver modali aeroelastici integrati."}}, {"id": "P", "name": "Plan (Lista cose da fare)", "wave": "W2", "depends_on": ["K", "R"], "enables": ["C", "A"], "adp_ids": ["ADP-01", "ADP-02", "ADP-03", "ADP-04", "ADP-05"], "naive_loc": 1180, "tier0_loc": 200, "tier1_loc": 140, "false_splits_collapsed": ["Ship-Deck/Airwake (ADP-02), Eccitazione SysID sweep/multisine (ADP-03), Degradazione ghiaccio/guasti (ADP-04) e Conversion Corridor/Tilt angle (ADP-05) sembravano 4 estensioni hard-coded e persino 1 cambio architetturale → in realtà un `TestPoint` è già un nodo con `axes: dict[str, PropSlot]` ereditabile! Aggiungere `flight_mode_deg`, `sea_state`, `excitation_ref`, `degradation_ref` come assi/slot tipizzati referenziati in (R) riduce 4 feature a UN SOLO meccanismo generico di `ConditionAxis + RefOverlay`!", "Profili Phase-1/UAV leggeri vs CS-25/29 formali (ADP-01) non sono due modelli diversi di Plan: è un singolo campo `validation_profile: 'strict' | 'lean'` su `TestPlan` che rende opzionali i link normativi."], "unified_mechanisms": ["Generalizzazione `TestPoint.axes` (qualsiasi asse fisico/modale definito in (R), incl. nacelle_tilt_deg, cg, wind_az) + `overlays_ref[]` (degradazioni, eccitazioni, ship-deck) — ~120 LOC", "Validation profile (`strict | lean`) + `config_ref` + `acceptance_criteria_ref` (verso limiti/tolleranze in (R)) + `BuildUpGate` — ~80 LOC"], "tier_verdict": {"tier0": "TestPoint con assi generici da (R), overlays_ref (eccitazioni/degradazioni), config_ref, acceptance_criteria_ref e profilo strict/lean.", "tier1": "Generatore parametrico di griglie multi-mode (Conversion Corridor) e profili ship-deck/airwake.", "tier2": "Ottimizzatore automatico di sequenza punti di volo (scheduling meteo/carburante)."}}, {"id": "C", "name": "Create (Traduzione P → D)", "wave": "W3", "depends_on": ["K", "R", "P", "D"], "enables": ["D"], "adp_ids": ["ADP-06", "ADP-07", "ADP-08", "ADP-09"], "naive_loc": 1480, "tier0_loc": 340, "tier1_loc": 240, "false_splits_collapsed": ["Simulatore interno, co-simulazione esterna (Flightlab/Simulink/Gazebo), import FTI CSV, import PX4 ULog/ArduPilot/EFIS e inserimento manuale pilota sembrano 5 pipeline diverse → condividono TUTTE lo stesso contratto `CreateAdapter.produce(plan_ctx, source) -> list[DataRecord | UserRecord]` + una pipeline post-ingest unica (`TimeAlign → UnitNorm → QualityMask → AutoSlice`)!", "I vari formati di log (CSV FTI, Garmin EFIS, PX4 CSV export) differiscono quasi solo per il mapping colonne/unità → gestibili da un solo `TabularImportAdapter` con `ColumnMapPreset` in (R)!"], "unified_mechanisms": ["Interfaccia unica `CreateAdapter` + `TabularImportAdapter` guidato da `ColumnMapPreset` in (R) (copre FTI, EFIS, PX4 CSV, output sim esterne) — ~140 LOC", "Post-ingest pipeline unica: `QualityMask` + `auto_slice_segments()` (steady/straight-leg/maneuver trigger) — ~110 LOC", "Form/API unificato per creare `UserRecord` (Rosetta Link, Waiver, ★, HQR/Bedford/PIO, Log) — ~90 LOC"], "tier_verdict": {"tier0": "CreateAdapter unico + TabularImportAdapter con preset (R) + QualityMask/Auto-Slicer + creazione UserRecord.", "tier1": "Parser binario nativo PX4 ULog + Bridge Co-Sim esterna (file/CLI batch per Simulink/Flightlab/Gazebo).", "tier2": "ADP-09 LiveStreamAdapter real-time (10–50 Hz HIL/SaIL/Control Room) — rimandato a fase dedicata."}}, {"id": "M", "name": "Manifest (Traduzione read-only D + R → V)", "wave": "W4", "depends_on": ["K", "R", "D"], "enables": ["V"], "adp_ids": ["ADP-14", "ADP-15"], "naive_loc": 780, "tier0_loc": 330, "tier1_loc": 260, "false_splits_collapsed": ["16 dei 24 grafici aerospaziali (Stripchart, QTG POM, H-V, Polari, Conversion Corridor, Battery, ADS-33E, HQR, Control Authority, Pole-Zero, Bode, Campbell, Flutter V-g/V-f, V-n, Potato Plot M-T, Parity/Residual) sono UN SOLO motore `Chart2D` con 4 piccole generalizzazioni + preset JSON in (R)!", "WAT 2D, Carpet Plot, Spectrogram/Waterfall e Acoustic Footprint sono UN SOLO `Field2D`."], "unified_mechanisms": ["Chart2D generalizzato (multi-track X condiviso, scale lin/log/cat, serie line/scatter/band/bar/whisker, overlays[] da R) — ~210 LOC delta su v9", "3 trasformazioni numeriche pure (QTG Tolerance Check, FFT/Bode+Coherence 1-in, Parity/RMSE Stats) — ~80 LOC Py", "PivotTable color-coding heatmap — ~40 LOC delta su v9"], "tier_verdict": {"tier0": "Chart2D generalizzato + 3 trasformazioni pure + Pivot heatmap (sblocca 20/24 grafici).", "tier1": "Field2D heatmap/Carpet (~120 LOC) + Polar2D SHOL (~120 LOC) + glue cursor_t con Scene3D v8 (~30 LOC).", "tier2": "Solver CIFER multi-input e identificazione modale aeroelastica automatica (importare curve da tool esterni in D)."}}, {"id": "V", "name": "Visual (Grafici · Tabelle · Riassunti concreti)", "wave": "W4", "depends_on": ["K", "R", "M"], "enables": ["A"], "adp_ids": ["ADP-16"], "naive_loc": 190, "tier0_loc": 150, "tier1_loc": 40, "false_splits_collapsed": ["6 dei 7 archetipi di report (Pre-Flight Pack, Post-Flight Quick-Look, PFTR, QTG/MQTG, Cert Dossier/MoC, NCR & Model-Update Note) sono UN SOLO `VisualBook` composto da blocchi standard guidato da `ViewTemplate` JSON in (R) + `@media print` CSS!"], "unified_mechanisms": ["VisualBook / ReportComposer guidato da `ViewTemplate` in (R) + `@media print` PDF + diff configurazione automatico — ~110 LOC delta su ViewBook v9", "Artefatti concreti tipizzati letti da [A]: `PlanVsExecSummary`, `ComplianceSummary` (con CredibilityScorecard), `FrozenSnapshot` — ~40 LOC"], "tier_verdict": {"tier0": "VisualBook unificato + @media print + artefatti tabellari concreti congelabili (6/7 report pronti).", "tier1": "Export pacchetto HTML standalone firmato con allegati embeddati.", "tier2": "RPT-02 Control Room live dashboard (legata ad ADP-09)."}}, {"id": "A", "name": "Adapt (Traduzione pura V + R → P')", "wave": "W5", "depends_on": ["K", "R", "V", "P"], "enables": ["P"], "adp_ids": ["ADP-17"], "naive_loc": 250, "tier0_loc": 180, "tier1_loc": 60, "false_splits_collapsed": ["Sblocco Build-Up Gate (flutter/envelope), generazione Replan rev B per punti MISS/OFF, apertura Issue/NCR e proposta Model-Update/Re-Sim sono TUTTE istanze di UN SOLO pattern: `AdaptRule(summary_in_V, rule_in_R) -> PlanPatch(P -> P')` senza mai importare (D) o [C]!"], "unified_mechanisms": ["AdaptEngine puro (legge solo V + R, ZERO import di D/C): valuta Gate, emette `PlanPatch` (replan rev B, envelope step, re-sim card, model_update_proposal) — ~180 LOC"], "tier_verdict": {"tier0": "AdaptEngine puro V+R → P' (Gate, Replan rev B, Envelope Step, Model-Update Proposal).", "tier1": "Regole parametriche personalizzabili in (R) per auto-proposta di punti infittiti intorno a residui alti.", "tier2": "Ottimizzazione bayesiana / active learning automatico del simulatore."}}]};
+function esc(x){ return String(x==null?"":x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+document.getElementById("thesis").textContent = S.core_principle;
+
+document.getElementById("wave-rows").innerHTML = S.build_waves.map(w => `<tr>
+  <td><span class="badge b-info">${esc(w.wave)}</span></td>
+  <td><b>${esc(w.domains.join(" + "))}</b></td>
+  <td><b>${esc(w.goal)}</b><div class="m"><b>Perché ora:</b> ${esc(w.why_first)}</div></td>
+  <td class="m">${esc(w.exit_gate)}</td>
+  <td><span class="badge b-muted">~${w.naive_loc}</span> → <span class="badge b-ok">~${w.tier0_loc} LOC</span></td>
+</tr>`).join("");
+
+function renderDoms() {
+  const wf = document.getElementById("f-wave").value;
+  const list = S.domains.filter(d => !wf || d.wave === wf);
+  document.getElementById("dom-grid").innerHTML = list.map(d => `<div class="dom-card">
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+      <span class="badge b-info">${esc(d.wave)}</span>
+      <span style="font-size:15px;font-weight:800">(${esc(d.id)}) ${esc(d.name)}</span>
+      <span class="badge b-ok" style="margin-left:auto">~${d.naive_loc} → ~${d.tier0_loc} LOC</span>
+    </div>
+    <div class="m" style="margin-top:4px"><b>Dipende da:</b> ${d.depends_on.length ? d.depends_on.join(", ") : "nessuno"} · <b>Abilita:</b> ${d.enables.join(", ")} · <b>ADP:</b> ${d.adp_ids.join(", ")}</div>
+    <div style="font-weight:700;margin-top:8px;color:#1e3a8a">False differenze smontate:</div>
+    <ul>${d.false_splits_collapsed.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+    <div style="font-weight:700;color:#166534">Meccanismi unificati da costruire (Tier 0):</div>
+    <ul>${d.unified_mechanisms.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+    <div class="m">
+      <span class="badge b-ok">Tier 0</span> ${esc(d.tier_verdict.tier0)}<br/>
+      <span class="badge b-warn">Tier 1 (+~${d.tier1_loc} LOC)</span> ${esc(d.tier_verdict.tier1)}<br/>
+      <span class="badge b-err">Tier 2 (Rimandato)</span> ${esc(d.tier_verdict.tier2)}
+    </div>
+  </div>`).join("");
+}
+document.getElementById("f-wave").onchange = renderDoms;
+renderDoms();
+</script>
+</body>
+</html>
