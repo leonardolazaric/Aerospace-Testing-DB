@@ -1,67 +1,63 @@
 {
-  "schema": "dago.aerospace_testing_db.v10_scenarios.v1",
-  "philosophy": "DAGO deve restare generico su tutte le classi, ma nella v10 conviene scegliere un assieme mirato di modifiche: ogni scenario qui sotto rappresenta una strategia di investimento (piccolo/medio vs grande/architetturale), mostrando esplicitamente quali casi reali del database sblocca e quali rimanda.",
+  "schema": "dago.aerospace_testing_db.v10_scenarios.v2",
+  "philosophy": "Sulla nuova architettura pulita v10 (P →[C]→ D →[M]→ V →[A]→ P' sopra K e R), ogni scenario raggruppa un assieme mirato di modifiche: mostra con chiarezza quali casi reali del database sblocca e quali rimanda consapevolmente.",
   "scenarios": [
     {
       "id": "V10-A",
       "classe_target": "ala rotante",
       "name": "Scenario v10-A · Rotorcraft Certification-by-Simulation, SHOL & FSTD Level D",
-      "tagline": "Evoluzione pragmatica a basso rischio (zero rotture architetturali): trasforma DAGO v9 in una piattaforma completa per certificazione CS-27/29, FSTD(H) QTG, SHOL e fault-extrapolation.",
-      "effort_profile": { "piccolo": 3, "medio": 5, "grande": 2, "architetturale": 0 },
-      "included_adaptations": ["ADP-02", "ADP-03", "ADP-04", "ADP-10", "ADP-12", "ADP-13", "ADP-15", "ADP-16", "ADP-17", "ADP-20"],
+      "tagline": "Consolida il nuovo anello puro v10 (ADP-10/14/17/18/19) e aggiunge le capacità chiave per certificazione CS-27/29, FSTD(H) QTG, SHOL e fault-extrapolation.",
+      "effort_profile": { "piccolo": 2, "medio": 6, "grande": 2, "architetturale": 2 },
+      "included_adaptations": ["ADP-02", "ADP-03", "ADP-04", "ADP-10", "ADP-12", "ADP-13", "ADP-14", "ADP-15", "ADP-16", "ADP-17", "ADP-18", "ADP-19"],
       "unlocks_doc_ids": ["DOC-01", "DOC-02", "DOC-03", "DOC-04", "DOC-05", "DOC-06", "DOC-07", "DOC-09"],
       "unlocks_capabilities": [
-        "Certification by Simulation (RoCS) con CredibilityScorecard e quantificazione incertezza (CS-27/29 Cat.A, stabilità dinamica).",
-        "Validazione FSTD(H) Level D con tolleranze QTG (±10% / banda) e report Proof-of-Match automatici.",
-        "Campagne nave-elicottero SHOL (moving-deck + airwake CFD + polari vento SHOL).",
-        "Estrapolazione guasti non volabili (Loss of Tail Rotor Effectiveness, hardover) con Δ-model, rating pilota SSR/HQR e Bode/coerenza (stile CIFER)."
+        "Anello puro v10: dati utente (Rosetta, Waiver, ★, HQR/SSR) in (D), riassunti concreti in (V), (A) puro V→P', elementi comuni in (R).",
+        "Certification by Simulation (RoCS) con UQ Scorecard, FSTD(H) Level D QTG Proof-of-Match e analisi Bode/coerenza (stile CIFER).",
+        "Campagne nave-elicottero SHOL (moving-deck + airwake CFD + polari vento SHOL) ed estrapolazione guasti non volabili (AW169 LTE, hardover)."
       ],
       "deferred_doc_ids": ["DOC-08", "DOC-11", "DOC-19", "DOC-24", "DOC-25", "DOC-26", "DOC-27", "DOC-28"],
       "deferred_rationale": [
-        "Rimanda lo streaming real-time da sala telemetria / HIL SaIL (ADP-09, architetturale).",
-        "Rimanda l'asse Multi-Mode / Conversion Corridor per tiltrotor ed eVTOL (ADP-05, architetturale).",
-        "Rimanda gli adapter UAV PX4/ArduPilot e lo stato batteria/idrogeno (ADP-06, ADP-14)."
+        "Rimanda lo streaming real-time HIL/SaIL (ADP-09) e l'asse Multi-Mode / Conversion Corridor per tiltrotor/eVTOL (ADP-05).",
+        "Rimanda gli adapter UAV PX4/ArduPilot (ADP-06) e la co-simulazione esterna pesante (ADP-08)."
       ]
     },
     {
       "id": "V10-B",
       "classe_target": "ala fissa",
       "name": "Scenario v10-B · Fixed-Wing Envelope Expansion, Aeroelastic Flutter, Icing & Small UAV/Phase-1",
-      "tagline": "Espansione ad ampio spettro sull'ala fissa (dal micro-UAV PX4 e Phase-1 amatoriale fino al business jet ghiacciato e all'airliner/X-plane aeroelastico).",
-      "effort_profile": { "piccolo": 4, "medio": 5, "grande": 2, "architetturale": 0 },
-      "included_adaptations": ["ADP-01", "ADP-03", "ADP-04", "ADP-06", "ADP-07", "ADP-12", "ADP-13", "ADP-16", "ADP-17", "ADP-19", "ADP-20"],
+      "tagline": "Applica l'anello puro v10 sull'intero spettro ala fissa: dal micro-UAV PX4 e Phase-1 amatoriale fino al business jet ghiacciato e all'airliner/X-plane aeroelastico.",
+      "effort_profile": { "piccolo": 4, "medio": 5, "grande": 2, "architetturale": 2 },
+      "included_adaptations": ["ADP-01", "ADP-03", "ADP-04", "ADP-06", "ADP-07", "ADP-10", "ADP-12", "ADP-14", "ADP-15", "ADP-16", "ADP-17", "ADP-18", "ADP-19"],
       "unlocks_doc_ids": ["DOC-10", "DOC-12", "DOC-13", "DOC-14", "DOC-15", "DOC-16", "DOC-18", "DOC-19", "DOC-20", "DOC-21", "DOC-22", "DOC-23"],
       "unlocks_capabilities": [
         "Flutter envelope expansion subcritica (ARMA / Zimmerman Flutter Margin, grafici V-g/V-f e cross-plot carichi M vs T).",
         "Modellazione Δ-model per ghiaccio asimmetrico / ice-shedding (DLR–Embraer) e UPRT/post-stall CS-25.",
-        "Workflow leggero per piccoli team e ricerca: TestCard Phase 1 / UAV, ingest nativo PX4/ArduPilot/EFIS, segmentazione automatica straight-legs e Preliminary Report post-volo.",
-        "Handling Qualities 3-step (open-loop, PIO, Cooper-Harper) e multisine SysID multi-asse (NASA Langley)."
+        "Workflow leggero per piccoli team e ricerca: TestCard Phase 1 / UAV, ingest nativo PX4/ArduPilot/EFIS, auto-slicer straight-legs e Preliminary Report in (V)."
       ],
       "deferred_doc_ids": ["DOC-04", "DOC-11", "DOC-17", "DOC-24", "DOC-25", "DOC-26", "DOC-27", "DOC-28"],
       "deferred_rationale": [
-        "Rimanda la sala telemetria live real-time X-29A (ADP-09, architetturale — l'analisi flutter resta post-volo / near-real-time a batch).",
-        "Rimanda la sincronizzazione multi-sorgente eterogenea video/audio a terra (ADP-11) e il corridoio di conversione VTOL (ADP-05).",
-        "Rimanda la co-simulazione esterna pesante Flightlab/Gazebo (ADP-08)."
+        "Rimanda la sala telemetria live real-time X-29A (ADP-09 — l'analisi flutter resta post-volo a batch).",
+        "Rimanda il corridoio di conversione VTOL (ADP-05), i bundle audio/video eterogenei (ADP-11) e la co-sim esterna (ADP-08)."
       ]
     },
     {
       "id": "V10-C",
       "classe_target": "ala fissa + ala rotante",
       "name": "Scenario v10-C · Hybrid eVTOL, Tiltrotor & Compound (Transition Corridor, Redundant Effectors & HIL/SaIL)",
-      "tagline": "Salto architetturale mirato alla nuova generazione (Bell V-280, AW609, Joby S4, VTOL UAV): gestisce nativamente la transizione hover↔cruise, gli effettori ridondanti, l'energia elettrica/H2 e il bridge HIL/SaIL.",
-      "effort_profile": { "piccolo": 2, "medio": 4, "grande": 3, "architetturale": 2 },
-      "included_adaptations": ["ADP-03", "ADP-05", "ADP-06", "ADP-08", "ADP-09", "ADP-11", "ADP-13", "ADP-14", "ADP-18", "ADP-19", "ADP-20"],
+      "tagline": "Estende l'anello puro v10 con i 2 moduli architetturali di frontiera (Conversion Corridor + Real-Time HIL/SaIL) per Bell V-280, AW609, Joby S4 e VTOL UAV.",
+      "effort_profile": { "piccolo": 3, "medio": 4, "grande": 3, "architetturale": 4 },
+      "included_adaptations": ["ADP-03", "ADP-05", "ADP-06", "ADP-08", "ADP-09", "ADP-10", "ADP-11", "ADP-12", "ADP-13", "ADP-14", "ADP-16", "ADP-17", "ADP-18", "ADP-19"],
       "unlocks_doc_ids": ["DOC-08", "DOC-24", "DOC-25", "DOC-26", "DOC-27", "DOC-28"],
       "unlocks_capabilities": [
-        "Asse nativo Multi-Mode & Conversion Corridor (hover → tilt/conversion angle → cruise) in Plan, Sweep, PreCheck e Plot.",
-        "System Identification JIO su effettori ridondanti a valle del mixer (Bell V-280) + Model Update automatico (gain/delay & force/moment increments).",
-        "Co-simulazione esterna (Simulink/Gazebo/VisFly) + interfaccia Real-Time HIL/SaIL per verificare transitori di guasto FBW (AW609).",
-        "Canali energetici elettrici/H2 (SoC, C-rate, temp celle) e sincronizzazione onboard FTI + array microfoni a terra (Joby S4, NederDrone, ETH tailsitter)."
+        "Asse nativo Multi-Mode & Conversion Corridor (hover → tilt/conversion angle → cruise) in (P) e (C).",
+        "System Identification JIO su effettori ridondanti a valle del mixer (Bell V-280) + Model Update patch in (A).",
+        "Co-simulazione esterna (Simulink/Gazebo/VisFly) + interfaccia Real-Time HIL/SaIL per verificare transitori FBW (AW609).",
+        "Canali energetici elettrici/H2 (SoC, C-rate, temp celle) e bundle multi-sorgente onboard + array acustico a terra (Joby S4, NederDrone, ETH tailsitter)."
       ],
       "deferred_doc_ids": ["DOC-04", "DOC-05", "DOC-09", "DOC-10", "DOC-12", "DOC-13", "DOC-15", "DOC-22"],
       "deferred_rationale": [
-        "Richiede 2 cambi architetturali (ADP-05 e ADP-09): investimento più alto rispetto a v10-A e v10-B.",
-        "Rimanda le specializzazioni tradizionali QTG FSTD(H) (ADP-10), SHOL nave-elicottero (ADP-02) e flutter subcritico CS-25 (ADP-16 V-g/V-f)."
+        "Investimento architetturale più alto (include ADP-05 e ADP-09 oltre al refactoring dell'anello puro v10).",
+        "Rimanda le specializzazioni tradizionali SHOL nave-elicottero (ADP-02) e flutter V-g/V-f CS-25 (ADP-15)."
       ]
     }
   ]
