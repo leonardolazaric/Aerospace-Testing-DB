@@ -95,14 +95,14 @@ def _svg_v_stripchart() -> str:
   <text x="420" y="213" text-anchor="middle" font-size="10" fill="#475569">Asse X condiviso: Tempo t (s) o Distanza pista s (m) — 0 s → 30 s</text>
   {_callout(175, 66, 1, "PRESENT")}
   {_callout(700, 154, 2, "PRESENT")}
-  {_callout(585, 110, 3, "MISSING")}
-  {_callout(510, 175, 4, "MISSING")}
-  {_callout(427, 110, 5, "MISSING")}
+  {_callout(585, 110, 3, "PARTIAL")}
+  {_callout(510, 175, 4, "PARTIAL")}
+  {_callout(427, 110, 5, "PARTIAL")}
 </svg>"""
 
 
 def _svg_v_qtg() -> str:
-    # V group 1: 1=2 curve sovrapposte (OK), 2=tubo tolleranza band (MISS), 3=punti out-of-band + KPI PASS/FAIL (MISS)
+    # V group 1: 1=sovrapposizione + DataOverlayJoin (PARTIAL), 2=band(lo,hi) (MISSING), 3=stile condizionale (PRESENT!)
     return f"""<svg viewBox="0 0 820 200" width="100%" class="ref-svg">
   <rect x="0" y="0" width="820" height="200" fill="#fff"/>
   <text x="14" y="18" font-size="11.5" font-weight="800" fill="#0f172a">Figura di riferimento (da DOC-05 CS-FSTD QTG &amp; DOC-34 Back-to-Back) — Proof-of-Match con Tubo Tolleranza</text>
@@ -112,27 +112,27 @@ def _svg_v_qtg() -> str:
   <!-- (1) Reference (Flight Test) & Test (SIM) curves -->
   <polyline points="65,137 150,123 240,97 330,87 420,115 510,101 605,107" fill="none" stroke="#0f172a" stroke-width="2.2"/>
   <polyline points="65,136 150,121 240,94 330,82 420,142 510,104 605,106" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="6 3"/>
-  <!-- (3) Out-of-band violation highlight + KPI box -->
+  <!-- (3) Out-of-band violation highlight (Conditional Formatting ALREADY in v9!) -->
   <circle cx="420" cy="142" r="6" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
-  <rect x="620" y="34" width="185" height="120" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <rect x="620" y="34" width="185" height="120" rx="8" fill="#f0fdf4" stroke="#86efac"/>
   <text x="632" y="54" font-size="11" font-weight="800" fill="#991b1b">QTG VERDICT: FAIL</text>
   <text x="632" y="74" font-size="10.5" fill="#334155">Tolleranza: ±1.5 deg</text>
   <text x="632" y="92" font-size="10.5" fill="#334155">In banda: 91.4%</text>
   <text x="632" y="110" font-size="10.5" fill="#991b1b">Max delta: +2.7 deg</text>
-  <text x="632" y="128" font-size="10" fill="#475569">Config: rev 2.1 (FROZEN)</text>
-  <text x="335" y="191" text-anchor="middle" font-size="10" fill="#475569">Tempo t (s) · Nero = Flight Test (Ref) · Blu = SIM · Banda = Tolleranza CS-FSTD</text>
-  {_callout(175, 118, 1, "PRESENT")}
+  <text x="632" y="128" font-size="10" fill="#166534">Stile condizionale: GIÀ C'È</text>
+  <text x="335" y="191" text-anchor="middle" font-size="10" fill="#475569">Tempo t (s) · Nero = Flight Test (Ref) · Blu = SIM · Banda = Parametro Derivato [lo, hi]</text>
+  {_callout(175, 118, 1, "PARTIAL")}
   {_callout(300, 74, 2, "MISSING")}
-  {_callout(420, 142, 3, "MISSING")}
-  {_callout(785, 52, 3, "MISSING")}
+  {_callout(420, 142, 3, "PRESENT")}
+  {_callout(785, 52, 3, "PRESENT")}
 </svg>"""
 
 
 def _svg_v_envelopes() -> str:
-    # V group 2: 1=scatter punti (OK), 2=poligoni inviluppo da (R) (MISS), 3=tooltip con CL & margine (PARTIAL)
+    # V group 2: 1=scatter punti (OK), 2=poligoni inviluppo (MISS), 3=tooltip template dinamico (PARTIAL)
     return f"""<svg viewBox="0 0 820 205" width="100%" class="ref-svg">
   <rect x="0" y="0" width="820" height="205" fill="#fff"/>
-  <text x="14" y="18" font-size="11.5" font-weight="800" fill="#0f172a">Figura di riferimento (da DOC-34 H–V STC, DOC-03 ADS-33E, DOC-11 V–n/M–T) — Inviluppi 2D con Poligoni Normativi</text>
+  <text x="14" y="18" font-size="11.5" font-weight="800" fill="#0f172a">Figura di riferimento (da DOC-34 H–V STC, DOC-03 ADS-33E, DOC-11 V–n/M–T) — Poligono + Formula + Template Tooltip</text>
   <!-- Left panel: H-V Avoid -->
   <rect x="50" y="30" width="340" height="150" fill="#f8fafc" stroke="#cbd5e1"/>
   <text x="60" y="45" font-size="10.5" font-weight="700" fill="#334155">H–V Avoid Diagram (AGL vs IAS)</text>
@@ -143,7 +143,7 @@ def _svg_v_envelopes() -> str:
   <!-- Tooltip mock (3) -->
   <rect x="242" y="128" width="138" height="44" rx="5" fill="#0f172a"/>
   <text x="250" y="143" font-size="9.5" font-weight="700" fill="#fff">TP-14 · Clean vs Basket</text>
-  <text x="250" y="156" font-size="9" fill="#fde047">CL: 4/5 · Margin: +8 kt</text>
+  <text x="250" y="156" font-size="9" fill="#fde047">CL: 4/5 · Δ={"{dist}"}: +8 kt</text>
   <text x="250" y="167" font-size="8.5" fill="#93c5fd">AGL 85 ft · IAS 52 kt</text>
   <!-- Right panel: ADS-33E / V-n (same engine!) -->
   <rect x="430" y="30" width="355" height="150" fill="#f8fafc" stroke="#cbd5e1"/>
@@ -154,7 +154,7 @@ def _svg_v_envelopes() -> str:
   <text x="585" y="102" font-size="10" font-weight="800" fill="#92400e">LEVEL 2</text>
   <text x="715" y="65" font-size="10" font-weight="800" fill="#991b1b">LEVEL 3</text>
   <circle cx="515" cy="138" r="5" fill="#2563eb"/><circle cx="605" cy="118" r="5" fill="#d97706"/>
-  <text x="410" y="196" text-anchor="middle" font-size="10" fill="#475569">H–V, V–n, Conversion Corridor, Potato Plot M–T e ADS-33E condividono ESATTAMENTE questi 3 elementi</text>
+  <text x="410" y="196" text-anchor="middle" font-size="10" fill="#475569">Il poligono ha solo proprietà grafiche (fill/stroke); dentro/fuori e distanza sono formule pure in BlockEngine</text>
   {_callout(240, 80, 1, "PRESENT")}
   {_callout(135, 80, 2, "MISSING")}
   {_callout(585, 76, 2, "MISSING")}
@@ -163,7 +163,7 @@ def _svg_v_envelopes() -> str:
 
 
 def _svg_v_calibration_parity() -> str:
-    # V group 3: 1=barre errore 2-sigma + bisettrice 45 (MISS), 2=istogramma residui + box RMSE/R2 (MISS)
+    # V group 3: 1=whisker su {lo,hi} (PARTIAL), 2=istogramma bar (MISSING)
     return f"""<svg viewBox="0 0 820 195" width="100%" class="ref-svg">
   <rect x="0" y="0" width="820" height="195" fill="#fff"/>
   <text x="14" y="18" font-size="11.5" font-weight="800" fill="#0f172a">Figura di riferimento (da DOC-29 Pitot-Static &amp; DOC-33 Jetstream UQ) — Parity Plot (2-σ) &amp; Istogramma Residui</text>
@@ -191,13 +191,13 @@ def _svg_v_calibration_parity() -> str:
   <text x="686" y="71" font-size="9.5" fill="#334155">RMSE: 0.21 kt</text>
   <text x="686" y="86" font-size="9.5" fill="#166534">R² = 0.994</text>
   <text x="610" y="186" text-anchor="middle" font-size="10" fill="#475569">Istogramma Residui (Flight − Model)</text>
-  {_callout(205, 92, 1, "MISSING")}
+  {_callout(205, 92, 1, "PARTIAL")}
   {_callout(573, 62, 2, "MISSING")}
 </svg>"""
 
 
 def _svg_v_freq_hqr_shol() -> str:
-    # V group 4: 1=Bode log (MISS), 2=Flutter V-g/V-f (PARTIAL), 3=HQR categoriale (MISS), 4=SHOL Polar (PARTIAL)
+    # V group 4: 1=Bode log (MISS), 2=Flutter V-g/Campbell (PRESENT!), 3=HQR categoriale (MISS), 4=SHOL Polar (PARTIAL)
     return f"""<svg viewBox="0 0 820 205" width="100%" class="ref-svg">
   <rect x="0" y="0" width="820" height="205" fill="#fff"/>
   <text x="14" y="18" font-size="11.5" font-weight="800" fill="#0f172a">Figura di riferimento (DOC-07 Bode, DOC-13 Flutter, DOC-23 HQR, DOC-04 SHOL) — Frequenza, HQR &amp; Polare</text>
@@ -234,7 +234,7 @@ def _svg_v_freq_hqr_shol() -> str:
   <circle cx="713" cy="112" r="2.5" fill="#0f172a"/>
   <text x="713" y="193" text-anchor="middle" font-size="9" fill="#475569">Azimuth 0–360° × Vento kt</text>
   {_callout(110, 74, 1, "MISSING")}
-  {_callout(350, 124, 2, "PARTIAL")}
+  {_callout(350, 124, 2, "PRESENT")}
   {_callout(520, 108, 3, "MISSING")}
   {_callout(750, 88, 4, "PARTIAL")}
 </svg>"""

@@ -319,38 +319,45 @@
     {
       "id": "M",
       "wave": "W4",
-      "name": "Manifest — Traduzione read-only (D) + (R) → (V)",
+      "name": "Manifest — Traduzione read-only (D) + (R) → (V) (Unificazione Ortogonale)",
       "groups": [
         {
-          "title": "Architettura Read-Only, Trasformazioni Pure & Motori Grafici",
+          "title": "Architettura Read-Only, Associazione Dati Multi-Sorgente (OverlayJoin) & Formule Geometriche",
           "rows": [
             {
               "found_in_db": "Separazione netta read-only tra preparazione viste e archivio dati (nessuna scrittura nascosta indietro sui dati)",
               "sources": ["DOC-01", "DOC-05"],
-              "found_in_dago": "In `v9/b35_present/engine.py` esiste `promote_to_data` che scriveva su `D3`; in `v10/manifest/` è già impostato read-only.",
+              "found_in_dago": "In `v9/b35_present/engine.py` esisteva `promote_to_data` che scriveva su `D3`; in `v10/manifest/` è già impostato read-only.",
               "status": "PARTIAL",
-              "modification": "Completare migrazione read-only in `v10/manifest/` eliminando qualsiasi mutazione su `(D)` (~60 LOC, W4 · Tier 0)."
+              "modification": "Completare migrazione read-only in `v10/manifest/` eliminando qualsiasi mutazione su `(D)` (~50 LOC, W4 · Tier 0)."
             },
             {
-              "found_in_db": "Tabella Pivot ricorsiva multi-dimensionale con aggregazioni e color-coding condizionale (heatmap)",
-              "sources": ["DOC-01", "DOC-19", "DOC-32"],
-              "found_in_dago": "`PivotEngine` ricorsivo già presente in `v9/b35_present/engine.py`, senza color-coding heatmap sulle celle.",
-              "status": "PARTIAL",
-              "modification": "Aggiungere regola colore min/max/soglia alle celle del Pivot (~40 LOC, W4 · Tier 0)."
-            },
-            {
-              "found_in_db": "Valutazione automatica QTG Proof-of-Match (`y_test` dentro `y_ref ± tol_abs/pct`, conteggio sforamenti e PASS/FAIL)",
-              "sources": ["DOC-05", "DOC-34"],
-              "found_in_dago": "Assente in `v9/b35_present/engine.py`.",
+              "found_in_db": "Sovrapposizione/associazione di curve (temporali o non-temporali) da TestPoint diversi, TestResult diversi o File diversi (es. Flight vs SIM in QTG, Clean vs Basket STC, Flight #13 vs #14) — manualmente o tramite regola logica",
+              "sources": ["DOC-05", "DOC-32", "DOC-34"],
+              "found_in_dago": "In `v9` si sovrappongono serie solo dello stesso dataset attivo; manca un motore generale di associazione/allineamento multi-sorgente (`DataOverlayJoin`).",
               "status": "MISSING",
-              "modification": "Aggiungere funzione pura `eval_qtg_band(ref, test, tol_spec)` in `v10/manifest/` (~25 LOC, W4 · Tier 0)."
+              "modification": "TEMATICA CHIAVE DA MAPPARE IN `[M]`: definire `OverlayJoinSpec` (selezione manuale N-serie o regola logica: es. allinea su `t_trigger`, raggruppa per `config_rev`/`flap_deg`, normalizza su asse comune) prima di disegnare o tabellare (W4 · Tier 0)."
             },
             {
-              "found_in_db": "Calcolo FRF Bode + Coerenza γ² (single-input) e metriche Parity/UQ (Bias, RMSE, R², binning residui)",
-              "sources": ["DOC-07", "DOC-18", "DOC-29", "DOC-33"],
-              "found_in_dago": "Prototipo iniziale in `v10/data/spectral.py`; mancano Parity/RMSE stats nel motore `[M]`.",
+              "found_in_db": "Valutazione sopra/sotto/dentro/fuori e distanza dal bordo rispetto a linee soglia, bande (QTG, QualityMask, ±2σ) e poligoni (H–V, V–n, ADS-33E, M–T) + iscrizione a lista Allarmi",
+              "sources": ["DOC-03", "DOC-05", "DOC-11", "DOC-34", "DOC-38"],
+              "found_in_dago": "Non esiste una funzione geometrica unica (`in_band`, `in_polygon`, `signed_distance`) in `BlockEngine`; i poligoni non devono possedere logica dentro/fuori.",
+              "status": "MISSING",
+              "modification": "Aggiungere 3 funzioni pure in `v10/kernel/blocks.py` (`in_band(y, lo, hi)`, `in_polygon(x, y, poly)`, `signed_distance(x, y, geom)`) + flag `register_as_alarm` (~50 LOC Py, W1/W4 · Tier 0). Sblocca QTG, H–V, V–n, ADS-33E, M–T e allarmi in un colpo solo!"
+            },
+            {
+              "found_in_db": "Parametri derivati strutturati per bande (`[lo, hi]`, `[min, med, max]`) calcolati da costanti, tabelle `(R)`, slider utente nella formula o espressioni dinamiche sui dati",
+              "sources": ["DOC-05", "DOC-29", "DOC-33", "DOC-38"],
+              "found_in_dago": "`BlockEngine` (`v9/kernel/blocks.py`) calcola oggi parametri scalari/vettoriali 1D, non ancora strutture `[lo, hi]` con input da slider utente.",
               "status": "PARTIAL",
-              "modification": "Consolidare `compute_bode_coherence()` e `compute_parity_stats()` come trasformazioni pure in `v10/manifest/` (~60 LOC, W4 · Tier 0)."
+              "modification": "Estendere `BlockEngine` per restituire canali strutturati `{lo, hi}` / `{min, med, max}` con parametri leggibili sia da `(R)` che da slider GUI (~45 LOC, W4 · Tier 0)."
+            },
+            {
+              "found_in_db": "Tabella Pivot ricorsiva multi-dimensionale con color-coding condizionale (heatmap) + trasformate pure (FFT/Bode 1-in, Parity RMSE/R²)",
+              "sources": ["DOC-07", "DOC-18", "DOC-29", "DOC-32"],
+              "found_in_dago": "`PivotEngine` ricorsivo + `StyleEvaluator` già presenti in `v9/b35_present/engine.py`; prototipo Bode in `v10/data/spectral.py`.",
+              "status": "PARTIAL",
+              "modification": "Applicare lo `StyleEvaluator` condizionale già esistente alle celle del Pivot + consolidare `compute_bode_coherence()` e `compute_parity_stats()` (~70 LOC, W4 · Tier 0)."
             }
           ]
         }
@@ -359,97 +366,97 @@
     {
       "id": "V",
       "wave": "W4",
-      "name": "Visual — Grafici, Tabelle e Riassunti concreti (Anatomia Elemento per Elemento)",
+      "name": "Visual — Grafici, Tabelle e Riassunti (Rivisto per Somiglianze & Riuso v8/v9)",
       "groups": [
         {
-          "title": "Grafico 1 · Stripchart Multi-Traccia & Takeoff Ground-Roll (DOC-19, DOC-32, DOC-33, DOC-36)",
+          "title": "Grafico 1 · Multi-Track / Layer su Asse Agnostico (Tempo, Distanza, Carico…) & Marker Universali (DOC-19, DOC-32, DOC-33, DOC-36)",
           "rows": [
             {
-              "found_in_db": "Curva 1D di un singolo canale nel tempo con zoom e tooltip",
+              "found_in_db": "Curva 1D di un canale su qualsiasi asse X (tempo `t`, distanza pista `s`, `EAS`, `RPM`, carico) con zoom e tooltip",
               "sources": ["DOC-19", "DOC-32"],
-              "found_in_dago": "Presente in `v9` (`UnifiedPlotRenderer` 1D in `dago_v9_app.html`).",
+              "found_in_dago": "Già presente in `v9` (`UnifiedPlotRenderer` 1D): per il grafico un asse vale l'altro.",
               "status": "PRESENT",
               "modification": "Nessuna modifica necessaria."
             },
             {
-              "found_in_db": "Linee orizzontali di soglia (es. red-line EGT 650 °C, torque max, quota minima escape)",
+              "found_in_db": "Linee di soglia orizzontali/verticali (es. red-line EGT 650 °C) con segnalazione di superamento",
               "sources": ["DOC-33", "DOC-36"],
-              "found_in_dago": "Presente in `v9` (soglia orizzontale singola).",
+              "found_in_dago": "Le linee/polilinee sono già graficabili in `v9`; il superamento NON è codice del grafico ma una formula (`y > limit`) iscritta agli allarmi.",
               "status": "PRESENT",
-              "modification": "Nessuna modifica necessaria (solo leggere più soglie da `(R)`)."
+              "modification": "Nessun codice grafico nuovo: trattare le soglie come polilinee/poligoni standard + formula di superamento in `BlockEngine`."
             },
             {
-              "found_in_db": "3–6 tracce impilate sullo stesso asse X (tempo o distanza pista `s`) con cursore verticale sincronizzato",
+              "found_in_db": "Stack di N parametri sullo stesso asse X (3–6 tracce sincronizzate con cursore verticale unico)",
               "sources": ["DOC-19", "DOC-32", "DOC-33"],
-              "found_in_dago": "`UnifiedPlotRenderer` v9 disegna 1 solo pannello alla volta, senza stack multi-track né cursore condiviso.",
-              "status": "MISSING",
-              "modification": "Aggiungere array `tracks[]` con asse X condiviso e linea cursore sincronizzata in `Chart2D` (~70 LOC JS, W4 · Tier 0)."
-            },
-            {
-              "found_in_db": "Marker verticali nominati per eventi discreti (`V_MCG`, `V_R`, liftoff, 35 ft screen, stall break, ice-detector trigger)",
-              "sources": ["DOC-32", "DOC-33", "DOC-36"],
-              "found_in_dago": "Assenti nel renderer 1D di `v9`.",
-              "status": "MISSING",
-              "modification": "Aggiungere `overlays[].type = 'vline'` con etichetta verticale in `Chart2D` (~20 LOC JS, W4 · Tier 0)."
-            },
-            {
-              "found_in_db": "Bande verticali ombreggiate per qualità dato (`QualityMask`: turbolenza, dropout, gust headwind)",
-              "sources": ["DOC-31", "DOC-33", "DOC-38"],
-              "found_in_dago": "`QualityMask` esiste nei dati v9 ma non viene disegnata come banda verticale sul grafico.",
-              "status": "MISSING",
-              "modification": "Aggiungere `overlays[].type = 'vband'` in `Chart2D` alimentato da `QualityMask` (~20 LOC JS, W4 · Tier 0)."
-            }
-          ]
-        },
-        {
-          "title": "Grafico 2 · QTG Proof-of-Match & Confronto Back-to-Back Clean vs Modified (DOC-05, DOC-32, DOC-34)",
-          "rows": [
-            {
-              "found_in_db": "Sovrapposizione di 2 curve (Flight Test vs SIM, oppure Clean vs Basket/Winglet) + congelamento snapshot",
-              "sources": ["DOC-05", "DOC-32", "DOC-34"],
-              "found_in_dago": "Presente in `v9` (`UnifiedPlotRenderer` multi-serie + `FrozenSnapshot` in `d5_views`).",
-              "status": "PRESENT",
-              "modification": "Nessuna modifica necessaria."
-            },
-            {
-              "found_in_db": "Tubo di tolleranza ombreggiato (`y_ref ± tol_abs/pct`) attorno alla curva di riferimento",
-              "sources": ["DOC-05"],
-              "found_in_dago": "Assente in `v9` (nessun tipo di serie a banda continua).",
-              "status": "MISSING",
-              "modification": "Aggiungere `series.type = 'band'` (`y_low[]`, `y_high[]` come poligono chiuso) in `Chart2D` (~25 LOC JS, W4 · Tier 0)."
-            },
-            {
-              "found_in_db": "Evidenziazione dei campioni fuori tolleranza + box KPI automatico (`PASS/FAIL`, % in banda, max delta)",
-              "sources": ["DOC-05", "DOC-34"],
-              "found_in_dago": "Assente in `v9`.",
-              "status": "MISSING",
-              "modification": "Mostrare i punti fuori banda da `eval_qtg_band()` in rosso + pillola KPI nell'header del grafico (~20 LOC JS, W4 · Tier 0)."
-            }
-          ]
-        },
-        {
-          "title": "Grafico 3 · Inviluppi 2D con Poligoni Normativi (H–V, V–n, Conversion Corridor, Potato Plot M–T, ADS-33E)",
-          "rows": [
-            {
-              "found_in_db": "Scatter 2D dei punti volati/simulati colorati per esito o configurazione",
-              "sources": ["DOC-03", "DOC-24", "DOC-34"],
-              "found_in_dago": "Presente in `v9` (`UnifiedPlotRenderer` 2D scatter).",
-              "status": "PRESENT",
-              "modification": "Nessuna modifica necessaria."
-            },
-            {
-              "found_in_db": "Poligoni/regioni normative colorate sul piano XY (zona proibita H–V, confini L1/L2/L3 ADS-33E, poligono V–n, M–T, corridoio tilt)",
-              "sources": ["DOC-03", "DOC-11", "DOC-24", "DOC-34", "DOC-38"],
-              "found_in_dago": "Assente in `v9` (esistono solo isolinee WAT calcolate su griglia, non poligoni dichiarativi).",
-              "status": "MISSING",
-              "modification": "Aggiungere `overlays[].type = 'polygon' | 'polyline'` in `Chart2D` letti da `LimitEnvelopeSpec` in `(R)` (~35 LOC JS → sblocca 5 grafici insieme, W4 · Tier 0)."
-            },
-            {
-              "found_in_db": "Tooltip sul punto con ID TestPoint, Confidence Level (`CL 1–5`) e margine residuo al bordo",
-              "sources": ["DOC-34", "DOC-38"],
-              "found_in_dago": "Il tooltip v9 mostra solo `(x, y)` e ID.",
+              "found_in_dago": "Esisteva GIÀ in `v8/visual.py` tramite **Layer / Multi-Track** (più layer sovrapposti/impilati con un parametro per layer), non ancora portato in `v9`.",
               "status": "PARTIAL",
-              "modification": "Arricchire il tooltip di `Chart2D` con `cl` e `margin_to_limit` (~15 LOC JS, W4 · Tier 0)."
+              "modification": "Portare il meccanismo Layer/Stack di `v8/visual.py` in `v10/manifest/` e agganciarlo al `cursor_t` di `WorkspaceBus` (~50 LOC, W4 · Tier 0)."
+            },
+            {
+              "found_in_db": "Marker discreti (`V_MCG`, `V_R`, liftoff, 35 ft, stall, buffet, ice-trigger) su asse temporale o qualsiasi altra variabile (`Z`, `torque`, `s`)",
+              "sources": ["DOC-32", "DOC-33", "DOC-36"],
+              "found_in_dago": "`LogTable` eventi esiste già in `v9/d3_data`, ma legata solo al tempo `t` e non ancora disegnata come polilinea/croce sul grafico.",
+              "status": "PARTIAL",
+              "modification": "Unificare tutti i marker in una sola `LogTable(axis, value, tag, label)` (stessa tabella con `tag` specifico) e disegnarli come linee/croci derivate (~25 LOC, W4 · Tier 0)."
+            },
+            {
+              "found_in_db": "Bande verticali ombreggiate (`QualityMask`: turbolenza, dropout, gust headwind)",
+              "sources": ["DOC-31", "DOC-33", "DOC-38"],
+              "found_in_dago": "`QualityMask` esiste già in `(D)`, ma manca il rendering generico di un parametro derivato strutturato `{lo, hi}` come banda/poligono.",
+              "status": "PARTIAL",
+              "modification": "Usare lo STESSO renderer generico `band/polygon` del Grafico 2 e 3 (zero codice dedicato a `QualityMask`!)."
+            }
+          ]
+        },
+        {
+          "title": "Grafico 2 · QTG Proof-of-Match & Back-to-Back (Sovrapposizione `[M]` + Banda Derivata + Stile Condizionale) (DOC-05, DOC-32, DOC-34)",
+          "rows": [
+            {
+              "found_in_db": "Sovrapposizione di 2+ curve provenienti da TestPoint/TestResult/File diversi (Flight vs SIM, Clean vs Basket) + congelamento snapshot",
+              "sources": ["DOC-05", "DOC-32", "DOC-34"],
+              "found_in_dago": "Il disegno di N serie sovrapposte + `FrozenSnapshot` **c'è già** in `v9`; manca in `[M]` la funzione generale di associazione/allineamento (`DataOverlayJoin`).",
+              "status": "PARTIAL",
+              "modification": "Nessun nuovo codice di disegno: dipende dalla funzione `OverlayJoinSpec` di `[M]` (da mappare a parte)."
+            },
+            {
+              "found_in_db": "Tubo di tolleranza ombreggiato (`y_ref ± tol` da tabella CS-FSTD, slider utente o formula dinamica)",
+              "sources": ["DOC-05"],
+              "found_in_dago": "Manca il rendering generico di una serie strutturata `{lo, hi}` (un poligono chiuso tra le due curve `lo(x)` e `hi(x)`).",
+              "status": "MISSING",
+              "modification": "Un solo renderer `band(lo[], hi[], fill, stroke)` in `Chart2D` (~25 LOC JS, W4 · Tier 0) — identico per QTG, `QualityMask`, bande `±%` e error-bar!"
+            },
+            {
+              "found_in_db": "Evidenziazione in rosso dei campioni fuori banda + verdetto PASS/FAIL",
+              "sources": ["DOC-05", "DOC-34"],
+              "found_in_dago": "La **Formattazione Condizionale** (`StyleEvaluator` + `v9/defaults/style_presets.json`) **C'È GIÀ** in `v9`! Basta darle in pasto la formula `in_band(y, lo, hi)`.",
+              "status": "PRESENT",
+              "modification": "Nessun codice grafico nuovo: configurare 1 regola di formattazione condizionale (`in_band == false → red`) + KPI da `BlockEngine`."
+            }
+          ]
+        },
+        {
+          "title": "Grafico 3 · Inviluppi 2D (H–V, V–n, Conversion Corridor, Potato Plot M–T, ADS-33E) = Poligono + Formula + Template Tooltip (DOC-03, DOC-11, DOC-24, DOC-34)",
+          "rows": [
+            {
+              "found_in_db": "Scatter 2D dei punti volati/simulati con formattazione statica o condizionale",
+              "sources": ["DOC-03", "DOC-24", "DOC-34"],
+              "found_in_dago": "Già presente in `v9` (`UnifiedPlotRenderer` 2D + `StyleEvaluator`).",
+              "status": "PRESENT",
+              "modification": "Nessuna modifica necessaria."
+            },
+            {
+              "found_in_db": "Poligoni normativi sul piano XY (`H–V`, `V–n`, `ADS-33E`, `M–T`, `Conversion Corridor`) con proprietà grafiche (colore interno `fill`, bordo `stroke`) e formula associabile `in_polygon` / `signed_distance`",
+              "sources": ["DOC-03", "DOC-11", "DOC-24", "DOC-34", "DOC-38"],
+              "found_in_dago": "Il poligono non ha ancora un'entità grafica con `fill_color`/`stroke` in `Chart2D` (mentre dentro/fuori è una formula pura, non una proprietà del poligono!).",
+              "status": "MISSING",
+              "modification": "Aggiungere primitiva grafica `polygon(pts, fill_color, stroke)` in `Chart2D` (~25 LOC JS) + opzione GUI per salvare il poligono insieme alla sua formula `in_polygon`/`signed_distance` (W4 · Tier 0)."
+            },
+            {
+              "found_in_db": "Tooltip dinamico sul punto con ID, Confidence Level (`CL`) e distanza dal bordo del poligono",
+              "sources": ["DOC-34", "DOC-38"],
+              "found_in_dago": "Il meccanismo di testo dinamico con variabili/formule esiste già per titoli e query in `v9`, ma il tooltip oggi ha testo fisso `(x, y)`.",
+              "status": "PARTIAL",
+              "modification": "Riusare lo stesso motore `eval_text_template()` dei titoli/query anche per la stringa del tooltip (es. `\"{tp_id} · CL={cl} · Δ={signed_distance:.1f}\"`, ~15 LOC, W4 · Tier 0)."
             }
           ]
         },
@@ -457,18 +464,18 @@
           "title": "Grafico 4 · Calibrazione Airdata, Polari Prestazioni & Parity Plot UQ (DOC-29, DOC-30, DOC-32, DOC-33)",
           "rows": [
             {
-              "found_in_db": "Barre d'errore (`2-σ`) sui punti sperimentali + bisettrice 45° (`y = x`) con bande ±%",
+              "found_in_db": "Barre d'errore (`±2σ`) sui punti sperimentali + bisettrice 45° (`y = x`) con bande `±%`",
               "sources": ["DOC-29", "DOC-30", "DOC-33"],
-              "found_in_dago": "Assente in `v9` (solo punti scatter senza barre d'errore né bisettrice).",
-              "status": "MISSING",
-              "modification": "Aggiungere `series.type = 'whisker'` (barre errore) e `overlays[].type = 'ray'` in `Chart2D` (~30 LOC JS, W4 · Tier 0)."
+              "found_in_dago": "La bisettrice 45° e le bande `±%` sono solo polilinee/`band` già coperte sopra; manca lo stile di disegno `whisker` su un parametro derivato `{lo, hi}`.",
+              "status": "PARTIAL",
+              "modification": "Aggiungere variante di rendering `whisker` sullo stesso parametro derivato `{lo, hi}` di `band` (~15 LOC JS, W4 · Tier 0)."
             },
             {
               "found_in_db": "Istogramma dei residui (`misurato − predetto`) con box Bias / RMSE / R²",
               "sources": ["DOC-29", "DOC-33"],
-              "found_in_dago": "Assente in `v9`.",
+              "found_in_dago": "Manca il tipo di serie `bar` in `Chart2D` (mentre il box Bias/RMSE/R² è un normale template testo su formule di `BlockEngine`!).",
               "status": "MISSING",
-              "modification": "Aggiungere `series.type = 'bar'` in `Chart2D` + box KPI da `compute_parity_stats()` (~25 LOC JS, W4 · Tier 0)."
+              "modification": "Aggiungere `series.type = 'bar'` in `Chart2D` (~20 LOC JS, W4 · Tier 0)."
             }
           ]
         },
@@ -476,32 +483,32 @@
           "title": "Grafico 5 · Frequenza, Aeroelasticità, HQR & Polare SHOL (DOC-04, DOC-07, DOC-13, DOC-17, DOC-23)",
           "rows": [
             {
-              "found_in_db": "Asse X logaritmico per Bode + Coerenza γ² (3 tracce impilate con soglia γ² = 0.70)",
+              "found_in_db": "Asse X logaritmico per Bode + Coerenza γ² (3 layer/tracce impilate con soglia γ² = 0.70)",
               "sources": ["DOC-07", "DOC-18", "DOC-24"],
-              "found_in_dago": "Assente in `v9` (solo assi lineari; in v10 esiste solo il calcolo Python).",
+              "found_in_dago": "Manca solo `scale: 'log'` sugli assi di `Chart2D` (lo stack multi-layer e la linea soglia sono già coperti dal Grafico 1!).",
               "status": "MISSING",
-              "modification": "Aggiungere `scale: 'log'` sugli assi di `Chart2D` (~25 LOC JS, W4 · Tier 0; riusa lo stesso multi-track del Grafico 1)."
+              "modification": "Aggiungere `scale: 'log'` su asse X/Y di `Chart2D` (~25 LOC JS, W4 · Tier 0)."
             },
             {
-              "found_in_db": "Flutter `V–g / V–f` (2 tracce impilate con linea `g=0` e retta di estrapolazione a `Vf`) e Campbell Diagram (raggi 1P/2P/4P)",
+              "found_in_db": "Flutter `V–g / V–f` (2 tracce impilate + linea `g=0` + retta estrapolazione) e Campbell Diagram (raggi 1P/2P/4P)",
               "sources": ["DOC-13", "DOC-37"],
-              "found_in_dago": "In `v10` esiste solo un SVG statico di dimostrazione in `build_v10_full_comparison_report.py`.",
-              "status": "PARTIAL",
-              "modification": "Nessun nuovo renderer: ottenuto gratis combinando `tracks[]` + `hline(0)` + `ray` di `Chart2D` (W4 · Tier 0)."
+              "found_in_dago": "Nessuna primitiva nuova necessaria: è una combinazione pura di Layer/Stack + polilinee (`g=0`, raggi 1P/2P/4P) + formattazione condizionale.",
+              "status": "PRESENT",
+              "modification": "Nessun codice grafico nuovo: solo preset JSON in `(R)` + calcolo/import curve in `(D)`."
             },
             {
-              "found_in_db": "Cooper–Harper (HQR) / Bedford Rating Chart (asse X categoriale per MTE + whisker min/mediana/max + fasce Level 1/2/3)",
+              "found_in_db": "Cooper–Harper (HQR) / Bedford Rating Chart (asse X categoriale per MTE + whisker min/med/max + bande Level 1/2/3)",
               "sources": ["DOC-17", "DOC-23"],
-              "found_in_dago": "Assente in `v9`.",
+              "found_in_dago": "Bande Level 1/2/3 e whisker `{min, med, max}` sono già coperti da `polygon/band/whisker`; manca solo `scale: 'category'` sull'asse X.",
               "status": "MISSING",
-              "modification": "Aggiungere `scale: 'category'` su asse X di `Chart2D` (riusa `whisker` e `hband`, ~20 LOC JS, W4 · Tier 0)."
+              "modification": "Aggiungere `scale: 'category'` sull'asse di `Chart2D` (~20 LOC JS, W4 · Tier 0)."
             },
             {
-              "found_in_db": "Polare vento relativo SHOL (velocità × azimuth 0–360°, settori Green/Red) e Contorni WAT/Spectrogram/Acustica",
+              "found_in_db": "Polare vento relativo SHOL (`r, θ`) e Contorni 2D (WAT / Spectrogram / Acustica)",
               "sources": ["DOC-04", "DOC-26", "DOC-35"],
-              "found_in_dago": "WAT 2D/3D Contour esiste già in `v8`/`v9`; mancano `Polar2D` (SHOL) e raster heatmap (Spectrogram).",
+              "found_in_dago": "WAT 2D/3D Contour c'è già in `v8`/`v9`; mancano proiezione `Polar2D` (che riusa poligoni e formattazione condizionale!) e modalità heatmap/Carpet su `Field2D`.",
               "status": "PARTIAL",
-              "modification": "Aggiungere mini-motore `Polar2D` (~120 LOC) e modalità heatmap/Carpet su `Field2D` (~120 LOC) in W4 · Tier 1 on-demand."
+              "modification": "Aggiungere `Polar2D` (~120 LOC) e heatmap/Carpet su `Field2D` (~120 LOC) in W4 · Tier 1 on-demand."
             }
           ]
         },
@@ -511,16 +518,16 @@
             {
               "found_in_db": "Raccolta di grafici e tabelle congelabili (`ViewBook`) con tabella MoC e stato `STALE`",
               "sources": ["DOC-01", "DOC-05"],
-              "found_in_dago": "Presente in `v9/d5_views/model.py` (`ViewBook`, `FrozenSnapshot`, MoC base).",
+              "found_in_dago": "Già presente in `v9/d5_views/model.py` (`ViewBook`, `FrozenSnapshot`, MoC base).",
               "status": "PRESENT",
-              "modification": "Nessuna modifica di base: estendere in `v10/visual/`."
+              "modification": "Nessuna modifica di base."
             },
             {
-              "found_in_db": "Impaginazione guidata da `ViewTemplate` JSON (testata con `ConfigDiff` rispetto al volo precedente + KPI + grafici + note PFTR/NCR) stampabile in PDF",
+              "found_in_db": "Impaginazione guidata da `ViewTemplate` JSON (testata con `ConfigDiff` + KPI + grafici + note PFTR/NCR) stampabile in PDF",
               "sources": ["DOC-19", "DOC-32", "DOC-34", "DOC-36", "DOC-38"],
-              "found_in_dago": "In `v9` il `ViewBook` è solo una vista a schermo senza template di report né `@media print` né `ConfigDiff`.",
+              "found_in_dago": "In `v9` il `ViewBook` è solo a schermo senza template di report né `@media print` né `ConfigDiff`.",
               "status": "MISSING",
-              "modification": "Aggiungere `ReportComposer` su `VisualBook` (`ViewTemplate` da R + blocco `ConfigDiff` + CSS `@media print`, ~150 LOC, W4 · Tier 0)."
+              "modification": "Estendere `VisualBook` in `v10/visual/` con `ViewTemplate` da `(R)` + blocco `ConfigDiff` + CSS `@media print` (~130 LOC, W4 · Tier 0)."
             }
           ]
         }
