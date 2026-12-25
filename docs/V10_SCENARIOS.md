@@ -1,14 +1,14 @@
 # 3 Scenari Strategici per DAGO v10
 
-> Sulla nuova architettura pulita v10 (P →[C]→ D →[M]→ V →[A]→ P' sopra K e R), ogni scenario raggruppa un assieme mirato di modifiche: mostra con chiarezza quali casi reali del database sblocca e quali rimanda consapevolmente.
+> Sulla nuova architettura pulita v10 (P →[C]→ D →[M]→ V →[A]→ P' sopra K e R), dopo l'analisi di unificazione quasi tutte le differenze tra scenari collassano in piccoli adattamenti + preset in (R). L'unico vero cambio architetturale extra resta ADP-09 (streaming live real-time, isolato in Tier 2).
 
 ## Confronto Rapido
 
 | Scenario | Classe Target | Piccolo | Medio | Grande | Architetturale | Doc Sbloccati | Doc Rimandati |
 |---|---|---|---|---|---|---|---|
-| **V10-A** | `ala rotante` | 2 | 6 | 2 | 2 | **8** | 8 |
-| **V10-B** | `ala fissa` | 4 | 5 | 2 | 2 | **12** | 8 |
-| **V10-C** | `ala fissa + ala rotante` | 3 | 4 | 3 | 4 | **6** | 8 |
+| **V10-A** | `ala rotante` | 9 | 1 | 0 | 2 | **8** | 8 |
+| **V10-B** | `ala fissa` | 10 | 1 | 0 | 2 | **12** | 8 |
+| **V10-C** | `ala fissa + ala rotante` | 8 | 3 | 0 | 3 | **6** | 8 |
 
 ## Nucleo Comune Trasversale (presente in tutti e 3 gli scenari)
 
@@ -40,14 +40,14 @@
 - **`ADP-19`** (`K` · `medio`): WorkspaceBus Reattivo Unico in (K) (scenario, rev, STALE, cursor_t) + Registry
 
 ### Cosa Sblocca (Capacità & Documenti DB)
-- ✅ Anello puro v10: dati utente (Rosetta, Waiver, ★, HQR/SSR) in (D), riassunti concreti in (V), (A) puro V→P', elementi comuni in (R).
-- ✅ Certification by Simulation (RoCS) con UQ Scorecard, FSTD(H) Level D QTG Proof-of-Match e analisi Bode/coerenza (stile CIFER).
-- ✅ Campagne nave-elicottero SHOL (moving-deck + airwake CFD + polari vento SHOL) ed estrapolazione guasti non volabili (AW169 LTE, hardover).
+- ✅ Anello puro v10: UserRecord unico (Rosetta, Waiver, ★, HQR/SSR) in (D), VisualBook stampabile in (V), [A] puro V→P', ReferenceStore in (R).
+- ✅ Certification by Simulation (RoCS) con UQ Scorecard, FSTD(H) Level D QTG Proof-of-Match e Bode/coerenza via Chart2D generalizzato.
+- ✅ Campagne nave-elicottero SHOL (preset moving-deck in R + Polar2D in Tier 1) ed estrapolazione guasti (overlay Δ-model in R).
 - **Documenti coperti**: `DOC-01` (Rotorcraft Certification by Simulation and…), `DOC-02` (Case Studies to Illustrate the Rotorcraft …), `DOC-03` (AW169 Loss of Tail Rotor Effectiveness Sim…), `DOC-04` (AW139 Ship Interface: Experimental Trials …), `DOC-05` (Validation of Mathematical Models for Heli…), `DOC-06` (Development, Simulation, and Flight Testin…), `DOC-07` (Aircraft and Rotorcraft System Identificat…), `DOC-09` (NASA/FAA Helicopter Simulator Workshop Par…)
 
 ### Cosa Rimanda Consapevolmente
-- ⏸ Rimanda lo streaming real-time HIL/SaIL (ADP-09) e l'asse Multi-Mode / Conversion Corridor per tiltrotor/eVTOL (ADP-05).
-- ⏸ Rimanda gli adapter UAV PX4/ArduPilot (ADP-06) e la co-simulazione esterna pesante (ADP-08).
+- ⏸ Rimanda lo streaming real-time HIL/SaIL (ADP-09 · Tier 2) e la co-simulazione esterna (ADP-08 · Tier 1).
+- ⏸ Rimanda il profilo leggero UAV/Phase-1 (ADP-01) e gli adapter tabellari PX4/EFIS (ADP-06, comunque piccoli preset in R).
 
 ---
 ## Scenario v10-B · Fixed-Wing Envelope Expansion, Aeroelastic Flutter, Icing & Small UAV/Phase-1
@@ -69,18 +69,18 @@
 - **`ADP-19`** (`K` · `medio`): WorkspaceBus Reattivo Unico in (K) (scenario, rev, STALE, cursor_t) + Registry
 
 ### Cosa Sblocca (Capacità & Documenti DB)
-- ✅ Flutter envelope expansion subcritica (ARMA / Zimmerman Flutter Margin, grafici V-g/V-f e cross-plot carichi M vs T).
-- ✅ Modellazione Δ-model per ghiaccio asimmetrico / ice-shedding (DLR–Embraer) e UPRT/post-stall CS-25.
-- ✅ Workflow leggero per piccoli team e ricerca: TestCard Phase 1 / UAV, ingest nativo PX4/ArduPilot/EFIS, auto-slicer straight-legs e Preliminary Report in (V).
+- ✅ Flutter V-g/V-f, V-n e carichi M-T generati gratis dal solo Chart2D + poligoni in (R) (import curve modali da tool esterni in D).
+- ✅ Overlay Δ-model per ghiaccio asimmetrico / ice-shedding (DLR–Embraer) e UPRT/post-stall CS-25 via ReferenceStore (R).
+- ✅ Workflow leggero per piccoli team: flag profilo lean/strict, TabularImportAdapter con preset PX4/EFIS, Auto-Slicer straight-legs e VisualBook Quick-Look.
 - **Documenti coperti**: `DOC-10` (The X-59 Journey to Aeroelastic Airworthin…), `DOC-12` (Aerodynamic Modeling, System Identificatio…), `DOC-13` (Assessment of Advanced Flutter Flight-Test…), `DOC-14` (Aircraft Active Flutter Suppression: State…), `DOC-15` (Design and Piloted Simulator Evaluation of…), `DOC-16` (Design and Piloted Simulation of Envelope-…), `DOC-18` (Advances in Aircraft System Identification…), `DOC-19` (Flight Testing of 65 kg T-FLEX Subscale Fl…), `DOC-20` (Flight-Test System Identification Techniqu…), `DOC-21` (Flight Test Instrumentation System for Sma…), `DOC-22` (Flight Test Guidelines for Homebuilt / Exp…), `DOC-23` (Flight Test Techniques for the Assessment …)
 
 ### Cosa Rimanda Consapevolmente
-- ⏸ Rimanda la sala telemetria live real-time X-29A (ADP-09 — l'analisi flutter resta post-volo a batch).
-- ⏸ Rimanda il corridoio di conversione VTOL (ADP-05), i bundle audio/video eterogenei (ADP-11) e la co-sim esterna (ADP-08).
+- ⏸ Rimanda la sala telemetria live real-time X-29A (ADP-09 · Tier 2 — l'analisi flutter resta post-volo a batch).
+- ⏸ Rimanda i bundle audio/video eterogenei (ADP-11 · Tier 1) e la co-sim esterna (ADP-08 · Tier 1).
 
 ---
-## Scenario v10-C · Hybrid eVTOL, Tiltrotor & Compound (Transition Corridor, Redundant Effectors & HIL/SaIL)
-*Estende l'anello puro v10 con i 2 moduli architetturali di frontiera (Conversion Corridor + Real-Time HIL/SaIL) per Bell V-280, AW609, Joby S4 e VTOL UAV.*
+## Scenario v10-C · Hybrid eVTOL, Tiltrotor & Compound (Transition Corridor, Co-Sim & Optional HIL/SaIL)
+*Dopo l'unificazione, ADP-05 (Conversion Corridor) è solo un piccolo adattamento su TestPoint.axes + preset (R); l'unico vero costo architetturale extra resta ADP-09 (streaming live HIL/SaIL, isolabile in Tier 2).*
 
 ### Pacchetto di Modifiche Incluse
 - **`ADP-03`** (`P` · `piccolo`): Profili di eccitazione SysID (Frequency Sweep & Orthogonal Multisine) nei TestPoint
@@ -99,12 +99,12 @@
 - **`ADP-19`** (`K` · `medio`): WorkspaceBus Reattivo Unico in (K) (scenario, rev, STALE, cursor_t) + Registry
 
 ### Cosa Sblocca (Capacità & Documenti DB)
-- ✅ Asse nativo Multi-Mode & Conversion Corridor (hover → tilt/conversion angle → cruise) in (P) e (C).
-- ✅ System Identification JIO su effettori ridondanti a valle del mixer (Bell V-280) + Model Update patch in (A).
-- ✅ Co-simulazione esterna (Simulink/Gazebo/VisFly) + interfaccia Real-Time HIL/SaIL per verificare transitori FBW (AW609).
-- ✅ Canali energetici elettrici/H2 (SoC, C-rate, temp celle) e bundle multi-sorgente onboard + array acustico a terra (Joby S4, NederDrone, ETH tailsitter).
+- ✅ Asse Multi-Mode & Conversion Corridor (hover → tilt → cruise) ottenuto a basso costo rendendo TestPoint.axes data-driven da (R) (ADP-05 declassato da architetturale → piccolo).
+- ✅ System Identification Bode/JIO + Model Update patch in [A] + canali energetici elettrici/H2 (solo dizionario in R).
+- ✅ Co-simulazione batch esterna (ADP-08 · Tier 1) e bundle multi-sorgente onboard + array acustico a terra (ADP-11 · Tier 1).
+- ✅ Opzionale (Tier 2): transport Real-Time HIL/SaIL live (ADP-09) — unico vero investimento architetturale oltre l'anello puro v10.
 - **Documenti coperti**: `DOC-08` (E2E-Fly: An Integrated Training-to-Deploym…), `DOC-24` (Bell V-280 Valor Hover Flight Dynamics Mod…), `DOC-25` (AW609 Simulation and Integration Laborator…), `DOC-26` (Acoustic Flight Test of the Joby Aviation …), `DOC-27` (Full Envelope System Identification of a V…), `DOC-28` (Design and Testing of a Hydrogen Fuel-Cell…)
 
 ### Cosa Rimanda Consapevolmente
-- ⏸ Investimento architetturale più alto (include ADP-05 e ADP-09 oltre al refactoring dell'anello puro v10).
-- ⏸ Rimanda le specializzazioni tradizionali SHOL nave-elicottero (ADP-02) e flutter V-g/V-f CS-25 (ADP-15).
+- ⏸ Unico vero investimento architetturale extra: ADP-09 (streaming real-time 10–50 Hz per banchi HIL/SaIL live), isolabile in Tier 2 lavorando a batch/post-run.
+- ⏸ Nota post-unificazione: ADP-05 (Conversion Corridor) NON è più architetturale (collassato in TestPoint.axes generici + poligono limite in R).
