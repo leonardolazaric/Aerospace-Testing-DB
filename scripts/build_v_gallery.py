@@ -4,6 +4,8 @@ an interactive HTML gallery (`dago_v_gallery.html`) mapped to DAGO (V) Visual gr
 
 from __future__ import annotations
 
+import base64
+import io
 import json
 import pathlib
 import shutil
@@ -183,9 +185,12 @@ def main() -> None:
         out_p = OUT_IMG_DIST / fname
         im.save(out_p, "PNG", optimize=True)
         shutil.copy2(out_p, OUT_IMG_DB / fname)
+        buf = io.BytesIO()
+        im.convert("RGB").save(buf, format="JPEG", quality=86, optimize=True)
+        b64 = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
         d = docs_map[did]
         cards.append({
-            "img": f"v_gallery_imgs/{fname}",
+            "img": b64,
             "doc_id": did,
             "page": pg,
             "group": grp,
@@ -198,7 +203,7 @@ def main() -> None:
             "elements": elems,
             "dago": dago_map,
         })
-        print(f"Extracted {fname} ({im.width}x{im.height}, {out_p.stat().st_size//1024} KB)")
+        print(f"Extracted {fname} ({im.width}x{im.height}, jpg_b64={len(b64)//1024} KB)")
 
     payload = json.dumps(cards, ensure_ascii=False)
     html = f"""<!DOCTYPE html>
