@@ -817,6 +817,88 @@
         "scopo_normativo": "cert_cs23"
       },
       "summary": "Comprehensive flight-test handbook covering pitot-static calibration, sawtooth climb/level-accel performance reduction, longitudinal/lateral-directional stability & control, hazardous stall/spin/V_MC testing, and USNTPS data Confidence Levels (CL 1-5)."
+    },
+    {
+      "id": "DOC-39",
+      "title": "14 CFR Part 25 — Airworthiness Standards: Transport Category Airplanes (FAR 25)",
+      "authors": ["Federal Aviation Administration (FAA)"],
+      "year": 2026,
+      "organization": "FAA / eCFR (Title 14, Chapter I, Subchapter C)",
+      "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-25",
+      "contesto": [
+        "prove sperimentali di volo",
+        "simulazioni per preparare le prove di volo sperimentale"
+      ],
+      "origine": "università/centro di ricerca",
+      "classe": { "portanza": "ala fissa", "peso": "large transport / airliner (>19000 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "far_definitions_envelopes_loads",
+        "autonomia": "fbw_augmented",
+        "dominio_analisi": "regulatory_definitions",
+        "scopo_normativo": "cert_cs25"
+      },
+      "summary": "Official FAR 25 definitions for Limit & Ultimate Loads (§25.301/303/305), V-n Maneuvering & Gust Envelopes (§25.333/337/341), Design Speeds (§25.335/1505), Flutter +15% (§25.629), Warning/Caution/Advisory alerting (§25.1322), and Icing Appendix C & O."
+    },
+    {
+      "id": "DOC-40",
+      "title": "FAA Advisory Circular AC 25-7D — Flight Test Guide for Certification of Transport Category Airplanes",
+      "authors": ["Federal Aviation Administration (FAA Transport Airplane Directorate)"],
+      "year": 2018,
+      "organization": "FAA",
+      "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_25-7D.pdf",
+      "contesto": [
+        "prove sperimentali di volo"
+      ],
+      "origine": "università/centro di ricerca",
+      "classe": { "portanza": "ala fissa", "peso": "large transport / airliner (>19000 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "far_definitions_envelopes_loads",
+        "autonomia": "fbw_augmented",
+        "dominio_analisi": "regulatory_definitions",
+        "scopo_normativo": "cert_cs25"
+      },
+      "summary": "Official FAA flight-test means of compliance for Part 25, formally defining Normal Flight Envelope (NFE), Operational Flight Envelope (OFE), Limit Flight Envelope (LFE), and HQRM failure/envelope rating matrices."
+    },
+    {
+      "id": "DOC-41",
+      "title": "14 CFR Part 29 — Airworthiness Standards: Transport Category Rotorcraft (FAR 29)",
+      "authors": ["Federal Aviation Administration (FAA)"],
+      "year": 2026,
+      "organization": "FAA / eCFR (Title 14, Chapter I, Subchapter C)",
+      "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-29",
+      "contesto": [
+        "prove sperimentali di volo",
+        "simulazioni per preparare le prove di volo sperimentale"
+      ],
+      "origine": "università/centro di ricerca",
+      "classe": { "portanza": "ala rotante", "peso": "medium/heavy heli / business jet / regional (3175-19000 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "far_definitions_envelopes_loads",
+        "autonomia": "piloted_manual",
+        "dominio_analisi": "regulatory_definitions",
+        "scopo_normativo": "cert_cs27_cs29"
+      },
+      "summary": "Official FAR 29 definitions for Category A & B rotorcraft (§29.1/51-67), TDP/LDP & H-V Avoid Envelope (§29.79/87), Limit & Ultimate Loads (§29.301/303/337), Warning/Caution/Safe/Advisory lights (§29.1322), VNE (§29.1505), and OEI power ratings."
+    },
+    {
+      "id": "DOC-42",
+      "title": "FAA Advisory Circular AC 29-2C — Certification of Transport Category Rotorcraft",
+      "authors": ["Federal Aviation Administration (FAA Rotorcraft Directorate)"],
+      "year": 2023,
+      "organization": "FAA",
+      "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_29-2C_CHG1-9.pdf",
+      "contesto": [
+        "prove sperimentali di volo"
+      ],
+      "origine": "università/centro di ricerca",
+      "classe": { "portanza": "ala rotante", "peso": "medium/heavy heli / business jet / regional (3175-19000 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "far_definitions_envelopes_loads",
+        "autonomia": "piloted_manual",
+        "dominio_analisi": "regulatory_definitions",
+        "scopo_normativo": "cert_cs27_cs29"
+      },
+      "summary": "Official FAA flight-test and certification guidance for Part 29 rotorcraft covering OEI WAT/Category A profiles, H-V testing, handling qualities, structural loads, and operating limitations."
     }
   ]
 }

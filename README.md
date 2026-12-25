@@ -16,16 +16,16 @@ Database curato di documentazione **con autori noti** su prove di volo speriment
 ### Distribuzione per Classe di Portanza
 | Classe (`portanza`) | Documenti |
 |---|---|
-| `ala fissa` | **22** |
+| `ala fissa` | **24** |
 | `ala fissa + ala rotante` | **5** |
-| `ala rotante` | **11** |
+| `ala rotante` | **13** |
 
 ### Distribuzione per Origine
 | Origine | Documenti |
 |---|---|
 | `azienda privata` | **12** |
 | `piccolo gruppo di lavoro o individuo` | **4** |
-| `università/centro di ricerca` | **22** |
+| `università/centro di ricerca` | **26** |
 
 ### Distribuzione Adattamenti DAGO (`TAG: Cambiamento`)
 | Livello Cambiamento | Numero Adattamenti |
@@ -77,3 +77,7 @@ Database curato di documentazione **con autori noti** su prove di volo speriment
 | [DOC-36](https://elib.dlr.de/201817/1/DLRK_2023_Schwarz_SENS4ICE_20230912_e.pdf) | 2023 | **Christoph Schwarz, et al. (DLR / Embraer / Safran / Collins / Honeywell)** (DLR / Embraer / Safire (DLRK 2023)) | ala fissa × medium/heavy heli / business jet / regional (3175-19000 kg) | prove sperimentali di volo | azienda privata |
 | [DOC-37](https://elib.dlr.de/221907/) | 2026 | **Arne Voß, et al. (DLR Institute of Aeroelasticity)** (DLR Institute of Aeroelasticity (elib.dlr.de/221907)) | ala fissa × medium UAV / LSA (25-600 kg) | prove sperimentali di volo | università/centro di ricerca |
 | [DOC-38](https://arc.aiaa.org/doi/book/10.2514/4.861840) | 2003 | **Ralph D. Kimberlin** (University of Tennessee Space Institute (AIAA)) | ala fissa × light GA / eVTOL / light heli (600-3175 kg) | prove sperimentali di volo | università/centro di ricerca |
+| [DOC-39](https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-25) | 2026 | **Federal Aviation Administration (FAA)** (FAA / eCFR (Title 14, Chapter I, Subchapter C)) | ala fissa × large transport / airliner (>19000 kg) | prove sperimentali di volo; simulazioni per preparare le prove di volo sperimentale | università/centro di ricerca |
+| [DOC-40](https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_25-7D.pdf) | 2018 | **Federal Aviation Administration (FAA Transport Airplane Directorate)** (FAA) | ala fissa × large transport / airliner (>19000 kg) | prove sperimentali di volo | università/centro di ricerca |
+| [DOC-41](https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-29) | 2026 | **Federal Aviation Administration (FAA)** (FAA / eCFR (Title 14, Chapter I, Subchapter C)) | ala rotante × medium/heavy heli / business jet / regional (3175-19000 kg) | prove sperimentali di volo; simulazioni per preparare le prove di volo sperimentale | università/centro di ricerca |
+| [DOC-42](https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_29-2C_CHG1-9.pdf) | 2023 | **Federal Aviation Administration (FAA Rotorcraft Directorate)** (FAA) | ala rotante × medium/heavy heli / business jet / regional (3175-19000 kg) | prove sperimentali di volo | università/centro di ricerca |

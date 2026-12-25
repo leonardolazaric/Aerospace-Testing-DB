@@ -18,7 +18,7 @@
 - **`ADP-14`** (`M` · `architetturale`): **[M] puro traduttore read-only D + R → V (zero scritture inverse su D)** — Rendere `[M]` puramente read-only su `(D)` e `(R)`, producendo artefatti concreti in `(V)` (incluso `PlanVsExecSummary`).
 - **`ADP-16`** (`V` · `piccolo`): **VisualBook Unificato + ViewTemplate JSON + @media print (6/7 report) & Riassunti Concreti** — Estendere `VisualBook` con `ViewTemplate` JSON in `(R)` + `@media print` (copre Pre-Flight, Quick-Look, PFTR, QTG, Cert MoC, NCR) + `PlanVsExecSummary` / `ComplianceSummary`.
 - **`ADP-17`** (`A` · `piccolo`): **AdaptEngine puro V + R → P' (disaccoppiato da D/C): AdaptRule unica per Gate, Replan, NCR & Model-Update** — Un solo motore `AdaptEngine` che legge solo `(V)` e `(R)` e produce `PlanPatch` (`TestPlan rev B`, Gate unlock, Card Re-Sim, `ModelUpdateProposal`).
-- **`ADP-18`** (`R` · `piccolo`): **ReferenceStore Unificato in (R): ConfigAsset, Norme, Limiti/Poligoni, Tolleranze QTG, Preset & ViewTemplate** — Un solo `ReferenceStore` JSON versionato con `read_only`, diff configurazione e schemi dichiarativi per limiti/overlay/report.
+- **`ADP-18`** (`R` · `piccolo`): **ReferenceStore Unificato in (R): ConfigAsset, Definizioni FAR 25/29, Poligoni (NFE/OFE/LFE + Alerting), Preset & ViewTemplate** — Un solo `ReferenceStore` JSON versionato con `read_only`, ConfigAsset gerarchico (albero velivolo + varianti), dizionario FAR 25/29 e tag canonici su poligoni/soglie/report.
 - **`ADP-19`** (`K` · `medio`): **WorkspaceBus Reattivo Unico in (K) (scenario, rev, STALE, cursor_t) + Registry** — Un solo `WorkspaceBus` reattivo (~120 LOC) + `Registry` pluggabile (~40 LOC) + rifinitura `UnitConverter/Hash` (~60 LOC).
 - **`ADP-20`** (`C` · `piccolo`): **Calibrazione Sensori FTI (Pitot-Static, α/β, Skopinski Strain→Carichi), DCC & Confidence Level (CL 1–5)** — Salvare `SensorCalibrationSpec` (polinomi, ritardi, matrice lineare) in `(R)`, applicarli nella pipeline di `[C]` prima di scrivere `(D)`, e registrare `confidence_level (1..5)` come campo standard di `UserRecord` in `(D)`.
 
@@ -37,7 +37,7 @@
 - **`ADP-15`** (`M` · `piccolo`): Chart2D Generalizzato + OverlayLayer da (R) (copre 16/24 grafici; Polar2D/Field2D in Tier 1)
 - **`ADP-16`** (`V` · `piccolo`): VisualBook Unificato + ViewTemplate JSON + @media print (6/7 report) & Riassunti Concreti
 - **`ADP-17`** (`A` · `piccolo`): AdaptEngine puro V + R → P' (disaccoppiato da D/C): AdaptRule unica per Gate, Replan, NCR & Model-Update
-- **`ADP-18`** (`R` · `piccolo`): ReferenceStore Unificato in (R): ConfigAsset, Norme, Limiti/Poligoni, Tolleranze QTG, Preset & ViewTemplate
+- **`ADP-18`** (`R` · `piccolo`): ReferenceStore Unificato in (R): ConfigAsset, Definizioni FAR 25/29, Poligoni (NFE/OFE/LFE + Alerting), Preset & ViewTemplate
 - **`ADP-19`** (`K` · `medio`): WorkspaceBus Reattivo Unico in (K) (scenario, rev, STALE, cursor_t) + Registry
 - **`ADP-20`** (`C` · `piccolo`): Calibrazione Sensori FTI (Pitot-Static, α/β, Skopinski Strain→Carichi), DCC & Confidence Level (CL 1–5)
 
@@ -67,7 +67,7 @@
 - **`ADP-15`** (`M` · `piccolo`): Chart2D Generalizzato + OverlayLayer da (R) (copre 16/24 grafici; Polar2D/Field2D in Tier 1)
 - **`ADP-16`** (`V` · `piccolo`): VisualBook Unificato + ViewTemplate JSON + @media print (6/7 report) & Riassunti Concreti
 - **`ADP-17`** (`A` · `piccolo`): AdaptEngine puro V + R → P' (disaccoppiato da D/C): AdaptRule unica per Gate, Replan, NCR & Model-Update
-- **`ADP-18`** (`R` · `piccolo`): ReferenceStore Unificato in (R): ConfigAsset, Norme, Limiti/Poligoni, Tolleranze QTG, Preset & ViewTemplate
+- **`ADP-18`** (`R` · `piccolo`): ReferenceStore Unificato in (R): ConfigAsset, Definizioni FAR 25/29, Poligoni (NFE/OFE/LFE + Alerting), Preset & ViewTemplate
 - **`ADP-19`** (`K` · `medio`): WorkspaceBus Reattivo Unico in (K) (scenario, rev, STALE, cursor_t) + Registry
 - **`ADP-20`** (`C` · `piccolo`): Calibrazione Sensori FTI (Pitot-Static, α/β, Skopinski Strain→Carichi), DCC & Confidence Level (CL 1–5)
 
@@ -98,7 +98,7 @@
 - **`ADP-14`** (`M` · `architetturale`): [M] puro traduttore read-only D + R → V (zero scritture inverse su D)
 - **`ADP-16`** (`V` · `piccolo`): VisualBook Unificato + ViewTemplate JSON + @media print (6/7 report) & Riassunti Concreti
 - **`ADP-17`** (`A` · `piccolo`): AdaptEngine puro V + R → P' (disaccoppiato da D/C): AdaptRule unica per Gate, Replan, NCR & Model-Update
-- **`ADP-18`** (`R` · `piccolo`): ReferenceStore Unificato in (R): ConfigAsset, Norme, Limiti/Poligoni, Tolleranze QTG, Preset & ViewTemplate
+- **`ADP-18`** (`R` · `piccolo`): ReferenceStore Unificato in (R): ConfigAsset, Definizioni FAR 25/29, Poligoni (NFE/OFE/LFE + Alerting), Preset & ViewTemplate
 - **`ADP-19`** (`K` · `medio`): WorkspaceBus Reattivo Unico in (K) (scenario, rev, STALE, cursor_t) + Registry
 - **`ADP-20`** (`C` · `piccolo`): Calibrazione Sensori FTI (Pitot-Static, α/β, Skopinski Strain→Carichi), DCC & Confidence Level (CL 1–5)
 

@@ -294,11 +294,11 @@
       "cambiamento": "piccolo",
       "loc_naive": 150,
       "loc_unified": 140,
-      "title": "ReferenceStore Unificato in (R): ConfigAsset, Norme, Limiti/Poligoni, Tolleranze QTG, Preset & ViewTemplate",
-      "triggered_by_tags": { "classe": "ala fissa | ala rotante | ala fissa + ala rotante", "raffinamenti": "cert_cs25 | cert_powered_lift | fem_gvt_and_envelope" },
-      "doc_ids": ["DOC-01", "DOC-10", "DOC-15", "DOC-17", "DOC-25"],
-      "gap": "In v9.0 gli elementi informativi comuni erano sparsi tra `refs/`, `defaults/`, `d1_plan/ConfigAsset` e `d5_views/StylePreset`.",
-      "adaptation": "Un solo `ReferenceStore` JSON versionato con `read_only`, diff configurazione e schemi dichiarativi per limiti/overlay/report.",
+      "title": "ReferenceStore Unificato in (R): ConfigAsset, Definizioni FAR 25/29, Poligoni (NFE/OFE/LFE + Alerting), Preset & ViewTemplate",
+      "triggered_by_tags": { "classe": "ala fissa | ala rotante | ala fissa + ala rotante", "raffinamenti": "cert_cs25 | cert_powered_lift | fem_gvt_and_envelope | far25_far29_definitions" },
+      "doc_ids": ["DOC-01", "DOC-10", "DOC-15", "DOC-17", "DOC-25", "DOC-39", "DOC-40", "DOC-41", "DOC-42"],
+      "gap": "In v9.0 gli elementi informativi comuni erano sparsi tra `refs/`, `defaults/`, `d1_plan/ConfigAsset` e `d5_views/StylePreset` e mancava una tassonomia formale FAR 25/29 per inviluppi (NFE/OFE/LFE) e alerting (NORMAL/ADVISORY/CAUTION/WARNING).",
+      "adaptation": "Un solo `ReferenceStore` JSON versionato con `read_only`, ConfigAsset gerarchico (albero velivolo + varianti), dizionario FAR 25/29 e tag canonici su poligoni/soglie/report.",
       "unification_note": "Chiave di volta di tutta la v10 (Wave 1): assorbe 10 presunti sottosistemi come documenti JSON dichiarativi."
     },
     {

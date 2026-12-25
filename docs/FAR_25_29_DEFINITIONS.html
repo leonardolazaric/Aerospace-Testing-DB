@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Database Definizioni Aeronautiche · FAR 25 &amp; FAR 29 (DAGO v10)</title>
+<style>
+  :root { --bg:#f8fafc; --panel:#ffffff; --fg:#0f172a; --muted:#475569; --border:#cbd5e1; --pri:#2563eb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); font-size:13px; line-height:1.45; }
+  .wrap { max-width:1340px; margin:0 auto; padding:18px 18px 60px; }
+  .hero { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:16px 20px; margin-bottom:14px; }
+  .kicker { font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--pri); }
+  h1 { margin:4px 0 6px; font-size:20px; }
+  h2 { margin:18px 0 10px; font-size:16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px; margin-bottom:14px; }
+  .tcard { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:9px 12px; margin-bottom:12px; align-items:center; }
+  select, input { border:1px solid var(--border); border-radius:6px; padding:5px 8px; font-size:12px; background:#fff; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:12px 14px; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th, td { text-align:left; padding:8px; border-bottom:1px solid #e2e8f0; vertical-align:top; }
+  th { font-size:10.5px; text-transform:uppercase; color:var(--muted); background:#f1f5f9; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:10.5px; font-weight:800; color:#fff; }
+  .m { font-size:11px; color:var(--muted); margin-top:2px; }
+  code { background:#e2e8f0; padding:1px 4px; border-radius:4px; font-size:11.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">Aerospace-Testing-DB · Database Definizioni Aeronautiche (FAR 25 &amp; FAR 29)</div>
+    <h1>Definizioni Ufficiali FAR 25 &amp; FAR 29 → Tag Inviluppi &amp; Allarmi in DAGO v10</h1>
+    <p style="margin:6px 0 0;color:#334155" id="scope"></p>
+  </header>
+
+  <h2>1. Tag Canonici di Pericolosità (14 CFR 25.1322 / 29.1322) &amp; Inviluppi (AC 25-7D)</h2>
+  <div class="grid" id="sev-grid"></div>
+  <div class="grid" id="env-grid"></div>
+
+  <h2>2. Glossario Definizioni FAR 25 &amp; FAR 29</h2>
+  <div class="filters">
+    <b>Categoria:</b>
+    <select id="f-cat"><option value="">Tutte le categorie</option></select>
+    <input id="f-q" type="search" placeholder="Cerca Limit Load, LFE, Caution, VNE, Category A…" style="min-width:260px" />
+    <span id="cnt" style="margin-left:auto;color:#475569"></span>
+  </div>
+  <div class="card" id="tbl"></div>
+</div>
+<script>
+const D = {"schema": "dago.aerospace_testing_db.far_definitions.v1", "generated_at": "2026-12-25", "scope": "Definizioni ufficiali FAR 25 (14 CFR Part 25 + AC 25-7D) e FAR 29 (14 CFR Part 29 + AC 29-2C) mappate direttamente sui concetti di DAGO v10 (R) Reference, tag di pericolosità e inviluppi.", "dago_tag_taxonomy": {"severity_tags": [{"tag": "NORMAL", "color": "#16a34a", "far_ref": "14 CFR 29.1322(c)", "meaning": "Operazione sicura entro inviluppo normale."}, {"tag": "ADVISORY", "color": "#2563eb", "far_ref": "14 CFR 25.1322(b)(3) / 29.1322(d)", "meaning": "Informazione per consapevolezza nel normale scan; nessuna azione immediata richiesta."}, {"tag": "CAUTION", "color": "#d97706", "far_ref": "14 CFR 25.1322(b)(2) / 29.1322(b)", "meaning": "Condizione che richiede attenzione pronta e possibile azione correttiva futura."}, {"tag": "WARNING", "color": "#dc2626", "far_ref": "14 CFR 25.1322(b)(1) / 29.1322(a)", "meaning": "Condizione di pericolo che richiede azione correttiva immediata."}], "envelope_tags": [{"tag": "NFE", "name": "Normal Flight Envelope", "far_ref": "FAA AC 25-7D App. E (HQRM)", "meaning": "Inviluppo associato alle operazioni di routine e procedure normali (HQ: Satisfactory)."}, {"tag": "OFE", "name": "Operational Flight Envelope", "far_ref": "FAA AC 25-7D App. E (HQRM)", "meaning": "Inviluppo esterno a NFE fino all'insorgenza degli avvisi (warning onset, es. stick shaker / VMO)."}, {"tag": "LFE", "name": "Limit Flight Envelope", "far_ref": "FAA AC 25-7D App. E / 14 CFR 25.301", "meaning": "Inviluppo dei limiti di progetto (VD/MD, nz limit, VNE): confine elastico senza deformazioni permanenti né perdita di controllo."}]}, "definitions": [{"id": "DEF-01", "category": "Inviluppi di Volo", "term": "Normal Flight Envelope (NFE)", "regulation": "FAR 25 · FAA AC 25-7D (HQRM)", "definition": "Regione di parametri di volo (velocità, quota, AoA, fattore di carico nz) associata alle operazioni di routine e alle procedure normali. Entro NFE e con velivolo sano le qualità di volo devono essere Satisfactory.", "dago_use": "Poligono in (R) con tag `NFE` + `NORMAL`: usato da formule `in_polygon()` per classificare i punti di prova ordinari."}, {"id": "DEF-02", "category": "Inviluppi di Volo", "term": "Operational Flight Envelope (OFE)", "regulation": "FAR 25 · FAA AC 25-7D (HQRM)", "definition": "Regione esterna all'NFE associata all'insorgenza degli avvisi di inviluppo (warning onset, es. stick shaker, overspeed VMO/MMO), raggiungibile per upset, raffiche o manovre evasive.", "dago_use": "Poligono in (R) con tag `OFE` + `CAUTION`: la formula `in_polygon()` attiva automaticamente il livello CAUTION quando il punto supera NFE entrando in OFE."}, {"id": "DEF-03", "category": "Inviluppi di Volo", "term": "Limit Flight Envelope (LFE)", "regulation": "FAR 25 · FAA AC 25-7D / 14 CFR 25.301 & 25.333", "definition": "Regione associata ai limiti estremi di progetto del velivolo (es. VD/MD, nz limit fino a +2.5g/-1.0g flaps up). Analogamente al Limit Load strutturale, rappresenta il confine estremo di sicurezza entro cui il velivolo non deve subire deformazioni permanenti dannose né perdita di controllabilità.", "dago_use": "Poligono in (R) con tag `LFE` + `WARNING`: il superamento di LFE iscrive automaticamente un evento critico nella lista Allarmi / Gate."}, {"id": "DEF-04", "category": "Livelli di Allarme", "term": "Warning Alert (Red)", "regulation": "14 CFR 25.1322(b)(1) · 14 CFR 29.1322(a)", "definition": "Avviso rosso per condizioni di pericolo che richiedono consapevolezza immediata e azione correttiva immediata dell'equipaggio.", "dago_use": "Tag `WARNING` su formule di superamento / poligoni limite (`LFE`, `Limit Load`, red-line EGT/Nr, H-V Avoid)."}, {"id": "DEF-05", "category": "Livelli di Allarme", "term": "Caution Alert (Amber)", "regulation": "14 CFR 25.1322(b)(2) · 14 CFR 29.1322(b)", "definition": "Avviso ambra per condizioni anomale che richiedono consapevolezza pronta e possibile azione correttiva successiva (non necessariamente istantanea).", "dago_use": "Tag `CAUTION` su formule / bande di margine ridotto (`OFE`, margine comandi <10%, QTG vicino al bordo)."}, {"id": "DEF-06", "category": "Livelli di Allarme", "term": "Advisory Alert (Cyan / White / Other)", "regulation": "14 CFR 25.1322(b)(3) · 14 CFR 29.1322(d)", "definition": "Indicazione informativa per consapevolezza operativa nel normale scan (colore distinto da rosso, ambra e verde); non richiede azione immediata.", "dago_use": "Tag `ADVISORY` su marker informativi, cambi modalità o condizioni meteo/QualityMask non bloccanti."}, {"id": "DEF-07", "category": "Carichi Strutturali", "term": "Limit Load", "regulation": "14 CFR 25.301(a), 25.305(a) · 14 CFR 29.301(a), 29.305(a)", "definition": "Massimo carico che ci si attende il velivolo incontri in servizio. La struttura deve sopportare i Limit Loads senza deformazioni permanenti dannose e senza deformazioni elastiche che interferiscano con il funzionamento sicuro.", "dago_use": "Poligono limite primario nei Potato Plot (M vs T) e V–n, taggato `LFE` + `WARNING`."}, {"id": "DEF-08", "category": "Carichi Strutturali", "term": "Factor of Safety (1.5) & Ultimate Load", "regulation": "14 CFR 25.303, 25.305(b) · 14 CFR 29.303, 29.305(b)", "definition": "Salvo diversa prescrizione, si applica un fattore di sicurezza di 1.5 ai Limit Loads per ottenere gli Ultimate Loads. La struttura deve sostenere gli Ultimate Loads senza cedimento per almeno 3 secondi.", "dago_use": "Poligono derivato (`1.5 × Limit Load`) o curva di riferimento strutturale in `(R)`."}, {"id": "DEF-09", "category": "Carichi Strutturali", "term": "Limit Maneuvering Load Factor (nz) & V–n Envelope", "regulation": "14 CFR 25.333, 25.337, 25.341 · 14 CFR 29.337", "definition": "Fattore di carico limite di manovra: in FAR 25 positivo tra +2.5g e +3.8g (in funzione del peso) e negativo -1.0g fino a VC (0 a VD); in FAR 29 (elicotteri) tipicamente +3.5g / -1.0g (o +2.0g / -0.5g se dimostrato). Combinato con le raffiche (§ 25.341) definisce il diagramma V–n.", "dago_use": "Poligono parametrico V–n salvato in `(R)` e valutato con `in_polygon(EAS, nz, vn_poly)`."}, {"id": "DEF-10", "category": "Velocità & Flutter (FAR 25)", "term": "Design & Operating Speeds (VS, VMC, VA, VC, VMO/MMO, VD/MD, VDF/MDF)", "regulation": "14 CFR 25.149, 25.335, 25.1505, 25.629", "definition": "VS/VSR: velocità di stallo di riferimento; VMC: velocità minima di controllo con motore critico inoperativo; VA: design maneuvering speed; VC: design cruising speed; VMO/MMO: massima velocità operativa; VD/MD: design diving speed; VDF/MDF: massima velocità dimostrata in volo. § 25.629 richiede assenza di flutter fino a 1.15 × VD/MD.", "dago_use": "Parametri/soglie salvati nella Configurazione/Normativa `(R)`, usati come linee verticali e vertici del poligono V–n e margine flutter."}, {"id": "DEF-11", "category": "Rotorcraft (FAR 29)", "term": "Category A vs Category B Rotorcraft", "regulation": "14 CFR 29.1, 29.51–29.67", "definition": "Category A: elicottero plurimotore con isolamento dei guasti motore e prestazioni tali da garantire o un atterraggio sicuro interrotto (rejected takeoff) o la prosecuzione sicura del volo dopo avaria del motore critico (OEI). Category B: non garantisce continuazione del volo OEI; richiede atterraggio sicuro controllato.", "dago_use": "Tag normativo sul `TestPlan` / `ConfigAsset` che seleziona i profili di prova OEI, WAT e H–V applicabili."}, {"id": "DEF-12", "category": "Rotorcraft (FAR 29)", "term": "TDP / LDP & Height–Velocity (H–V) Envelope", "regulation": "14 CFR 29.59, 29.79, 29.87", "definition": "TDP (Takeoff Decision Point) e LDP (Landing Decision Point): punti critici in Category A che separano decollo/atterraggio interrotto da prosecuzione OEI. H–V Envelope (§ 29.79 / § 29.87): combinazioni quota AGL vs velocità IAS da evitare in caso di perdita potenza improvvisa ('avoid zone').", "dago_use": "TDP/LDP come marker in `LogTable`; curva H–V come poligono in `(R)` taggato `WARNING` (`avoid`)."}, {"id": "DEF-13", "category": "Rotorcraft (FAR 29)", "term": "VNE (Never-Exceed Speed) & OEI Power Ratings", "regulation": "14 CFR 29.1505, 29.1509, 29.1521", "definition": "VNE power-on non può superare 0.9 × velocità massima dimostrata strutturalmente/aeroelasticamente (§ 29.309, 29.251, 29.629) o per effetti Mach sulla pala avanzante. OEI Ratings: limiti temporizzati di potenza/coppia/temperatura (30-sec OEI, 2-min OEI, 30-min OEI, Continuous OEI).", "dago_use": "Soglie temporizzate in `(R)` + formule di durata superamento in `BlockEngine`."}, {"id": "DEF-14", "category": "Ambiente & Ghiaccio", "term": "Icing Envelopes (Appendix C & Appendix O — SLD)", "regulation": "14 CFR Part 25 App. C & App. O · 14 CFR Part 29 App. C", "definition": "Appendix C: inviluppi atmosferici di ghiaccio continuo massimo e intermittente massimo definiti da LWC (Liquid Water Content), MVD (Mean Effective Drop Diameter), OAT e distanza/tempo di esposizione. Appendix O: Supercooled Large Drops (SLD: freezing drizzle / freezing rain).", "dago_use": "Estensione parametrica dell'oggetto `Air / Atmosphere` (umidità, LWC, MVD, OAT + tempo esposizione), non un oggetto software separato."}]};
+function esc(x){ return String(x==null?"":x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function fmt(s){ return esc(s).replace(/`([^`]+)`/g, "<code>$1</code>"); }
+document.getElementById("scope").textContent = D.scope;
+
+document.getElementById("sev-grid").innerHTML = D.dago_tag_taxonomy.severity_tags.map(s =>
+  `<div class="tcard" style="border-top:4px solid ${s.color}"><span class="pill" style="background:${s.color}">${esc(s.tag)}</span><div class="m"><b>${esc(s.far_ref)}</b></div><div style="margin-top:4px">${esc(s.meaning)}</div></div>`
+).join("");
+
+document.getElementById("env-grid").innerHTML = D.dago_tag_taxonomy.envelope_tags.map((e, i) => {
+  const col = ["#16a34a","#d97706","#dc2626"][i] || "#2563eb";
+  return `<div class="tcard" style="border-left:4px solid ${col}"><span class="pill" style="background:${col}">${esc(e.tag)}</span> <b>${esc(e.name)}</b><div class="m">${esc(e.far_ref)}</div><div style="margin-top:4px">${esc(e.meaning)}</div></div>`;
+}).join("");
+
+const cats = Array.from(new Set(D.definitions.map(x => x.category)));
+const sel = document.getElementById("f-cat");
+cats.forEach(c => { const o = document.createElement("option"); o.value = c; o.textContent = c; sel.appendChild(o); });
+
+function render() {
+  const cat = sel.value;
+  const q = document.getElementById("f-q").value.toLowerCase();
+  const rows = D.definitions.filter(x => (!cat || x.category === cat) && (!q || JSON.stringify(x).toLowerCase().includes(q)));
+  document.getElementById("cnt").innerHTML = `<b>${rows.length}</b> / ${D.definitions.length} definizioni`;
+  document.getElementById("tbl").innerHTML = `<table>
+    <thead><tr><th>ID</th><th>Categoria &amp; Norma</th><th>Termine</th><th>Definizione Ufficiale FAR</th><th>Uso in DAGO v10</th></tr></thead>
+    <tbody>${rows.map(x => `<tr>
+      <td><b>${esc(x.id)}</b></td>
+      <td><b>${esc(x.category)}</b><div class="m">${esc(x.regulation)}</div></td>
+      <td><b>${esc(x.term)}</b></td>
+      <td>${esc(x.definition)}</td>
+      <td style="color:#1e3a8a">${fmt(x.dago_use)}</td>
+    </tr>`).join("")}</tbody></table>`;
+}
+sel.onchange = render;
+document.getElementById("f-q").oninput = render;
+render();
+</script>
+</body>
+</html>

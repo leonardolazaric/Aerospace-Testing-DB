@@ -79,57 +79,64 @@
     {
       "id": "R",
       "wave": "W1",
-      "name": "Reference — Elementi informativi comuni",
+      "name": "Reference — Elementi informativi comuni (Rivisto con Definizioni FAR 25/29)",
       "groups": [
         {
-          "title": "Configurazioni Versionate, Ambiente & Normative",
+          "title": "Configurazione Velivolo come Albero + Varianti, Mesh Mobile & Modello Aria",
           "rows": [
             {
-              "found_in_db": "Scheda configurazione velivolo/FTI versionata (peso, CG fwd/aft, flap, winglet, basket STC, SW rev)",
+              "found_in_db": "Configurazione completa del velivolo (parti, masse, carrello, appendici, setting FCS/avionica, FTI) con baseline di default + varianti per ereditarietà e parametri calcolati (`weight`, `CG`) o override",
               "sources": ["DOC-10", "DOC-32", "DOC-34", "DOC-37"],
-              "found_in_dago": "Esiste `ConfigAsset` in `v9/d1_plan/model.py`, ma vive dentro `Plan` e non ha una funzione di diff tra versioni.",
+              "found_in_dago": "Esiste `ConfigAsset` in `v9/d1_plan/model.py` (fuori da `R`), mentre il motore `Tree + PropSlot + BlockEngine` esiste già in `(K)`.",
               "status": "PARTIAL",
-              "modification": "Spostare `ConfigAsset` in `v10/reference/` dentro `ReferenceStore` e aggiungere `config_diff(rev_a, rev_b)` (~50 LOC, W1 · Tier 0)."
+              "modification": "Spostare `ConfigAsset` in `v10/reference/` sullo stesso `Tree + PropSlot` (baseline → varianti figlie; `weight`/`CG` `computed` da formule sulle parti o `override`) + `config_diff()` (~50 LOC, W1 · Tier 0)."
             },
             {
-              "found_in_db": "Profili ambiente/pista (pendenza pista V-slope TORA/TODA, ponte nave mobile SHOL, condizioni ghiaccio LWC/MVD)",
-              "sources": ["DOC-04", "DOC-33", "DOC-36"],
-              "found_in_dago": "Esiste solo un riferimento a DEM statico in `v9/refs/store.py`.",
-              "status": "MISSING",
-              "modification": "Aggiungere `schema_kind = 'env_profile'` (`runway | ship_deck | icing_env`) come record JSON in `ReferenceStore` (~25 LOC, W1 · Tier 0)."
+              "found_in_db": "Geometria del mondo esterno (terreno, pista con V-slope, ponte nave mobile SHOL, camion, altro velivolo)",
+              "sources": ["DOC-04", "DOC-33"],
+              "found_in_dago": "L'oggetto terreno esiste già come **mesh di punti 3D**; manca solo la possibilità che una sotto-mesh sia mobile nel tempo (stesso principio della mesh deformabile del velivolo).",
+              "status": "PARTIAL",
+              "modification": "Nessun nuovo oggetto 'pista/nave': permettere che una sotto-mesh del terreno abbia posa/punti variabili per snapshot (`static | moving_mesh`, ~30 LOC, W1/W4 · Tier 1)."
             },
             {
-              "found_in_db": "Soglie scalari e normative (CS-23/25/27/29, SC-VTOL, ADS-33E, CS-FSTD) marcate `read_only`",
-              "sources": ["DOC-01", "DOC-05", "DOC-15", "DOC-25"],
-              "found_in_dago": "Soglie scalari base presenti in `v9/refs/store.py` + 6 JSON in `v9/defaults/` sparsi fuori da `(R)`.",
+              "found_in_db": "Condizioni di ghiaccio (FAR 25 App. C / App. O SLD: umidità, LWC, MVD, OAT + tempo di esposizione)",
+              "sources": ["DOC-12", "DOC-36", "DOC-39"],
+              "found_in_dago": "L'oggetto `Air / Atmosphere` esiste già in DAGO (`physics.py` / `refs`), ma modella solo quota/pressione/temperatura/vento.",
               "status": "PARTIAL",
-              "modification": "Assorbire i 6 JSON di `defaults/` dentro `v10/reference/` con flag `read_only: true` (~30 LOC, W1 · Tier 0)."
+              "modification": "Nessun nuovo oggetto 'ghiaccio': estendere i parametri dell'oggetto `Air / Atmosphere` esistente (umidità, LWC, MVD) + evoluzione temporale nel modello aerodinamico (Tier 1)."
+            },
+            {
+              "found_in_db": "Database definizioni e normative `read_only` (FAR 25 / FAR 29, AC 25-7D / AC 29-2C, `defaults/`)",
+              "sources": ["DOC-01", "DOC-39", "DOC-40", "DOC-41", "DOC-42"],
+              "found_in_dago": "6 JSON in `v9/defaults/` sparsi fuori da `(R)`; ora censite anche le definizioni ufficiali in `far_definitions.json`.",
+              "status": "PARTIAL",
+              "modification": "Assorbire i 6 JSON di `defaults/` e `far_definitions.json` dentro `v10/reference/` con flag `read_only: true` (~30 LOC, W1 · Tier 0)."
             }
           ]
         },
         {
-          "title": "Schemi Dichiarativi che Alimentano [C], [M] e (V) senza Codice Ad-Hoc",
+          "title": "Poligoni Taggati FAR, Calibrazioni FTI & Tema Aperto Tolleranze",
           "rows": [
+            {
+              "found_in_db": "Poligoni/soglie di inviluppo (`H–V`, `V–n`, `M–T`, `ADS-33E`, `Conversion`) taggati secondo FAR 25/29 per automazione (`NFE / OFE / LFE` e `NORMAL / ADVISORY / CAUTION / WARNING`)",
+              "sources": ["DOC-03", "DOC-11", "DOC-34", "DOC-39", "DOC-40", "DOC-41"],
+              "found_in_dago": "I poligoni sono geometrie standard (senza logica dentro/fuori interna); mancano i tag FAR canonici su poligoni/formule per iscriverli automaticamente in contesti e lista allarmi.",
+              "status": "PARTIAL",
+              "modification": "Aggiungere tag canonici FAR (`envelope: NFE|OFE|LFE`, `severity: NORMAL|ADVISORY|CAUTION|WARNING`) ai poligoni/soglie in `(R)` (~20 LOC, W1 · Tier 0)."
+            },
             {
               "found_in_db": "Curve di calibrazione sensori FTI (polinomi Pitot-Static ΔPs/qc, polinomi α/β per flap, lag pneumatico, matrice Skopinski strain→carichi)",
               "sources": ["DOC-29", "DOC-30", "DOC-31", "DOC-37"],
-              "found_in_dago": "Assenti in `v9/refs/store.py` e `v10/reference/`.",
+              "found_in_dago": "Non ne avevamo ancora discusso il design prima dell'ampliamento prove di volo; assenti in `v9`.",
               "status": "MISSING",
-              "modification": "Definire schema JSON `SensorCalibrationSpec` (polinomi, ritardi, matrice lineare) in `v10/reference/` (~30 LOC, W1 · Tier 0)."
+              "modification": "Da confermare insieme: se modellare le calibrazioni come formule/matrici `BlockEngine` salvate in `(R)` (`SensorCalibrationSpec`) applicate in `[C]` (~30 LOC, W1 · Tier 0)."
             },
             {
-              "found_in_db": "Poligoni/curve di inviluppo normativi (H–V Avoid, V–n, Conversion Corridor, ADS-33E L1/L2/L3, Potato Plot M–T, SHOL settori)",
-              "sources": ["DOC-03", "DOC-04", "DOC-11", "DOC-24", "DOC-34"],
-              "found_in_dago": "Assenti come dati dichiarativi in `(R)` (in v9 esistono solo limiti scalari).",
+              "found_in_db": "Gestione generale delle Tolleranze (es. QTG `±%` / `±abs`, tolleranze di accettazione TestPoint, tolleranze sensori) + `ViewTemplate` (ViewBook vuoti in R)",
+              "sources": ["DOC-05", "DOC-19", "DOC-38"],
+              "found_in_dago": "In `v9` esistono tolleranze locali solo nei `TestPoint` di `(P)`; manca un modello unificato e condiviso di 'Tolleranza' tra `(P)`, `(R)`, `[M]` e `(V)`.",
               "status": "MISSING",
-              "modification": "Definire schema JSON `LimitEnvelopeSpec` (`polygon | polyline | hband | ray`) in `v10/reference/` + preset di esempio (~25 LOC + JSON, W1 · Tier 0)."
-            },
-            {
-              "found_in_db": "Tabelle di tolleranza QTG (±% o ±unità assolute per manovra) e `ViewTemplate` per i 6 report standard",
-              "sources": ["DOC-05", "DOC-19", "DOC-32", "DOC-38"],
-              "found_in_dago": "In `v9/d5_views/model.py` esistono solo `StylePreset` grafici; mancano `ToleranceSpec` e `ViewTemplate` di report.",
-              "status": "MISSING",
-              "modification": "Definire `ToleranceSpec` e `ViewTemplate` JSON in `v10/reference/` (W1 · Tier 0, letti poi da `[M]` e `(V)` in W4)."
+              "modification": "TEMA APERTO DA CHIARIRE INSIEME: prima di scrivere codice, allinearci su cos'è una tolleranza in senso generale in DAGO (es. banda derivata `{lo, hi}` vs criterio di accettazione su `PropSlot` vs fascia QTG)."
             }
           ]
         }
