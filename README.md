@@ -30,8 +30,8 @@ Database curato di documentazione **con autori noti** su prove di volo speriment
 ### Distribuzione Adattamenti DAGO (`TAG: Cambiamento`)
 | Livello Cambiamento | Numero Adattamenti |
 |---|---|
-| `piccolo` | **14** |
-| `medio` | **3** |
+| `piccolo` | **15** |
+| `medio` | **2** |
 | `grande` | **0** |
 | `architetturale` | **3** |
 

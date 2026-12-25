@@ -166,12 +166,12 @@
       "cambiamento": "architetturale",
       "loc_naive": 380,
       "loc_unified": 180,
-      "title": "Unificazione Dati Utente in (D): UserRecord unico (Rosetta, Waiver, ★, HQR/Bedford, Limiti, NCR)",
+      "title": "Unificazione Dati Utente in (D) nel LogRegistry esistente (Rosetta, Waiver, ★, HQR/Bedford, CL 1–5, Limiti, SQUAWKS multi-layer)",
       "triggered_by_tags": { "contesto": "prove sperimentali di volo | validazioni del simulatore rispetto ai dati di volo", "raffinamenti": "cert_fstd_qtg | handling_qualities_pio | human_factors_workload" },
-      "doc_ids": ["DOC-03", "DOC-05", "DOC-06", "DOC-09", "DOC-16", "DOC-17", "DOC-23"],
-      "gap": "In v9.0 corrispondenze Rosetta, Waiver e ★ erano in `B13b`, i rating pilota mancavano e i limiti promossi venivano scritti da B35.",
-      "adaptation": "Sciogliere `B13b`: UN SOLO tipo `UserRecord(kind, target_ref, author, config_rev, payload)` in `(D)` con `source_tier='user_authored'`.",
-      "unification_note": "Resta architetturale perché ripulisce l'anello, ma 7 entità apparenti collassano in 1 solo schema `UserRecord` (~180 LOC)."
+      "doc_ids": ["DOC-03", "DOC-05", "DOC-06", "DOC-09", "DOC-16", "DOC-17", "DOC-23", "DOC-33", "DOC-38"],
+      "gap": "In v9.0 corrispondenze Rosetta, Waiver e ★ erano in `B13b`, i rating pilota/CL mancavano e mancava il flusso multi-layer SQUAWKS (Layer 0 prova ↔ Layer 1..N sistema/sottosistema in R).",
+      "adaptation": "Sciogliere `B13b`: tutto confluisce in `LogEntry` / `LogRegistry` già presente in `(D)` (nessuna classe `UserRecord` parallela) + campi `status`, `resolution`, `merged_into`, `linked_ids` per SQUAWKS multi-layer con Merge/Split reversibile.",
+      "unification_note": "Resta architetturale perché scioglie B13b e ripulisce l'anello, ma 9 entità apparenti collassano sul solo `LogEntry` esistente (~120 LOC)."
     },
     {
       "id": "ADP-11",
@@ -179,15 +179,15 @@
       "wave": "W2",
       "tier": "Tier 1",
       "cambiamento_pre": "medio",
-      "cambiamento": "medio",
+      "cambiamento": "piccolo",
       "loc_naive": 260,
-      "loc_unified": 160,
-      "title": "Bundle Multi-Sorgente Asincroni (Onboard FTI + Ground Acoustic Array + Video)",
+      "loc_unified": 40,
+      "title": "Multi-Sorgente Asincroni (FTI + Microfoni + Video) via `ParameterObject.clock_id` zero-copy",
       "triggered_by_tags": { "classe": "ala fissa + ala rotante | ala fissa", "contesto": "prove sperimentali di volo", "raffinamenti": "ground_array_plus_onboard_fti | mixed_telemetry_and_qualitative" },
-      "doc_ids": ["DOC-17", "DOC-26"],
-      "gap": "`(D)` gestisce record omogenei per singolo volo; prove acustiche Joby o DARWIN richiedono sorgenti eterogenee su GPS time.",
-      "adaptation": "`CompositeRecordBundle` in `(D)` (Tier 1 on-demand) che raggruppa `DataRecord` multipli su asse `gps_utc`.",
-      "unification_note": "Semplice contenitore di riferimenti a `DataRecord` esistenti sincronizzati tramite `TimeAlign` di `(K)`."
+      "doc_ids": ["DOC-17", "DOC-26", "DOC-35"],
+      "gap": "Le prove acustiche/multi-sensore combinano frequenze diverse (10 Hz GPS, 100 Hz FTI, 48 kHz microfoni) sullo stesso punto.",
+      "adaptation": "Nessun bundle pesante: riusare `ParameterObject.clock_id` zero-copy già in `v9` dentro `TestResult`, con allineamento al volo su `gps_utc` solo quando una formula/vista incrocia clock diversi.",
+      "unification_note": "Declassato da medio → piccolo (~40 LOC): zero duplicazione di array ricampionati in memoria."
     },
     {
       "id": "ADP-12",

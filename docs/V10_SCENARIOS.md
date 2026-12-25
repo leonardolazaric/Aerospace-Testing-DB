@@ -13,7 +13,7 @@
 ## Nucleo Comune Trasversale (presente in tutti e 3 gli scenari)
 
 - **`ADP-03`** (`P` · `piccolo`): **Profili di eccitazione SysID (Frequency Sweep & Orthogonal Multisine) nei TestPoint** — Riferimento `excitation_ref` in `TestPoint.overlays_ref` verso profili `doublet | freq_sweep | multisine` in `(R)`.
-- **`ADP-10`** (`D` · `architetturale`): **Unificazione Dati Utente in (D): UserRecord unico (Rosetta, Waiver, ★, HQR/Bedford, Limiti, NCR)** — Sciogliere `B13b`: UN SOLO tipo `UserRecord(kind, target_ref, author, config_rev, payload)` in `(D)` con `source_tier='user_authored'`.
+- **`ADP-10`** (`D` · `architetturale`): **Unificazione Dati Utente in (D) nel LogRegistry esistente (Rosetta, Waiver, ★, HQR/Bedford, CL 1–5, Limiti, SQUAWKS multi-layer)** — Sciogliere `B13b`: tutto confluisce in `LogEntry` / `LogRegistry` già presente in `(D)` (nessuna classe `UserRecord` parallela) + campi `status`, `resolution`, `merged_into`, `linked_ids` per SQUAWKS multi-layer con Merge/Split reversibile.
 - **`ADP-12`** (`D` · `piccolo`): **DerivedDataset generico Spettrale / Modale / UQ (FFT-Bode 1-in + import curve esterne)** — `DerivedDataset` generico (`frf_bode | modal_damping | parity_uq`): FFT/Bode 1-in + Parity interni (~80 LOC); curve CIFER multi-in / ARMA flutter importabili da tool esterni come canali standard.
 - **`ADP-14`** (`M` · `architetturale`): **[M] puro traduttore read-only D + R → V (zero scritture inverse su D)** — Rendere `[M]` puramente read-only su `(D)` e `(R)`, producendo artefatti concreti in `(V)` (incluso `PlanVsExecSummary`).
 - **`ADP-16`** (`V` · `piccolo`): **VisualBook Unificato + ViewTemplate JSON + @media print (6/7 report) & Riassunti Concreti** — Estendere `VisualBook` con `ViewTemplate` JSON in `(R)` + `@media print` (copre Pre-Flight, Quick-Look, PFTR, QTG, Cert MoC, NCR) + `PlanVsExecSummary` / `ComplianceSummary`.
@@ -30,7 +30,7 @@
 - **`ADP-02`** (`P` · `piccolo`): Condizioni di prova Ship-Deck mobile & CFD Airwake (SHOL)
 - **`ADP-03`** (`P` · `piccolo`): Profili di eccitazione SysID (Frequency Sweep & Orthogonal Multisine) nei TestPoint
 - **`ADP-04`** (`P` · `piccolo`): Overlay Δ-Model per degradazioni (Ghiaccio asimmetrico, Ice-Shedding, Danni/Hardover)
-- **`ADP-10`** (`D` · `architetturale`): Unificazione Dati Utente in (D): UserRecord unico (Rosetta, Waiver, ★, HQR/Bedford, Limiti, NCR)
+- **`ADP-10`** (`D` · `architetturale`): Unificazione Dati Utente in (D) nel LogRegistry esistente (Rosetta, Waiver, ★, HQR/Bedford, CL 1–5, Limiti, SQUAWKS multi-layer)
 - **`ADP-12`** (`D` · `piccolo`): DerivedDataset generico Spettrale / Modale / UQ (FFT-Bode 1-in + import curve esterne)
 - **`ADP-13`** (`D` · `piccolo`): Canali canonici Elettrico/Idrogeno (SoC, C-Rate, Temp) & Metadati UQ Scorecard
 - **`ADP-14`** (`M` · `architetturale`): [M] puro traduttore read-only D + R → V (zero scritture inverse su D)
@@ -61,7 +61,7 @@
 - **`ADP-04`** (`P` · `piccolo`): Overlay Δ-Model per degradazioni (Ghiaccio asimmetrico, Ice-Shedding, Danni/Hardover)
 - **`ADP-06`** (`C` · `piccolo`): TabularImportAdapter unico per log FTI, UAV (PX4/ArduPilot CSV) ed EFIS GA
 - **`ADP-07`** (`C` · `piccolo`): Pipeline post-ingest unica: QualityMask + Auto-Slicer Leg/Manovre
-- **`ADP-10`** (`D` · `architetturale`): Unificazione Dati Utente in (D): UserRecord unico (Rosetta, Waiver, ★, HQR/Bedford, Limiti, NCR)
+- **`ADP-10`** (`D` · `architetturale`): Unificazione Dati Utente in (D) nel LogRegistry esistente (Rosetta, Waiver, ★, HQR/Bedford, CL 1–5, Limiti, SQUAWKS multi-layer)
 - **`ADP-12`** (`D` · `piccolo`): DerivedDataset generico Spettrale / Modale / UQ (FFT-Bode 1-in + import curve esterne)
 - **`ADP-14`** (`M` · `architetturale`): [M] puro traduttore read-only D + R → V (zero scritture inverse su D)
 - **`ADP-15`** (`M` · `piccolo`): Chart2D Generalizzato + OverlayLayer da (R) (copre 16/24 grafici; Polar2D/Field2D in Tier 1)
@@ -91,8 +91,8 @@
 - **`ADP-06`** (`C` · `piccolo`): TabularImportAdapter unico per log FTI, UAV (PX4/ArduPilot CSV) ed EFIS GA
 - **`ADP-08`** (`C` · `medio`): Contratto unico CreateAdapter per Co-Simulazione esterna (Flightlab / Simulink / Gazebo)
 - **`ADP-09`** (`C` · `architetturale`): Transport Real-Time HIL / Iron-Bird / SaIL & Telemetria Live Control Room
-- **`ADP-10`** (`D` · `architetturale`): Unificazione Dati Utente in (D): UserRecord unico (Rosetta, Waiver, ★, HQR/Bedford, Limiti, NCR)
-- **`ADP-11`** (`D` · `medio`): Bundle Multi-Sorgente Asincroni (Onboard FTI + Ground Acoustic Array + Video)
+- **`ADP-10`** (`D` · `architetturale`): Unificazione Dati Utente in (D) nel LogRegistry esistente (Rosetta, Waiver, ★, HQR/Bedford, CL 1–5, Limiti, SQUAWKS multi-layer)
+- **`ADP-11`** (`D` · `piccolo`): Multi-Sorgente Asincroni (FTI + Microfoni + Video) via `ParameterObject.clock_id` zero-copy
 - **`ADP-12`** (`D` · `piccolo`): DerivedDataset generico Spettrale / Modale / UQ (FFT-Bode 1-in + import curve esterne)
 - **`ADP-13`** (`D` · `piccolo`): Canali canonici Elettrico/Idrogeno (SoC, C-Rate, Temp) & Metadati UQ Scorecard
 - **`ADP-14`** (`M` · `architetturale`): [M] puro traduttore read-only D + R → V (zero scritture inverse su D)
