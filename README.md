@@ -16,21 +16,21 @@ Database curato di documentazione **con autori noti** su prove di volo speriment
 ### Distribuzione per Classe di Portanza
 | Classe (`portanza`) | Documenti |
 |---|---|
-| `ala fissa` | **14** |
+| `ala fissa` | **22** |
 | `ala fissa + ala rotante` | **5** |
-| `ala rotante` | **9** |
+| `ala rotante` | **11** |
 
 ### Distribuzione per Origine
 | Origine | Documenti |
 |---|---|
-| `azienda privata` | **10** |
+| `azienda privata` | **12** |
 | `piccolo gruppo di lavoro o individuo` | **4** |
-| `università/centro di ricerca` | **14** |
+| `università/centro di ricerca` | **22** |
 
 ### Distribuzione Adattamenti DAGO (`TAG: Cambiamento`)
 | Livello Cambiamento | Numero Adattamenti |
 |---|---|
-| `piccolo` | **13** |
+| `piccolo` | **14** |
 | `medio` | **3** |
 | `grande` | **0** |
 | `architetturale` | **3** |
@@ -67,3 +67,13 @@ Database curato di documentazione **con autori noti** su prove di volo speriment
 | [DOC-26](https://arc.aiaa.org/doi/10.2514/6.2022-3036) | 2022 | **Kyle A. Pascioni, Michael E. Watts et al.** (NASA Langley Research Center & Joby Aviation (AIAA/CEAS Aeroacoustics)) | ala fissa + ala rotante × light GA / eVTOL / light heli (600-3175 kg) | prove sperimentali di volo; validazioni del simulatore rispetto ai dati di volo | azienda privata |
 | [DOC-27](https://www.researchgate.net/publication/348241644_Full_Envelope_System_Identification_of_a_VTOL_Tailsitter_UAV) | 2020 | **Thomas Stastny, Roland Siegwart** (ETH Zurich Autonomous Systems Lab) | ala fissa + ala rotante × micro/mini drone (<25 kg) | prove sperimentali di volo; validazioni del simulatore rispetto ai dati di volo | università/centro di ricerca |
 | [DOC-28](https://www.imavs.org/papers/2019/6.pdf) | 2019 | **Christophe De Wagter, Bart D. W. Remes et al.** (TU Delft Micro Air Vehicle Lab (IMAV 2019)) | ala fissa + ala rotante × micro/mini drone (<25 kg) | simulazioni per preparare le prove di volo sperimentale; prove sperimentali di volo | piccolo gruppo di lavoro o individuo |
+| [DOC-29](https://arc.aiaa.org/doi/10.2514/6.2011-6669) | 2011 | **Borja Martos, Paul Kiszely et al.** (University of Tennessee Space Institute (UTSI) / NASA Langley (AIAA 2011-6669)) | ala fissa × light GA / eVTOL / light heli (600-3175 kg) | prove sperimentali di volo | università/centro di ricerca |
+| [DOC-30](https://arc.aiaa.org/doi/10.2514/1.C034115) | 2017 | **F. Schettini, G. Di Rito** (Università di Pisa / Piaggio Aerospace (AIAA Journal of Aircraft, Vol. 54, No. 5)) | ala fissa × medium/heavy heli / business jet / regional (3175-19000 kg) | prove sperimentali di volo | azienda privata |
+| [DOC-31](https://elib.dlr.de/198066/) | 2023 | **Christian Raab** (DLR Institute of Flight Systems (CEAS Aeronautical Journal)) | ala fissa × medium/heavy heli / business jet / regional (3175-19000 kg) | prove sperimentali di volo | università/centro di ricerca |
+| [DOC-32](https://arc.aiaa.org/doi/10.2514/1.C031056) | 2011 | **Fabrizio Nicolosi, Agostino De Marco et al.** (Università degli Studi di Napoli Federico II / Tecnam (AIAA Journal of Aircraft)) | ala fissa × light GA / eVTOL / light heli (600-3175 kg) | prove sperimentali di volo | università/centro di ricerca |
+| [DOC-33](https://arc.aiaa.org/doi/10.2514/1.C036180) | 2021 | **András Sóbester** (University of Southampton / UK National Flying Laboratory Centre (AIAA Journal of Aircraft)) | ala fissa × medium/heavy heli / business jet / regional (3175-19000 kg) | prove sperimentali di volo; validazioni del simulatore rispetto ai dati di volo | università/centro di ricerca |
+| [DOC-34](https://iris.polito.it/retrieve/1227baa7-04dc-49ec-a716-06e58fd5917a/s13272-022-00616-z.pdf) | 2022 | **Manuela Battipede, et al. (Politecnico di Torino)** (Politecnico di Torino / EASA-Witnessed STC Campaign (CEAS Aeronautical Journal)) | ala rotante × light GA / eVTOL / light heli (600-3175 kg) | prove sperimentali di volo | università/centro di ricerca |
+| [DOC-35](https://saemobilus.sae.org/papers/maneuver-acoustic-flight-test-bell-430-helicopter-vfs-f68-000071) | 2012 | **Michael E. Watts, Eric Greenwood et al.** (NASA Langley Research Center / Bell Helicopter Textron (VFS Forum 68)) | ala rotante × medium/heavy heli / business jet / regional (3175-19000 kg) | prove sperimentali di volo | università/centro di ricerca |
+| [DOC-36](https://elib.dlr.de/201817/1/DLRK_2023_Schwarz_SENS4ICE_20230912_e.pdf) | 2023 | **Christoph Schwarz, et al. (DLR / Embraer / Safran / Collins / Honeywell)** (DLR / Embraer / Safire (DLRK 2023)) | ala fissa × medium/heavy heli / business jet / regional (3175-19000 kg) | prove sperimentali di volo | azienda privata |
+| [DOC-37](https://elib.dlr.de/221907/) | 2026 | **Arne Voß, et al. (DLR Institute of Aeroelasticity)** (DLR Institute of Aeroelasticity (elib.dlr.de/221907)) | ala fissa × medium UAV / LSA (25-600 kg) | prove sperimentali di volo | università/centro di ricerca |
+| [DOC-38](https://arc.aiaa.org/doi/book/10.2514/4.861840) | 2003 | **Ralph D. Kimberlin** (University of Tennessee Space Institute (AIAA)) | ala fissa × light GA / eVTOL / light heli (600-3175 kg) | prove sperimentali di volo | università/centro di ricerca |

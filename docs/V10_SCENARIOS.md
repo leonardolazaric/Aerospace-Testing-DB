@@ -6,9 +6,9 @@
 
 | Scenario | Classe Target | Piccolo | Medio | Grande | Architetturale | Doc Sbloccati | Doc Rimandati |
 |---|---|---|---|---|---|---|---|
-| **V10-A** | `ala rotante` | 9 | 1 | 0 | 2 | **8** | 8 |
-| **V10-B** | `ala fissa` | 10 | 1 | 0 | 2 | **12** | 8 |
-| **V10-C** | `ala fissa + ala rotante` | 8 | 3 | 0 | 3 | **6** | 8 |
+| **V10-A** | `ala rotante` | 10 | 1 | 0 | 2 | **10** | 8 |
+| **V10-B** | `ala fissa` | 11 | 1 | 0 | 2 | **20** | 8 |
+| **V10-C** | `ala fissa + ala rotante` | 9 | 3 | 0 | 3 | **6** | 8 |
 
 ## Nucleo Comune Trasversale (presente in tutti e 3 gli scenari)
 
@@ -20,6 +20,7 @@
 - **`ADP-17`** (`A` · `piccolo`): **AdaptEngine puro V + R → P' (disaccoppiato da D/C): AdaptRule unica per Gate, Replan, NCR & Model-Update** — Un solo motore `AdaptEngine` che legge solo `(V)` e `(R)` e produce `PlanPatch` (`TestPlan rev B`, Gate unlock, Card Re-Sim, `ModelUpdateProposal`).
 - **`ADP-18`** (`R` · `piccolo`): **ReferenceStore Unificato in (R): ConfigAsset, Norme, Limiti/Poligoni, Tolleranze QTG, Preset & ViewTemplate** — Un solo `ReferenceStore` JSON versionato con `read_only`, diff configurazione e schemi dichiarativi per limiti/overlay/report.
 - **`ADP-19`** (`K` · `medio`): **WorkspaceBus Reattivo Unico in (K) (scenario, rev, STALE, cursor_t) + Registry** — Un solo `WorkspaceBus` reattivo (~120 LOC) + `Registry` pluggabile (~40 LOC) + rifinitura `UnitConverter/Hash` (~60 LOC).
+- **`ADP-20`** (`C` · `piccolo`): **Calibrazione Sensori FTI (Pitot-Static, α/β, Skopinski Strain→Carichi), DCC & Confidence Level (CL 1–5)** — Salvare `SensorCalibrationSpec` (polinomi, ritardi, matrice lineare) in `(R)`, applicarli nella pipeline di `[C]` prima di scrivere `(D)`, e registrare `confidence_level (1..5)` come campo standard di `UserRecord` in `(D)`.
 
 ---
 ## Scenario v10-A · Rotorcraft Certification-by-Simulation, SHOL & FSTD Level D
@@ -38,12 +39,13 @@
 - **`ADP-17`** (`A` · `piccolo`): AdaptEngine puro V + R → P' (disaccoppiato da D/C): AdaptRule unica per Gate, Replan, NCR & Model-Update
 - **`ADP-18`** (`R` · `piccolo`): ReferenceStore Unificato in (R): ConfigAsset, Norme, Limiti/Poligoni, Tolleranze QTG, Preset & ViewTemplate
 - **`ADP-19`** (`K` · `medio`): WorkspaceBus Reattivo Unico in (K) (scenario, rev, STALE, cursor_t) + Registry
+- **`ADP-20`** (`C` · `piccolo`): Calibrazione Sensori FTI (Pitot-Static, α/β, Skopinski Strain→Carichi), DCC & Confidence Level (CL 1–5)
 
 ### Cosa Sblocca (Capacità & Documenti DB)
-- ✅ Anello puro v10: UserRecord unico (Rosetta, Waiver, ★, HQR/SSR) in (D), VisualBook stampabile in (V), [A] puro V→P', ReferenceStore in (R).
+- ✅ Anello puro v10: UserRecord unico (Rosetta, Waiver, ★, HQR/SSR, CL 1-5) in (D), VisualBook stampabile in (V), [A] puro V→P', ReferenceStore in (R).
 - ✅ Certification by Simulation (RoCS) con UQ Scorecard, FSTD(H) Level D QTG Proof-of-Match e Bode/coerenza via Chart2D generalizzato.
-- ✅ Campagne nave-elicottero SHOL (preset moving-deck in R + Polar2D in Tier 1) ed estrapolazione guasti (overlay Δ-model in R).
-- **Documenti coperti**: `DOC-01` (Rotorcraft Certification by Simulation and…), `DOC-02` (Case Studies to Illustrate the Rotorcraft …), `DOC-03` (AW169 Loss of Tail Rotor Effectiveness Sim…), `DOC-04` (AW139 Ship Interface: Experimental Trials …), `DOC-05` (Validation of Mathematical Models for Heli…), `DOC-06` (Development, Simulation, and Flight Testin…), `DOC-07` (Aircraft and Rotorcraft System Identificat…), `DOC-09` (NASA/FAA Helicopter Simulator Workshop Par…)
+- ✅ Prove reali elicottero: H-V back-to-back STC (DOC-34), acustica manovre Bell 430 (DOC-35), SHOL nave-elicottero e calibrazione FTI (ADP-20).
+- **Documenti coperti**: `DOC-01` (Rotorcraft Certification by Simulation and…), `DOC-02` (Case Studies to Illustrate the Rotorcraft …), `DOC-03` (AW169 Loss of Tail Rotor Effectiveness Sim…), `DOC-04` (AW139 Ship Interface: Experimental Trials …), `DOC-05` (Validation of Mathematical Models for Heli…), `DOC-06` (Development, Simulation, and Flight Testin…), `DOC-07` (Aircraft and Rotorcraft System Identificat…), `DOC-09` (NASA/FAA Helicopter Simulator Workshop Par…), `DOC-34` (Alternative Procedure to Verify the H–V Di…), `DOC-35` (Maneuver Acoustic Flight Test of the Bell …)
 
 ### Cosa Rimanda Consapevolmente
 - ⏸ Rimanda lo streaming real-time HIL/SaIL (ADP-09 · Tier 2) e la co-simulazione esterna (ADP-08 · Tier 1).
@@ -51,7 +53,7 @@
 
 ---
 ## Scenario v10-B · Fixed-Wing Envelope Expansion, Aeroelastic Flutter, Icing & Small UAV/Phase-1
-*Applica l'anello puro v10 sull'intero spettro ala fissa: dal micro-UAV PX4 e Phase-1 amatoriale fino al business jet ghiacciato e all'airliner/X-plane aeroelastico.*
+*Applica l'anello puro v10 sull'intero spettro ala fissa: calibrazione Pitot-Static/DCC, certificazione stallo/decollo CS-23/25, ghiaccio naturale, flutter e UAV.*
 
 ### Pacchetto di Modifiche Incluse
 - **`ADP-01`** (`P` · `piccolo`): Profili TestCard leggeri Phase-1 / UAV (EFIS, PX4, kneeboard)
@@ -67,12 +69,13 @@
 - **`ADP-17`** (`A` · `piccolo`): AdaptEngine puro V + R → P' (disaccoppiato da D/C): AdaptRule unica per Gate, Replan, NCR & Model-Update
 - **`ADP-18`** (`R` · `piccolo`): ReferenceStore Unificato in (R): ConfigAsset, Norme, Limiti/Poligoni, Tolleranze QTG, Preset & ViewTemplate
 - **`ADP-19`** (`K` · `medio`): WorkspaceBus Reattivo Unico in (K) (scenario, rev, STALE, cursor_t) + Registry
+- **`ADP-20`** (`C` · `piccolo`): Calibrazione Sensori FTI (Pitot-Static, α/β, Skopinski Strain→Carichi), DCC & Confidence Level (CL 1–5)
 
 ### Cosa Sblocca (Capacità & Documenti DB)
+- ✅ Prove di volo reali complete: calibrazione Pitot-Static/α-β/DCC e matrice Skopinski (ADP-20 · DOC-29/30/31/37), certificazione stallo/salita/decollo CS-23/25 (DOC-32/33/38) e campagne natural icing SLD (DOC-36).
 - ✅ Flutter V-g/V-f, V-n e carichi M-T generati gratis dal solo Chart2D + poligoni in (R) (import curve modali da tool esterni in D).
-- ✅ Overlay Δ-model per ghiaccio asimmetrico / ice-shedding (DLR–Embraer) e UPRT/post-stall CS-25 via ReferenceStore (R).
 - ✅ Workflow leggero per piccoli team: flag profilo lean/strict, TabularImportAdapter con preset PX4/EFIS, Auto-Slicer straight-legs e VisualBook Quick-Look.
-- **Documenti coperti**: `DOC-10` (The X-59 Journey to Aeroelastic Airworthin…), `DOC-12` (Aerodynamic Modeling, System Identificatio…), `DOC-13` (Assessment of Advanced Flutter Flight-Test…), `DOC-14` (Aircraft Active Flutter Suppression: State…), `DOC-15` (Design and Piloted Simulator Evaluation of…), `DOC-16` (Design and Piloted Simulation of Envelope-…), `DOC-18` (Advances in Aircraft System Identification…), `DOC-19` (Flight Testing of 65 kg T-FLEX Subscale Fl…), `DOC-20` (Flight-Test System Identification Techniqu…), `DOC-21` (Flight Test Instrumentation System for Sma…), `DOC-22` (Flight Test Guidelines for Homebuilt / Exp…), `DOC-23` (Flight Test Techniques for the Assessment …)
+- **Documenti coperti**: `DOC-10` (The X-59 Journey to Aeroelastic Airworthin…), `DOC-12` (Aerodynamic Modeling, System Identificatio…), `DOC-13` (Assessment of Advanced Flutter Flight-Test…), `DOC-14` (Aircraft Active Flutter Suppression: State…), `DOC-15` (Design and Piloted Simulator Evaluation of…), `DOC-16` (Design and Piloted Simulation of Envelope-…), `DOC-18` (Advances in Aircraft System Identification…), `DOC-19` (Flight Testing of 65 kg T-FLEX Subscale Fl…), `DOC-20` (Flight-Test System Identification Techniqu…), `DOC-21` (Flight Test Instrumentation System for Sma…), `DOC-22` (Flight Test Guidelines for Homebuilt / Exp…), `DOC-23` (Flight Test Techniques for the Assessment …), `DOC-29` (Flight Test Results of a GPS-Based Pitot-S…), `DOC-30` (Novel Approach for Angles Calibration of A…), `DOC-31` (Practical Examples for the Flight Data Com…), `DOC-32` (Flight Tests, Performances, and Flight Cer…), `DOC-33` (Flight-Test Validation of a Takeoff Perfor…), `DOC-36` (SENS4ICE EU Project: Icing Detection Techn…), `DOC-37` (Flight Test Instrumentation for Loads and …), `DOC-38` (Flight Testing of Fixed-Wing Aircraft (AIA…)
 
 ### Cosa Rimanda Consapevolmente
 - ⏸ Rimanda la sala telemetria live real-time X-29A (ADP-09 · Tier 2 — l'analisi flutter resta post-volo a batch).
@@ -97,6 +100,7 @@
 - **`ADP-17`** (`A` · `piccolo`): AdaptEngine puro V + R → P' (disaccoppiato da D/C): AdaptRule unica per Gate, Replan, NCR & Model-Update
 - **`ADP-18`** (`R` · `piccolo`): ReferenceStore Unificato in (R): ConfigAsset, Norme, Limiti/Poligoni, Tolleranze QTG, Preset & ViewTemplate
 - **`ADP-19`** (`K` · `medio`): WorkspaceBus Reattivo Unico in (K) (scenario, rev, STALE, cursor_t) + Registry
+- **`ADP-20`** (`C` · `piccolo`): Calibrazione Sensori FTI (Pitot-Static, α/β, Skopinski Strain→Carichi), DCC & Confidence Level (CL 1–5)
 
 ### Cosa Sblocca (Capacità & Documenti DB)
 - ✅ Asse Multi-Mode & Conversion Corridor (hover → tilt → cruise) ottenuto a basso costo rendendo TestPoint.axes data-driven da (R) (ADP-05 declassato da architetturale → piccolo).

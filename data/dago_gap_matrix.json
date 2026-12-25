@@ -312,10 +312,26 @@
       "loc_unified": 220,
       "title": "WorkspaceBus Reattivo Unico in (K) (scenario, rev, STALE, cursor_t) + Registry",
       "triggered_by_tags": { "contesto": "simulazioni per preparare le prove di volo sperimentale | prove sperimentali di volo | validazioni del simulatore rispetto ai dati di volo | simulazioni per estrapolazione oltre a dove si arriva con i dati di volo", "raffinamenti": "cross_cutting_all_classes" },
-      "doc_ids": ["DOC-01", "DOC-05", "DOC-13", "DOC-19", "DOC-24"],
+      "doc_ids": ["DOC-01", "DOC-05", "DOC-13", "DOC-19", "DOC-24", "DOC-32", "DOC-34"],
       "gap": "In v9.0 lo scenario era locale ai singoli tab e lo stato propagava tramite passaggio manuale di JSON.",
       "adaptation": "Un solo `WorkspaceBus` reattivo (~120 LOC) + `Registry` pluggabile (~40 LOC) + rifinitura `UnitConverter/Hash` (~60 LOC).",
       "unification_note": "Declassato da grande → medio: un solo bus copre sync scenari, STALE detection e playhead `cursor_t` tra Chart2D e Scene3D."
+    },
+    {
+      "id": "ADP-20",
+      "domain": "C",
+      "wave": "W3",
+      "tier": "Tier 0",
+      "cambiamento_pre": "medio",
+      "cambiamento": "piccolo",
+      "loc_naive": 260,
+      "loc_unified": 110,
+      "title": "Calibrazione Sensori FTI (Pitot-Static, α/β, Skopinski Strain→Carichi), DCC & Confidence Level (CL 1–5)",
+      "triggered_by_tags": { "contesto": "prove sperimentali di volo", "raffinamenti": "airdata_pitot_static_calibration | sensor_calibration_and_dcc | stall_climb_takeoff_performance" },
+      "doc_ids": ["DOC-29", "DOC-30", "DOC-31", "DOC-32", "DOC-33", "DOC-34", "DOC-36", "DOC-37", "DOC-38"],
+      "gap": "I dati di volo reali richiedono curve di calibrazione sensori versionate (polinomi pitot-static/α/β, lag pneumatico, matrice Skopinski), controllo di compatibilità cinematica (DCC) e rating di confidenza del punto (USNTPS CL 1–5).",
+      "adaptation": "Salvare `SensorCalibrationSpec` (polinomi, ritardi, matrice lineare) in `(R)`, applicarli nella pipeline di `[C]` prima di scrivere `(D)`, e registrare `confidence_level (1..5)` come campo standard di `UserRecord` in `(D)`.",
+      "unification_note": "Polinomi airdata, calibrazione α/β e matrice Skopinski sono tutti una sola trasformazione lineare/polinomiale parametrica da `(R)` applicata in `[C]` (~110 LOC)."
     }
   ]
 }

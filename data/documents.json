@@ -616,6 +616,207 @@
         "scopo_normativo": "research_experimental"
       },
       "summary": "Small MAV lab team combining hybrid hydrogen fuel-cell energy management, tilt-wing transition corridor testing, and open-source Paparazzi autopilot flight-test iteration."
+    },
+    {
+      "id": "DOC-29",
+      "title": "Flight Test Results of a GPS-Based Pitot-Static Calibration Method Using Output-Error Optimization for a Light Twin-Engine Airplane",
+      "authors": ["Borja Martos", "Paul Kiszely", "John V. Foster"],
+      "year": 2011,
+      "organization": "University of Tennessee Space Institute (UTSI) / NASA Langley (AIAA 2011-6669)",
+      "url": "https://arc.aiaa.org/doi/10.2514/6.2011-6669",
+      "contesto": [
+        "prove sperimentali di volo"
+      ],
+      "origine": "università/centro di ricerca",
+      "classe": { "portanza": "ala fissa", "peso": "light GA / eVTOL / light heli (600-3175 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "airdata_pitot_static_calibration",
+        "autonomia": "piloted_manual",
+        "dominio_analisi": "sensor_calibration_and_dcc",
+        "scopo_normativo": "cert_cs23"
+      },
+      "summary": "Full-scale Piper Navajo flight tests validating GPS output-error pitot-static calibration (2-sigma bounds ~0.2 kt) against traditional 3-leg/4-leg GPS cloverleaf and tower fly-by methods."
+    },
+    {
+      "id": "DOC-30",
+      "title": "Novel Approach for Angles Calibration of Air-Data Systems with Inertial Measurements",
+      "authors": ["F. Schettini", "G. Di Rito"],
+      "year": 2017,
+      "organization": "Università di Pisa / Piaggio Aerospace (AIAA Journal of Aircraft, Vol. 54, No. 5)",
+      "url": "https://arc.aiaa.org/doi/10.2514/1.C034115",
+      "contesto": [
+        "prove sperimentali di volo"
+      ],
+      "origine": "azienda privata",
+      "classe": { "portanza": "ala fissa", "peso": "medium/heavy heli / business jet / regional (3175-19000 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "airdata_pitot_static_calibration",
+        "autonomia": "fbw_augmented",
+        "dominio_analisi": "sensor_calibration_and_dcc",
+        "scopo_normativo": "cert_cs23"
+      },
+      "summary": "Flight-test calibration of triple-probe AoA/AoS air-data sensors on a Piaggio MALE UAS across 3 flap settings and 18 SHSS maneuvers, reconstructing wind aloft and least-squares calibration polynomials vs nose-boom vanes."
+    },
+    {
+      "id": "DOC-31",
+      "title": "Practical Examples for the Flight Data Compatibility Check",
+      "authors": ["Christian Raab"],
+      "year": 2023,
+      "organization": "DLR Institute of Flight Systems (CEAS Aeronautical Journal)",
+      "url": "https://elib.dlr.de/198066/",
+      "contesto": [
+        "prove sperimentali di volo"
+      ],
+      "origine": "università/centro di ricerca",
+      "classe": { "portanza": "ala fissa", "peso": "medium/heavy heli / business jet / regional (3175-19000 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "airdata_pitot_static_calibration",
+        "autonomia": "fbw_augmented",
+        "dominio_analisi": "sensor_calibration_and_dcc",
+        "scopo_normativo": "research_experimental"
+      },
+      "summary": "Flight Data Compatibility Check (DCC) on the DLR Dassault Falcon 2000LX ISTAR research aircraft: nose-boom airflow vane calibration, 80 Hz IRS bias/time-delay estimation, and large-sideslip sensor corrections."
+    },
+    {
+      "id": "DOC-32",
+      "title": "Flight Tests, Performances, and Flight Certification of a Twin-Engine Light Aircraft (Tecnam P2006T)",
+      "authors": ["Fabrizio Nicolosi", "Agostino De Marco", "Pierluigi Della Vecchia"],
+      "year": 2011,
+      "organization": "Università degli Studi di Napoli Federico II / Tecnam (AIAA Journal of Aircraft)",
+      "url": "https://arc.aiaa.org/doi/10.2514/1.C031056",
+      "contesto": [
+        "prove sperimentali di volo"
+      ],
+      "origine": "università/centro di ricerca",
+      "classe": { "portanza": "ala fissa", "peso": "light GA / eVTOL / light heli (600-3175 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "stall_climb_takeoff_performance",
+        "autonomia": "piloted_manual",
+        "dominio_analisi": "time_domain",
+        "scopo_normativo": "cert_cs23"
+      },
+      "summary": "Complete EASA CS-23 certification flight-test campaign on Tecnam P2006T using 10 Hz CSYS FTI + DGPS + AHRS: >100 stall tests (fwd/aft CG, entry-rate effect), OEI climb, winglet back-to-back config evaluation, and takeoff/landing distances."
+    },
+    {
+      "id": "DOC-33",
+      "title": "Flight-Test Validation of a Takeoff Performance Uncertainty Model (BAe Jetstream 3100)",
+      "authors": ["András Sóbester"],
+      "year": 2021,
+      "organization": "University of Southampton / UK National Flying Laboratory Centre (AIAA Journal of Aircraft)",
+      "url": "https://arc.aiaa.org/doi/10.2514/1.C036180",
+      "contesto": [
+        "prove sperimentali di volo",
+        "validazioni del simulatore rispetto ai dati di volo"
+      ],
+      "origine": "università/centro di ricerca",
+      "classe": { "portanza": "ala fissa", "peso": "medium/heavy heli / business jet / regional (3175-19000 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "stall_climb_takeoff_performance",
+        "autonomia": "piloted_manual",
+        "dominio_analisi": "time_domain",
+        "scopo_normativo": "cert_cs25"
+      },
+      "summary": "Eight instrumented takeoffs on BAe Jetstream 3100 (G-NFLA): real runway V-slope reconstruction from IRS, V_MCG/V_R/liftoff/35-ft screen events vs TODA/TORA, headwind gust outlier diagnosis, and Monte Carlo UQ comparison."
+    },
+    {
+      "id": "DOC-34",
+      "title": "Alternative Procedure to Verify the H–V Diagram After External Installations on Helicopters",
+      "authors": ["Manuela Battipede", "et al. (Politecnico di Torino)"],
+      "year": 2022,
+      "organization": "Politecnico di Torino / EASA-Witnessed STC Campaign (CEAS Aeronautical Journal)",
+      "url": "https://iris.polito.it/retrieve/1227baa7-04dc-49ec-a716-06e58fd5917a/s13272-022-00616-z.pdf",
+      "contesto": [
+        "prove sperimentali di volo"
+      ],
+      "origine": "università/centro di ricerca",
+      "classe": { "portanza": "ala rotante", "peso": "light GA / eVTOL / light heli (600-3175 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "hv_autorotation_back_to_back",
+        "autonomia": "piloted_manual",
+        "dominio_analisi": "time_domain",
+        "scopo_normativo": "cert_cs27_cs29"
+      },
+      "summary": "EASA-witnessed STC flight-test campaign on AS350 external baskets using non-intrusive FTI: back-to-back clean vs modified Hover IGE/OGE curves, autorotation entry delay, and risk-mitigated CS-27/29.79 H-V compliance."
+    },
+    {
+      "id": "DOC-35",
+      "title": "Maneuver Acoustic Flight Test of the Bell 430 Helicopter",
+      "authors": ["Michael E. Watts", "Eric Greenwood", "Royce Snider", "Joel Baden"],
+      "year": 2012,
+      "organization": "NASA Langley Research Center / Bell Helicopter Textron (VFS Forum 68)",
+      "url": "https://saemobilus.sae.org/papers/maneuver-acoustic-flight-test-bell-430-helicopter-vfs-f68-000071",
+      "contesto": [
+        "prove sperimentali di volo"
+      ],
+      "origine": "università/centro di ricerca",
+      "classe": { "portanza": "ala rotante", "peso": "medium/heavy heli / business jet / regional (3175-19000 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "acoustic_maneuver_flight_test",
+        "autonomia": "piloted_manual",
+        "dominio_analisi": "ground_array_plus_onboard_fti",
+        "scopo_normativo": "research_experimental"
+      },
+      "summary": "Cooperative NASA/Bell/Army acoustic flight test on Bell 430 characterizing transient maneuvers (turns, climbs, descents, decelerations) via synchronized ground microphone arrays, weather stations, and onboard flight state."
+    },
+    {
+      "id": "DOC-36",
+      "title": "SENS4ICE EU Project: Icing Detection Technologies in Natural Icing Flight Campaigns",
+      "authors": ["Christoph Schwarz", "et al. (DLR / Embraer / Safran / Collins / Honeywell)"],
+      "year": 2023,
+      "organization": "DLR / Embraer / Safire (DLRK 2023)",
+      "url": "https://elib.dlr.de/201817/1/DLRK_2023_Schwarz_SENS4ICE_20230912_e.pdf",
+      "contesto": [
+        "prove sperimentali di volo"
+      ],
+      "origine": "azienda privata",
+      "classe": { "portanza": "ala fissa", "peso": "medium/heavy heli / business jet / regional (3175-19000 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "natural_icing_flight_campaign",
+        "autonomia": "piloted_manual",
+        "dominio_analisi": "mixed_telemetry_and_qualitative",
+        "scopo_normativo": "cert_cs25"
+      },
+      "summary": "Natural SLD Appendix O icing flight campaigns (15 flights / 25 h on Embraer Phenom 300 and Safire ATR 42) combining atmospheric reference probes (LWC/MVD), ice cameras, minimum escape altitudes, and direct/indirect ice detectors."
+    },
+    {
+      "id": "DOC-37",
+      "title": "Flight Test Instrumentation for Loads and Aeroelastic Analyses of a High Altitude, Long Endurance Solar Aircraft",
+      "authors": ["Arne Voß", "et al. (DLR Institute of Aeroelasticity)"],
+      "year": 2026,
+      "organization": "DLR Institute of Aeroelasticity (elib.dlr.de/221907)",
+      "url": "https://elib.dlr.de/221907/",
+      "contesto": [
+        "prove sperimentali di volo"
+      ],
+      "origine": "università/centro di ricerca",
+      "classe": { "portanza": "ala fissa", "peso": "medium UAV / LSA (25-600 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "aeroelastic_flutter",
+        "autonomia": "autonomous_uav_px4",
+        "dominio_analisi": "sensor_calibration_and_dcc",
+        "scopo_normativo": "research_experimental"
+      },
+      "summary": "Lightweight FTI (strain gages, 15 accelerometers, temperature, IMU) for flexible HALE solar aircraft: Skopinski load-calibration matrix, online strain monitoring during ground handling/taxi, and FTI vs 80-sensor GVT modal correlation."
+    },
+    {
+      "id": "DOC-38",
+      "title": "Flight Testing of Fixed-Wing Aircraft (AIAA Education Series Handbook)",
+      "authors": ["Ralph D. Kimberlin"],
+      "year": 2003,
+      "organization": "University of Tennessee Space Institute (AIAA)",
+      "url": "https://arc.aiaa.org/doi/book/10.2514/4.861840",
+      "contesto": [
+        "prove sperimentali di volo"
+      ],
+      "origine": "università/centro di ricerca",
+      "classe": { "portanza": "ala fissa", "peso": "light GA / eVTOL / light heli (600-3175 kg)" },
+      "raffinamenti": {
+        "regime_fisico": "stall_climb_takeoff_performance",
+        "autonomia": "piloted_manual",
+        "dominio_analisi": "time_domain",
+        "scopo_normativo": "cert_cs23"
+      },
+      "summary": "Comprehensive flight-test handbook covering pitot-static calibration, sawtooth climb/level-accel performance reduction, longitudinal/lateral-directional stability & control, hazardous stall/spin/V_MC testing, and USNTPS data Confidence Levels (CL 1-5)."
     }
   ]
 }
